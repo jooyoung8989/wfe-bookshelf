@@ -1013,6 +1013,10 @@ function updateEx(){
 function doExchange(){
   var ctx=exCtx(); if(!ctx) return;
   var p=lowestOver(ctx.c,ctx.places); if(!p) return;
+  if(p*10===ctx.places[0] && (ctx.c[p*10]||0)>=9){
+    toast("천 우표는 9개까지예요! 10개가 되면 만(10000)이 되어요 ✨");
+    sBuzz(); return;
+  }
   var col=ctx.box?ctx.box.querySelector('.scol[data-p="'+p+'"]'):null;
   var ss=col?col.querySelectorAll(".stamp"):[];
   var from=Math.max(0,ss.length-10);
@@ -1043,6 +1047,9 @@ function renderMakeBoard(popPlace){
   updateEx();
 }
 function makeAdd(v){
+  if(v===makePlaces()[0] && (SM.make.counts[v]||0)>=9){
+    toast(pInfo(v).short+" 우표는 9개까지 놓을 수 있어요!"); sBuzz(); return;
+  }
   if((SM.make.counts[v]||0)>=19){ toast("너무 많아요! 10개를 교환해 볼까요?"); sBuzz(); return; }
   SM.make.counts[v]++; sTok();
   if(!SM.make.done){ $("#makeFeedback").textContent=""; $("#makeFeedback").className="feedback"; }
