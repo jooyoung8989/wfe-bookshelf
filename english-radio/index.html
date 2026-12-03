@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>해율이 &amp; 엄마 영어 흘려듣기 라디오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="영어 라디오">
+<meta name="theme-color" content="#101119">
+<style>
+  :root{
+    --bg:#101119;
+    --panel:rgba(255,255,255,.055);
+    --panel2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.09);
+    --tx:#f3f1ec;
+    --tx2:rgba(243,241,236,.62);
+    --tx3:rgba(243,241,236,.4);
+    --acc:#ffd166;
+    --acc-deep:#f0a92e;
+    --acc-ink:#2a1f00;
+    --acc-soft:rgba(255,209,102,.14);
+    --dock:rgba(18,19,27,.96);
+    --safe:env(safe-area-inset-bottom,0px);
+  }
+  body[data-mode="mom"]{
+    --acc:#f0b9a4;
+    --acc-deep:#e39b83;
+    --acc-ink:#2a150e;
+    --acc-soft:rgba(240,185,164,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(255,209,102,.10), transparent 62%),
+      radial-gradient(760px 420px at 92% 4%, rgba(120,190,255,.10), transparent 60%),
+      var(--bg);
+    color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Helvetica Neue",Helvetica,Arial,"Liberation Sans","FreeSans","Noto Sans CJK KR","Noto Sans","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+    min-height:100vh;
+    padding-bottom:calc(212px + var(--safe));
+    transition:background-color .4s ease;
+  }
+  body[data-mode="mom"]{
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(240,185,164,.13), transparent 62%),
+      radial-gradient(760px 420px at 92% 4%, rgba(255,236,200,.07), transparent 60%),
+      var(--bg);
+  }
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:saturate(150%) blur(16px);
+    -webkit-backdrop-filter:saturate(150%) blur(16px);
+    background:linear-gradient(to bottom,rgba(16,17,25,.94),rgba(16,17,25,.72) 70%,rgba(16,17,25,0));
+    padding-top:calc(10px + env(safe-area-inset-top,0px));
+  }
+  .brand{display:flex;align-items:center;gap:9px;padding:2px 0 8px}
+  .brand > div{min-width:0;flex:1 1 auto}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+  .brand h1{font-size:15px;margin:0;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span.tag{display:block;font-size:10.5px;color:var(--tx3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini{
+    margin-left:auto;flex:0 1 auto;display:flex;align-items:center;gap:7px;max-width:50%;
+    padding:5px 9px 5px 6px;border-radius:999px;background:var(--panel);border:1px solid var(--line);
+    font-size:11px;color:var(--tx2);white-space:nowrap;overflow:hidden
+  }
+  .mini b{font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mini .ico{flex:0 0 auto;font-size:12px}
+  .tabs{display:flex;gap:6px;padding:4px 0 10px}
+  .tab{
+    flex:1 1 0;min-width:0;padding:11px 6px;border-radius:14px;
+    background:var(--panel);border:1px solid transparent;
+    font-size:13px;font-weight:650;color:var(--tx2);line-height:1.2;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:.18s ease;
+  }
+  .tab .e{font-size:15px}
+  .tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);box-shadow:0 6px 20px rgba(0,0,0,.28)}
+  .tab.on .e{filter:saturate(1.1)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin:2px 0 18px;padding:18px;border-radius:22px;position:relative;overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+    border:1px solid var(--line);
+  }
+  .hero:after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle,var(--acc-soft),transparent 68%);pointer-events:none}
+  .hero .k{font-size:11px;letter-spacing:.14em;color:var(--acc);font-weight:750}
+  .hero h2{margin:6px 0 6px;font-size:20px;line-height:1.28;letter-spacing:-.5px}
+  .hero p{margin:0;font-size:12.5px;color:var(--tx2);line-height:1.5;max-width:44ch}
+  .hero .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .bigbtn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;
+    background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);min-height:48px
+  }
+  .bigbtn:active{transform:scale(.98)}
+  .ghost{
+    display:inline-flex;align-items:center;gap:7px;padding:12px 16px;border-radius:999px;
+    background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:650;min-height:46px
+  }
+  .stat{margin-left:auto;align-self:center;font-size:11.5px;color:var(--tx3);text-align:right;line-height:1.5}
+
+  /* ---------- list ---------- */
+  h3.sec{font-size:12px;letter-spacing:.1em;color:var(--tx3);font-weight:750;margin:20px 4px 9px}
+  .list{display:flex;flex-direction:column;gap:9px}
+  .track{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    padding:12px 13px;border-radius:17px;background:var(--panel);
+    border:1px solid var(--line);min-height:70px;transition:.16s ease
+  }
+  .track .em{
+    width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;font-size:23px;
+    background:rgba(255,255,255,.07)
+  }
+  .track .tx{min-width:0;flex:1 1 auto;display:block}
+  .track .t1{display:block;font-size:15px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track .t2{display:block;font-size:11.5px;color:var(--tx2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track .tt{font-size:10.5px;color:var(--tx3);margin-top:5px;display:flex;gap:6px;align-items:center}
+  .track .tt .pill{background:rgba(255,255,255,.07);padding:2px 7px;border-radius:999px;color:var(--tx2)}
+  .track .go{
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);font-size:13px;color:var(--tx)
+  }
+  .track.on{border-color:var(--acc);background:var(--acc-soft)}
+  .track.on .go{background:var(--acc);color:var(--acc-ink)}
+  .track.on .t1{color:#fff}
+
+  /* ---------- sites ---------- */
+  .cards{display:grid;gap:10px}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    display:block;text-decoration:none;color:inherit;padding:15px;border-radius:18px;
+    background:var(--panel);border:1px solid var(--line);transition:.16s ease;min-height:96px
+  }
+  .card:active{transform:scale(.99);background:var(--panel2)}
+  .card .h{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .card .h .em{font-size:19px}
+  .card .h .n{font-size:14px;font-weight:730;letter-spacing:-.2px;min-width:0}
+  .card .d{font-size:12px;color:var(--tx2);line-height:1.55}
+  .card .u{font-size:10.5px;color:var(--tx3);margin-top:7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note{
+    margin-top:16px;padding:13px 15px;border-radius:16px;border:1px dashed var(--line);
+    font-size:12px;color:var(--tx2);line-height:1.6
+  }
+  .note b{color:var(--tx);font-weight:700}
+
+  /* ---------- script sheet ---------- */
+  #script{
+    position:fixed;left:0;right:0;bottom:calc(196px + var(--safe));z-index:45;
+    display:none;padding:0 10px
+  }
+  #script:before{
+    content:"";position:fixed;left:0;right:0;top:0;bottom:calc(196px + var(--safe));
+    background:rgba(6,7,12,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+    z-index:-1;pointer-events:none
+  }
+  #script.on{display:block}
+  .sheet{
+    max-width:820px;margin:0 auto;max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:#16171f;border:1px solid var(--line);border-radius:20px;
+    padding:13px 14px;box-shadow:0 -18px 40px rgba(0,0,0,.45)
+  }
+  .sheet .sh{display:flex;align-items:center;gap:8px;margin-bottom:8px;position:sticky;top:-13px;
+    background:#16171f;padding:4px 0 7px;border-bottom:1px solid var(--line)}
+  .sheet .sh b{font-size:12.5px;letter-spacing:-.1px}
+  .sheet .sh .x{margin-left:auto;font-size:11.5px;color:var(--tx2);padding:5px 9px;border-radius:999px;background:var(--panel)}
+  .ln{padding:8px 9px;border-radius:11px;margin-bottom:2px;transition:.25s}
+  .ln .sp{font-size:9.5px;letter-spacing:.06em;color:var(--tx3);font-weight:750;margin-bottom:2px}
+  .ln .en{font-size:13.5px;line-height:1.5;color:var(--tx)}
+  .ln .ko{font-size:11.5px;line-height:1.5;color:var(--tx2);margin-top:2px}
+  .ln.act{background:var(--acc-soft);box-shadow:inset 3px 0 0 var(--acc)}
+  .ln.act .en{color:#fff;font-weight:650}
+
+  /* ---------- dock ---------- */
+  #dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--dock);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-top:1px solid var(--line);
+    padding:8px 0 calc(8px + var(--safe));
+    box-shadow:0 -12px 34px rgba(0,0,0,.4)
+  }
+  .dockin{max-width:820px;margin:0 auto;padding:0 14px}
+  .seek{display:flex;align-items:center;gap:9px}
+  .bar{
+    position:relative;flex:1 1 auto;height:26px;display:flex;align-items:center;touch-action:none;cursor:pointer
+  }
+  .bar .rail{position:absolute;left:0;right:0;height:4px;border-radius:99px;background:rgba(255,255,255,.14)}
+  .bar .fill{position:absolute;left:0;height:4px;border-radius:99px;background:var(--acc);width:0}
+  .bar .knob{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;transform:translateX(-50%);left:0;
+    box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+  .tm{font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:34px;text-align:center}
+  .np{display:flex;align-items:center;gap:10px;margin:1px 0 6px}
+  .np .em{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.07)}
+  .np .m{min-width:0;flex:1 1 auto}
+  .np .m .a{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+  .np .m .b{font-size:10.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .np .cnt{font-size:10px;color:var(--tx3);font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .ctl{display:flex;align-items:center;gap:6px}
+  .ctl .nav{
+    width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--panel2);font-size:15px
+  }
+  .ctl .nav:active{background:rgba(255,255,255,.16)}
+  .ctl .play{
+    width:56px;height:56px;flex:0 0 56px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+    background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px rgba(0,0,0,.4)
+  }
+  .ctl .play:active{transform:scale(.96)}
+  .chips{display:flex;gap:5px;margin-left:4px;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  .chip{
+    padding:8px 10px;border-radius:11px;background:var(--panel);border:1px solid transparent;
+    font-size:11px;font-weight:650;color:var(--tx2);white-space:nowrap;line-height:1;
+    display:inline-flex;align-items:center;gap:4px;min-height:34px
+  }
+  .chip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+  .chip:active{background:rgba(255,255,255,.14)}
+
+  /* timer popover */
+  #timerPop{
+    position:fixed;right:12px;bottom:calc(186px + var(--safe));z-index:60;display:none;
+    background:rgba(26,27,37,.99);border:1px solid var(--line);border-radius:16px;
+    padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.5);width:186px
+  }
+  #timerPop.on{display:block}
+  #timerPop .ttl{font-size:10.5px;color:var(--tx3);padding:4px 8px 7px;letter-spacing:.06em;font-weight:750}
+  #timerPop button{
+    display:flex;width:100%;justify-content:space-between;align-items:center;
+    padding:10px 9px;border-radius:10px;font-size:12.5px;color:var(--tx)
+  }
+  #timerPop button.on{background:var(--acc-soft);color:var(--acc)}
+  #timerPop button small{color:var(--tx3);font-size:10px}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(214px + var(--safe));z-index:70;
+    background:rgba(30,31,42,.98);border:1px solid var(--line);color:var(--tx);
+    padding:11px 16px;border-radius:14px;font-size:12.5px;box-shadow:0 12px 30px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:88vw;text-align:center
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+  .foot{text-align:center;font-size:10.5px;color:var(--tx3);padding:22px 8px 8px;line-height:1.7}
+
+  @media(max-width:430px){
+    .hero h2{font-size:18px}
+    .stat{display:none}
+    .chip{padding:7px 9px;font-size:10.5px}
+    .ctl .nav{width:40px;height:40px;flex-basis:40px}
+    .ctl .play{width:52px;height:52px;flex-basis:52px;font-size:18px}
+    body{padding-bottom:calc(220px + var(--safe))}
+  }
+  @media(max-width:360px){
+    .brand h1{font-size:13.5px}
+    .tab{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-mode="kid">
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>영어 흘려듣기 라디오</h1>
+        <span class="tag">해율이 &amp; 엄마 · 하루 종일 틀어두는 영어</span>
+      </div>
+      <button class="mini" id="miniBtn" aria-label="지금 듣는 곡 재생 또는 일시정지">
+        <span class="ico" id="miniIco">▶</span><b id="miniTitle">준비됨</b>
+      </button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="kid" role="tab"><span class="e">👶</span>해율이용</button>
+      <button class="tab" data-tab="mom" role="tab"><span class="e">👩</span>엄마용</button>
+      <button class="tab" data-tab="sites" role="tab"><span class="e">🌐</span>무료 사이트</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="panel-kid">
+    <div class="hero">
+      <div class="k">POD · 해율이용</div>
+      <h2>강아지·자동차·우주·만들기<br>짧은 영어 이야기 12편</h2>
+      <p>한 편 30초 안팎이라 한 번 틀면 끝까지 듣고 넘어가요. 아침저녁 생활 영어 표현도 들어 있어요.</p>
+      <div class="row">
+        <button class="bigbtn" data-playmode="kid">▶ 전체 재생</button>
+        <button class="ghost" data-shuffleplay="kid">🔀 섞어서</button>
+        <div class="stat" id="statKid"></div>
+      </div>
+    </div>
+    <h3 class="sec">해율이 트랙 · 12편</h3>
+    <div class="list" id="listKid"></div>
+  </section>
+
+  <section id="panel-mom" hidden>
+    <div class="hero">
+      <div class="k">POD · 엄마용</div>
+      <h2>해율이랑 쓰는 엄마표 영어 5편<br>+ 엄마 일상 영어 5편</h2>
+      <p>아이에게 바로 쓸 수 있는 짧은 문장과, 카페·여행·취미 이야기. 설거지하면서, 운전하면서 들으세요.</p>
+      <div class="row">
+        <button class="bigbtn" data-playmode="mom">▶ 전체 재생</button>
+        <button class="ghost" data-shuffleplay="mom">🔀 섞어서</button>
+        <div class="stat" id="statMom"></div>
+      </div>
+    </div>
+    <h3 class="sec">👩 해율이랑 쓰는 엄마표 영어</h3>
+    <div class="list" id="listMomA"></div>
+    <h3 class="sec">☕ 엄마 일상 영어 · 에세이</h3>
+    <div class="list" id="listMomB"></div>
+  </section>
+
+  <section id="panel-sites" hidden>
+    <div class="hero">
+      <div class="k">FREE · 무료 사이트</div>
+      <h2>무료로 흘려듣기 할 수 있는 곳</h2>
+      <p>전부 무료로 쓸 수 있는 곳만 골랐어요. 카드를 누르면 새 창에서 열려요.</p>
+    </div>
+    <h3 class="sec">👶 해율이용</h3>
+    <div class="cards">
+      <a class="card" href="https://www.uniteforliteracy.com/" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">📚</span><span class="n">Unite for Literacy</span></div>
+        <div class="d">그림책을 원어민이 천천히 읽어 줘요. 사진이 크고 문장이 짧아서 7세 첫 흘려듣기용.</div>
+        <div class="u">uniteforliteracy.com</div>
+      </a>
+      <a class="card" href="https://storylineonline.net/" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">🎬</span><span class="n">Storyline Online</span></div>
+        <div class="d">배우가 유명 그림책을 읽어 주는 영상. 표정과 목소리가 살아 있어 아이가 집중해요.</div>
+        <div class="u">storylineonline.net</div>
+      </a>
+      <a class="card" href="https://www.storynory.com/" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">🎧</span><span class="n">Storynory</span></div>
+        <div class="d">동화·전래동화 오디오 이야기. 화면 없이 귀로만 들어도 되는 mp3가 많아요.</div>
+        <div class="u">storynory.com</div>
+      </a>
+      <a class="card" href="https://www.oxfordowl.co.uk/" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">🦉</span><span class="n">Oxford Owl</span></div>
+        <div class="d">옥스퍼드 리딩트리 집에서 읽기. 무료 회원가입하면 레벨별 eBook을 읽어 줘요.</div>
+        <div class="u">oxfordowl.co.uk</div>
+      </a>
+    </div>
+    <h3 class="sec">👩 엄마용</h3>
+    <div class="cards">
+      <a class="card" href="https://www.bbc.co.uk/learningenglish/korean/features/6-minute-english" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">🅱️</span><span class="n">BBC 6 Minute English</span></div>
+        <div class="d">6분짜리 대화 한 편 + 대본 + 한국어 설명. 출퇴근길 한 편씩 딱 좋아요.</div>
+        <div class="u">bbc.co.uk/learningenglish</div>
+      </a>
+      <a class="card" href="https://learningenglish.voanews.com/" target="_blank" rel="noopener noreferrer">
+        <div class="h"><span class="em">📻</span><span class="n">VOA Learning English</span></div>
+        <div class="d">천천히 또박또박 읽는 뉴스·이야기. 대본과 함께라 흘려듣기에서 정리까지 돼요.</div>
+        <div class="u">learningenglish.voanews.com</div>
+      </a>
+    </div>
+    <div class="note">
+      <b>이 라디오처럼 계속 틀어두고 싶을 때</b> — 사파리에서 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 열려요.
+      잠금화면에서도 재생·다음 곡 버튼이 보여요.
+    </div>
+  </section>
+
+  <div class="foot">made for 해율이 &amp; 엄마 · 원어민 신경망 음성 · 2026.12.04</div>
+</main>
+
+<div id="script"><div class="sheet" id="sheet">
+  <div class="sh"><b>📜 대본 · 영어 / 한국어</b><span class="x" id="scriptClose">닫기</span></div>
+  <div id="scriptBody"></div>
+</div></div>
+
+<div id="timerPop">
+  <div class="ttl">⏲ 취침·타이머</div>
+  <button data-timer="15">15분 <small>낮잠</small></button>
+  <button data-timer="30">30분 <small>놀이</small></button>
+  <button data-timer="60">60분 <small>취침</small></button>
+  <button data-timer="0">끄기 <small>타이머 해제</small></button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="dock">
+  <div class="dockin">
+    <div class="seek">
+      <span class="tm" id="tCur">0:00</span>
+      <div class="bar" id="bar"><div class="rail"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+      <span class="tm" id="tDur">0:00</span>
+    </div>
+    <div class="np">
+      <div class="em" id="npEm">🎧</div>
+      <div class="m"><div class="a" id="npTitle">트랙을 골라 주세요</div><div class="b" id="npSub">해율이용 12편 · 엄마용 10편</div></div>
+      <div class="cnt" id="npCount"></div>
+    </div>
+    <div class="ctl">
+      <button class="nav" id="btnPrev" aria-label="이전 트랙">⏮</button>
+      <button class="play" id="btnPlay" aria-label="재생">▶</button>
+      <button class="nav" id="btnNext" aria-label="다음 트랙">⏭</button>
+      <div class="chips">
+        <button class="chip on" id="chipRepeat">🔁 반복</button>
+        <button class="chip" id="chipShuffle">🔀 셔플</button>
+        <button class="chip on" id="chipAuto">⏭ 자동</button>
+        <button class="chip" id="chipTimer">⏲ 타이머</button>
+        <button class="chip" id="chipSpeed">1.0x</button>
+        <button class="chip" id="chipScript">📜 대본</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="au" preload="metadata" playsinline></audio>
+
+<script>
+const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with Coco","titleKo":"코코와 함께하는 하루","tag":"강아지","dur":32.5,"src":"audio/kid-01.mp3","lines":[{"sp":"kidnarr","en":"Hi! I am Coco. I am a small brown puppy.","ko":"안녕! 나는 코코야. 나는 작고 갈색인 강아지야.","s":0.5,"e":4.89},{"sp":"kidnarr","en":"In the morning, I wake up with Hae-yul.","ko":"아침에 나는 해율이랑 같이 일어나.","s":5.34,"e":8.01},{"sp":"kidnarr","en":"We eat breakfast together. I love my food.","ko":"우리는 같이 아침을 먹어. 나는 내 밥을 정말 좋아해.","s":8.46,"e":11.92},{"sp":"kidnarr","en":"I have a red ball. It is my favorite toy.","ko":"나는 빨간 공이 있어. 내가 제일 좋아하는 장난감이야.","s":12.37,"e":15.41},{"sp":"kidnarr","en":"We go outside. I run and jump in the grass.","ko":"우리는 밖에 나가. 나는 풀밭에서 달리고 뛰어.","s":15.86,"e":19.56},{"sp":"kidnarr","en":"Hae-yul throws the ball. I bring it back!","ko":"해율이가 공을 던져. 내가 그걸 물어 와!","s":20.01,"e":23.23},{"sp":"kidnarr","en":"We play all day. I am a happy puppy.","ko":"우리는 하루 종일 놀아. 나는 행복한 강아지야.","s":23.68,"e":26.84},{"sp":"kidnarr","en":"At night, I sleep next to Hae-yul. Good night, friend.","ko":"밤에는 해율이 옆에서 자. 잘 자, 친구야.","s":27.29,"e":31.29}]},{"id":"kid-02","mode":"kid","emoji":"🚓","title":"Police Car & Fire Truck","titleKo":"경찰차와 소방차","tag":"자동차","dur":33.9,"src":"audio/kid-02.mp3","lines":[{"sp":"kidnarr","en":"Look! A police car is coming. Wee-oo, wee-oo!","ko":"봐! 경찰차가 와. 위우 위우!","s":0.5,"e":4.75},{"sp":"kidnarr","en":"The police car is fast. It helps people.","ko":"경찰차는 빨라. 경찰차는 사람들을 도와.","s":5.2,"e":8.6},{"sp":"kidnarr","en":"Now a fire truck is coming. Nah-nah-nah!","ko":"이번엔 소방차가 와. 나나나!","s":9.05,"e":12.11},{"sp":"kidnarr","en":"The police officer waves at me. Hello!","ko":"경찰관이 나에게 손을 흔들어. 안녕하세요!","s":12.56,"e":15.53},{"sp":"kidnarr","en":"The fire truck has a long, long ladder.","ko":"소방차에는 아주 긴 사다리가 있어.","s":15.98,"e":18.65},{"sp":"kidnarr","en":"I wave back. Thank you for your help!","ko":"나는 손을 흔들어 답해. 도와줘서 고마워요!","s":19.1,"e":21.96},{"sp":"kidnarr","en":"Police cars and fire trucks are helpers.","ko":"경찰차와 소방차는 도와주는 차야.","s":22.41,"e":25.12},{"sp":"kidnarr","en":"Red truck, blue truck, yellow truck. I like them all.","ko":"빨간 트럭, 파란 트럭, 노란 트럭. 나는 다 좋아.","s":25.57,"e":29.7},{"sp":"kidnarr","en":"When I grow up, I can help people too.","ko":"내가 크면 나도 사람들을 도와줄 거야.","s":30.15,"e":32.65}]},{"id":"kid-03","mode":"kid","emoji":"🌙","title":"Trip to the Moon","titleKo":"달나라 여행","tag":"우주","dur":33.2,"src":"audio/kid-03.mp3","lines":[{"sp":"kidnarr","en":"Let's go to the moon! Put on your space suit.","ko":"달나라에 가자! 우주복을 입어 봐.","s":0.5,"e":3.35},{"sp":"kidnarr","en":"Three, two, one... blast off!","ko":"셋, 둘, 하나... 발사!","s":3.85,"e":6.29},{"sp":"kidnarr","en":"I see a big star and a small star.","ko":"나는 큰 별과 작은 별을 봐.","s":6.79,"e":9.67},{"sp":"kidnarr","en":"The rocket goes up, up, up.","ko":"로켓이 위로, 위로, 위로 올라가.","s":10.17,"e":12.34},{"sp":"kidnarr","en":"I hop like a rabbit on the moon. Hop, hop, hop!","ko":"나는 달에서 토끼처럼 폴짝 뛰어. 폴짝, 폴짝!","s":12.84,"e":16.68},{"sp":"kidnarr","en":"Look down. The Earth is a big blue ball.","ko":"아래를 봐. 지구는 커다란 파란 공이야.","s":17.18,"e":20.27},{"sp":"kidnarr","en":"The moon is quiet and gray. Jump! I can jump very high.","ko":"달은 조용하고 회색이야. 뛰어! 나는 아주 높이 뛸 수 있어.","s":20.77,"e":25.87},{"sp":"kidnarr","en":"Next time, I will take Coco with me.","ko":"다음에는 코코도 데려올 거야.","s":26.37,"e":28.83},{"sp":"kidnarr","en":"Time to go home. Goodbye, moon!","ko":"이제 집에 갈 시간이야. 안녕, 달아!","s":29.33,"e":31.88}]},{"id":"kid-04","mode":"kid","emoji":"🚀","title":"Making a Paper Rocket","titleKo":"종이 로켓 만들기","tag":"만들기","dur":33.4,"src":"audio/kid-04.mp3","lines":[{"sp":"kidnarr","en":"Let's make a paper rocket.","ko":"종이 로켓을 만들어 보자.","s":0.5,"e":2.05},{"sp":"kidnarr","en":"Take a paper, and roll it like this.","ko":"종이를 하나 집어서 이렇게 말아.","s":2.5,"e":5.03},{"sp":"kidnarr","en":"I color it red and blue. Red and blue!","ko":"나는 빨강과 파랑으로 색칠해. 빨강, 파랑!","s":5.48,"e":8.81},{"sp":"kidnarr","en":"Put tape here. Now we need a nose.","ko":"여기에 테이프를 붙여. 이제 뾰족한 머리가 필요해.","s":9.26,"e":11.9},{"sp":"kidnarr","en":"Hold it up. Ready, steady, go!","ko":"높이 들고. 준비, 땅, 출발!","s":12.35,"e":15.11},{"sp":"kidnarr","en":"Draw a window and a star.","ko":"창문이랑 별을 그려.","s":15.56,"e":17.69},{"sp":"kidnarr","en":"Zoom! My rocket flies to the ceiling.","ko":"슝! 내 로켓이 천장까지 날아가.","s":18.14,"e":21.32},{"sp":"kidnarr","en":"Wow! My paper rocket is ready.","ko":"와! 내 종이 로켓이 완성됐어.","s":21.77,"e":24.67},{"sp":"kidnarr","en":"Next time, let's make a paper airplane.","ko":"다음엔 종이비행기를 만들어 보자.","s":25.12,"e":27.73},{"sp":"kidnarr","en":"Fly high, little rocket!","ko":"높이 날아라, 작은 로켓!","s":28.18,"e":29.66},{"sp":"kidnarr","en":"Now let's clean up the paper.","ko":"이제 종이를 정리하자.","s":30.11,"e":32.18}]},{"id":"kid-05","mode":"kid","emoji":"☀️","title":"Morning Routine","titleKo":"아침에 하는 일","tag":"생활 영어","dur":32.3,"src":"audio/kid-05.mp3","lines":[{"sp":"kidnarr","en":"Good morning! The sun is up.","ko":"좋은 아침! 해가 떴어.","s":0.5,"e":2.74},{"sp":"kidnarr","en":"I wash my face and brush my teeth.","ko":"나는 세수하고 이를 닦아.","s":3.14,"e":5.69},{"sp":"kidnarr","en":"I put on my clothes. I can do it by myself.","ko":"나는 옷을 입어. 나 혼자서 할 수 있어.","s":6.09,"e":9.62},{"sp":"kidnarr","en":"I drink my milk. It is cold and sweet.","ko":"나는 우유를 마셔. 차갑고 달아.","s":10.02,"e":13.25},{"sp":"kidnarr","en":"Breakfast is on the table. Yummy!","ko":"식탁에 아침밥이 있어. 맛있다!","s":13.65,"e":16.3},{"sp":"kidnarr","en":"I wave to Coco. Bye-bye, Coco!","ko":"나는 코코에게 손을 흔들어. 안녕, 코코!","s":16.7,"e":19.95},{"sp":"kidnarr","en":"I pack my bag. Ready to go!","ko":"나는 가방을 챙겨. 갈 준비 완료!","s":20.35,"e":23.24},{"sp":"kidnarr","en":"Have a good day!","ko":"좋은 하루 보내!","s":23.64,"e":24.74},{"sp":"kidnarr","en":"Mom, I am ready! Let's go.","ko":"엄마, 나 준비됐어! 가자.","s":25.14,"e":27.86},{"sp":"kidnarr","en":"I open the door and feel the morning air.","ko":"문을 열면 아침 공기가 느껴져.","s":28.26,"e":31.06}]},{"id":"kid-06","mode":"kid","emoji":"🛝","title":"At the Playground","titleKo":"놀이터에서","tag":"생활 영어","dur":33.2,"src":"audio/kid-06.mp3","lines":[{"sp":"kidnarr","en":"Let's go to the playground.","ko":"놀이터에 가자.","s":0.5,"e":1.97},{"sp":"kidnarr","en":"I can slide down fast. Whee!","ko":"나는 미끄럼틀을 빠르게 내려갈 수 있어. 위이!","s":2.42,"e":5.19},{"sp":"kidnarr","en":"The sand is warm under my feet.","ko":"발밑의 모래가 따뜻해.","s":5.64,"e":7.93},{"sp":"kidnarr","en":"I can swing high, up to the sky.","ko":"나는 그네를 하늘까지 높이 탈 수 있어.","s":8.38,"e":10.59},{"sp":"kidnarr","en":"I can climb up the ladder by myself.","ko":"나 혼자서 사다리를 올라갈 수 있어.","s":11.04,"e":13.25},{"sp":"kidnarr","en":"Look, a friend is here. Hi! Let's play together.","ko":"봐, 친구가 왔어. 안녕! 같이 놀자.","s":13.7,"e":17.94},{"sp":"kidnarr","en":"I go down the slide on my tummy. Look at me!","ko":"나는 배로 미끄럼틀을 내려가. 나 봐!","s":18.39,"e":21.71},{"sp":"kidnarr","en":"We run and hide, and we laugh.","ko":"우리는 달리고 숨고, 그리고 웃어.","s":22.16,"e":24.41},{"sp":"kidnarr","en":"Now it's time to go home. See you tomorrow!","ko":"이제 집에 갈 시간이야. 내일 보자!","s":24.86,"e":28.07},{"sp":"kidnarr","en":"Let's wash our hands. Splash, splash!","ko":"손 씻자. 첨벙, 첨벙!","s":28.52,"e":31.92}]},{"id":"kid-07","mode":"kid","emoji":"🛁","title":"Coco's Bath Time","titleKo":"코코 목욕 시간","tag":"강아지","dur":31.6,"src":"audio/kid-07.mp3","lines":[{"sp":"kidnarr","en":"It's bath time, Coco!","ko":"목욕할 시간이야, 코코!","s":0.5,"e":2.2},{"sp":"kidnarr","en":"Coco does not like water. No, no, no!","ko":"코코는 물을 싫어해. 싫어, 싫어!","s":2.65,"e":6.31},{"sp":"kidnarr","en":"I put bubbles on Coco's back.","ko":"나는 코코 등에 거품을 묻혀.","s":6.76,"e":8.94},{"sp":"kidnarr","en":"I dry Coco with a big towel.","ko":"나는 큰 수건으로 코코를 닦아 줘.","s":9.39,"e":11.64},{"sp":"kidnarr","en":"Rub, rub, rub. Now Coco is clean.","ko":"문지르고, 문지르고. 이제 코코는 깨끗해.","s":12.09,"e":15.79},{"sp":"kidnarr","en":"Now Coco is soft like a cloud.","ko":"이제 코코는 구름처럼 보들보들해.","s":16.24,"e":18.74},{"sp":"kidnarr","en":"Coco shakes, shake, shake! Water is everywhere.","ko":"코코가 흔들어, 흔들흔들! 물이 사방에 튀어.","s":19.19,"e":23.68},{"sp":"kidnarr","en":"Let's take a picture together. Cheese!","ko":"같이 사진 찍자. 치즈!","s":24.13,"e":26.99},{"sp":"kidnarr","en":"Good dog, Coco. You smell nice.","ko":"착하지, 코코. 너 냄새가 좋다.","s":27.44,"e":30.39}]},{"id":"kid-08","mode":"kid","emoji":"🚗","title":"The Little Blue Car","titleKo":"작은 파란 자동차","tag":"자동차","dur":34.1,"src":"audio/kid-08.mp3","lines":[{"sp":"kidnarr","en":"This is my little blue car.","ko":"이건 내 작은 파란 자동차야.","s":0.5,"e":2.23},{"sp":"kidnarr","en":"Vroom! The car goes down the road.","ko":"부릉! 자동차가 길을 달려.","s":2.63,"e":5.54},{"sp":"kidnarr","en":"My car is small, but it is strong.","ko":"내 자동차는 작지만 튼튼해.","s":5.94,"e":8.58},{"sp":"kidnarr","en":"It goes under the bridge. Beep, beep!","ko":"다리 밑으로 지나가. 빵빵!","s":8.98,"e":11.91},{"sp":"kidnarr","en":"It can go up the hill. Zoom, zoom!","ko":"언덕도 올라갈 수 있어. 슝슝!","s":12.31,"e":15.1},{"sp":"kidnarr","en":"It stops at the red light.","ko":"빨간불에서 멈춰.","s":15.5,"e":17.07},{"sp":"kidnarr","en":"I wash my car with a sponge. Rub, rub.","ko":"나는 스펀지로 차를 닦아. 문지르고, 문지르고.","s":17.47,"e":20.91},{"sp":"kidnarr","en":"Green light! Go, go, go!","ko":"초록불! 가자, 가자!","s":21.31,"e":23.95},{"sp":"kidnarr","en":"What a fun ride!","ko":"정말 재미있는 드라이브야!","s":24.35,"e":25.57},{"sp":"kidnarr","en":"Now it is time to park. Good job, little car!","ko":"이제 주차할 시간이야. 잘했어, 작은 자동차!","s":25.97,"e":29.55},{"sp":"kidnarr","en":"See you tomorrow, blue car. Good night!","ko":"내일 보자, 파란 자동차. 잘 자!","s":29.95,"e":32.86}]},{"id":"kid-09","mode":"kid","emoji":"⭐","title":"Stars and the Moon","titleKo":"별과 달","tag":"잠자리","dur":31.3,"src":"audio/kid-09.mp3","lines":[{"sp":"kidnarr","en":"Night is here. Look at the sky.","ko":"밤이 왔어. 하늘을 봐.","s":0.6,"e":3.11},{"sp":"kidnarr","en":"The moon follows us on the road.","ko":"달이 길 위에서 우리를 따라와.","s":3.71,"e":5.54},{"sp":"kidnarr","en":"The stars are small and bright.","ko":"별은 작고 반짝여.","s":6.14,"e":8.34},{"sp":"kidnarr","en":"The stars are blinking slowly.","ko":"별들이 천천히 깜빡여.","s":8.94,"e":11.37},{"sp":"kidnarr","en":"The moon is round like a ball.","ko":"달은 공처럼 둥글어.","s":11.97,"e":13.77},{"sp":"kidnarr","en":"I make a wish on the first star.","ko":"나는 첫 번째 별에 소원을 빌어.","s":14.37,"e":16.28},{"sp":"kidnarr","en":"Can you count the stars? One, two, three...","ko":"별을 세어 볼까? 하나, 둘, 셋...","s":16.88,"e":20.02},{"sp":"kidnarr","en":"The sky is sleeping now.","ko":"하늘이 이제 자고 있어.","s":20.62,"e":22.41},{"sp":"kidnarr","en":"Now close your eyes. The stars will stay.","ko":"이제 눈을 감아. 별은 그대로 있을 거야.","s":23.01,"e":26.64},{"sp":"kidnarr","en":"Good night, stars. Good night, moon.","ko":"잘 자, 별들아. 잘 자, 달아.","s":27.24,"e":29.94}]},{"id":"kid-10","mode":"kid","emoji":"🌛","title":"Good Night, Coco","titleKo":"잘 자, 코코","tag":"잠자리","dur":29.8,"src":"audio/kid-10.mp3","lines":[{"sp":"kidnarr","en":"The day is done. It's time to sleep.","ko":"하루가 끝났어. 잘 시간이야.","s":0.6,"e":3.56},{"sp":"kidnarr","en":"Coco, are you sleepy? Me too.","ko":"코코, 너 졸려? 나도 졸려.","s":4.16,"e":7.08},{"sp":"kidnarr","en":"My pajamas are warm. My bed is ready.","ko":"내 파자마는 따뜻해. 내 침대는 준비됐어.","s":7.68,"e":11.26},{"sp":"kidnarr","en":"I hug my blanket. It is soft and warm.","ko":"나는 이불을 꼭 안아. 이불은 폭신하고 따뜻해.","s":11.86,"e":15.65},{"sp":"kidnarr","en":"Coco curls up at my feet.","ko":"코코가 내 발치에서 동그랗게 말려.","s":16.25,"e":18.23},{"sp":"kidnarr","en":"I say good night to mom and dad.","ko":"나는 엄마랑 아빠한테 잘 자라고 말해.","s":18.83,"e":21.04},{"sp":"kidnarr","en":"Close your eyes. Take a deep breath.","ko":"눈을 감아. 깊게 숨을 쉬어.","s":21.64,"e":24.54},{"sp":"kidnarr","en":"Sweet dreams, Coco. See you in the morning.","ko":"좋은 꿈 꿔, 코코. 아침에 보자.","s":25.14,"e":28.41}]},{"id":"kid-11","mode":"kid","emoji":"🌧️","title":"Rainy Day Inside","titleKo":"비 오는 날 집에서","tag":"만들기","dur":33.8,"src":"audio/kid-11.mp3","lines":[{"sp":"kidnarr","en":"It is raining today. Drip, drop.","ko":"오늘은 비가 와. 똑, 똑.","s":0.5,"e":3.15},{"sp":"kidnarr","en":"I hear the rain on the roof. Tip, tap, tip, tap.","ko":"지붕에 떨어지는 빗소리가 들려. 틱, 탁, 틱, 탁.","s":3.6,"e":8.11},{"sp":"kidnarr","en":"We can't go outside, so let's play inside.","ko":"밖에 나갈 수 없으니까 집에서 놀자.","s":8.56,"e":11.57},{"sp":"kidnarr","en":"Let's build a tall tower with blocks.","ko":"블록으로 높은 탑을 쌓자.","s":12.02,"e":14.35},{"sp":"kidnarr","en":"We make a fort with pillows and blankets.","ko":"우리는 베개와 이불로 요새를 만들어.","s":14.8,"e":17.64},{"sp":"kidnarr","en":"Oh no! The tower falls down. Let's build again.","ko":"이런! 탑이 무너졌어. 다시 쌓자.","s":18.09,"e":22.77},{"sp":"kidnarr","en":"We drink warm cocoa inside our fort.","ko":"요새 안에서 따뜻한 코코아를 마셔.","s":23.22,"e":25.73},{"sp":"kidnarr","en":"We can draw a rainbow on the window.","ko":"우리는 창문에 무지개를 그릴 수 있어.","s":26.18,"e":28.21},{"sp":"kidnarr","en":"Rain, rain, go away. Come again another day.","ko":"비야, 비야, 저리 가. 다른 날 다시 와.","s":28.66,"e":32.57}]},{"id":"kid-12","mode":"kid","emoji":"🔢","title":"Let's Count Cars","titleKo":"자동차 세어 보기","tag":"숫자","dur":36.3,"src":"audio/kid-12.mp3","lines":[{"sp":"kidnarr","en":"Let's count the cars.","ko":"자동차를 세어 보자.","s":0.5,"e":1.89},{"sp":"kidnarr","en":"One red car. Two blue cars.","ko":"빨간 자동차 하나. 파란 자동차 둘.","s":2.34,"e":5.02},{"sp":"kidnarr","en":"Three yellow cars. Four green cars.","ko":"노란 자동차 셋. 초록 자동차 넷.","s":5.47,"e":8.28},{"sp":"kidnarr","en":"Seven orange cars. Eight purple cars.","ko":"주황색 자동차 일곱. 보라색 자동차 여덟.","s":8.73,"e":12.06},{"sp":"kidnarr","en":"Five white cars. Six black cars.","ko":"하얀 자동차 다섯. 검은 자동차 여섯.","s":12.51,"e":15.63},{"sp":"kidnarr","en":"Nine gray cars. Ten pink cars.","ko":"회색 자동차 아홉. 분홍색 자동차 열.","s":16.08,"e":19.13},{"sp":"kidnarr","en":"How many cars? Six cars!","ko":"자동차가 몇 대지? 여섯 대!","s":19.58,"e":22.22},{"sp":"kidnarr","en":"Ten cars are waiting at the light.","ko":"열 대의 자동차가 신호등 앞에서 기다려.","s":22.67,"e":24.69},{"sp":"kidnarr","en":"Great job! Let's count again.","ko":"잘했어! 다시 세어 보자.","s":25.14,"e":27.73},{"sp":"kidnarr","en":"One, two, three, four, five, six, seven, eight, nine, ten!","ko":"하나부터 열까지!","s":28.18,"e":35.01}]},{"id":"mom-01","mode":"mom","emoji":"💛","title":"Praise & Encouragement","titleKo":"칭찬과 격려 — 엄마표 영어","tag":"해율이랑 쓰는 영어","dur":46.2,"src":"audio/mom-01.mp3","lines":[{"sp":"narr","en":"When your child finishes something, praise the effort, not just the result.","ko":"아이가 무언가를 해냈을 때는 결과보다 애쓴 점을 칭찬해 주세요.","s":0.6,"e":5.55},{"sp":"narr","en":"When your child helps you, say it out loud.","ko":"아이가 도와줬을 때는 소리 내어 말해 주세요.","s":6.05,"e":8.44},{"sp":"mom","en":"Good job, honey! You did it all by yourself.","ko":"잘했어! 네가 혼자서 해냈구나.","s":8.94,"e":12.67},{"sp":"mom","en":"Thank you for helping me. You are such a big help.","ko":"도와줘서 고마워. 네가 정말 큰 힘이야.","s":13.17,"e":16.79},{"sp":"kid","en":"I did it!","ko":"내가 해냈어!","s":17.29,"e":17.97},{"sp":"mom","en":"You should be proud of yourself.","ko":"스스로가 자랑스러울 거야.","s":18.47,"e":20.09},{"sp":"narr","en":"When your child makes a mistake, keep it light.","ko":"아이가 실수했을 때는 가볍게 넘겨 주세요.","s":20.59,"e":23.26},{"sp":"mom","en":"That's okay. Everyone makes mistakes. Let's try again.","ko":"괜찮아. 누구나 실수해. 다시 해 보자.","s":23.76,"e":29.34},{"sp":"kid","en":"Okay. I can do it.","ko":"응, 나 할 수 있어.","s":29.84,"e":31.56},{"sp":"narr","en":"And at the end of a hard day, these few words are enough.","ko":"힘든 하루가 끝났을 때는 이 한마디면 충분합니다.","s":32.06,"e":35.41},{"sp":"mom","en":"I saw how hard you worked today. I'm proud of you.","ko":"오늘 네가 얼마나 애썼는지 봤어. 정말 자랑스러워.","s":35.91,"e":39.5},{"sp":"narr","en":"Short, warm sentences like these become the voice your child remembers.","ko":"이런 짧고 따뜻한 문장이 아이 기억 속에 남는 목소리가 됩니다.","s":40.0,"e":44.87}]},{"id":"mom-02","mode":"mom","emoji":"🌤️","title":"Morning Routine","titleKo":"아침 일과 — 엄마표 영어","tag":"해율이랑 쓰는 영어","dur":53.3,"src":"audio/mom-02.mp3","lines":[{"sp":"narr","en":"Here is a simple morning routine you can say in English.","ko":"아침에 그대로 쓸 수 있는 영어 문장들입니다.","s":0.6,"e":4.16},{"sp":"mom","en":"Good morning, sweetie. Did you sleep well?","ko":"좋은 아침이야. 잘 잤어?","s":4.61,"e":7.98},{"sp":"narr","en":"And when the morning gets busy, these words help.","ko":"아침이 바빠질 때는 이런 말이 도움이 됩니다.","s":8.43,"e":11.08},{"sp":"kid","en":"Yes! Good morning, Mom.","ko":"응! 좋은 아침이야, 엄마.","s":11.53,"e":13.68},{"sp":"mom","en":"Let's wash your face and brush your teeth.","ko":"세수하고 이 닦자.","s":14.13,"e":16.44},{"sp":"kid","en":"I can do it myself.","ko":"나 혼자 할 수 있어.","s":16.89,"e":18.19},{"sp":"mom","en":"Hurry, hurry! We are going to be late. Let me help you.","ko":"서둘러! 늦겠어. 내가 도와줄게.","s":18.64,"e":23.96},{"sp":"mom","en":"Wow, you are getting so big. What would you like for breakfast?","ko":"와, 정말 많이 컸구나. 아침으로 뭐 먹고 싶어?","s":24.41,"e":29.05},{"sp":"kid","en":"Wait for me!","ko":"나 기다려 줘!","s":29.5,"e":30.27},{"sp":"kid","en":"I want eggs and milk.","ko":"달걀이랑 우유 먹고 싶어.","s":30.72,"e":32.07},{"sp":"mom","en":"Okay. I'm right here. Take my hand.","ko":"응. 여기 있어. 손 잡아.","s":32.52,"e":36.87},{"sp":"mom","en":"Okay. Eat slowly. We have time.","ko":"그래. 천천히 먹어. 시간 있어.","s":37.32,"e":41.7},{"sp":"narr","en":"The same words every morning help your child understand without translation.","ko":"매일 같은 문장을 반복하면 아이가 해석 없이도 알아듣게 됩니다.","s":42.15,"e":46.87},{"sp":"mom","en":"Shoes on! Let's go. Have a wonderful day!","ko":"신발 신자! 가자. 멋진 하루 보내!","s":47.32,"e":52.05}]},{"id":"mom-03","mode":"mom","emoji":"📖","title":"Reading a Book Together","titleKo":"같이 책 읽기 — 엄마표 영어","tag":"해율이랑 쓰는 영어","dur":50.8,"src":"audio/mom-03.mp3","lines":[{"sp":"narr","en":"Reading together is the best English time of the day. Ask simple questions.","ko":"같이 책 읽는 시간은 하루 중 가장 좋은 영어 시간입니다. 쉬운 질문을 던져 보세요.","s":0.6,"e":5.24},{"sp":"narr","en":"And when your child reads a word alone, celebrate it.","ko":"아이가 단어를 혼자 읽었을 때는 함께 기뻐해 주세요.","s":5.69,"e":9.25},{"sp":"mom","en":"Let's read a book together. Pick one you like.","ko":"같이 책 읽자. 네가 좋아하는 걸 골라 봐.","s":9.7,"e":13.24},{"sp":"mom","en":"You read that word all by yourself. Amazing!","ko":"그 단어를 혼자 읽었구나. 정말 대단해!","s":13.69,"e":17.43},{"sp":"kid","en":"This one! The dog book.","ko":"이거! 강아지 책.","s":17.88,"e":19.88},{"sp":"mom","en":"Good choice. Look at the cover. What do you see?","ko":"좋은 선택이야. 표지를 봐. 뭐가 보여?","s":20.33,"e":25.07},{"sp":"kid","en":"A puppy!","ko":"강아지!","s":25.52,"e":26.34},{"sp":"mom","en":"Yes! Let's read. Repeat after me: The puppy runs fast.","ko":"맞아! 읽어 보자. 따라 해 봐. 강아지가 빨리 달려.","s":26.79,"e":32.85},{"sp":"kid","en":"The puppy runs fast.","ko":"강아지가 빨리 달려.","s":33.3,"e":34.77},{"sp":"mom","en":"Great! Now, what will the puppy do next?","ko":"잘했어! 이제 강아지가 뭘 할까?","s":35.22,"e":38.91},{"sp":"kid","en":"Maybe he will eat.","ko":"아마 밥을 먹을 거 같아.","s":39.36,"e":40.37},{"sp":"narr","en":"Don't test your child. Just wonder together, and the words will stick.","ko":"아이를 시험하지 말고 함께 궁금해해 주세요. 그러면 단어가 남습니다.","s":40.82,"e":45.31},{"sp":"mom","en":"One more page? Okay, just one more.","ko":"한 장만 더 볼까? 그래, 딱 한 장만.","s":45.76,"e":49.5}]},{"id":"mom-04","mode":"mom","emoji":"🛝","title":"At the Playground","titleKo":"놀이터에서 — 엄마표 영어","tag":"해율이랑 쓰는 영어","dur":44.8,"src":"audio/mom-04.mp3","lines":[{"sp":"narr","en":"At the playground, English can be short and playful.","ko":"놀이터에서는 영어가 짧고 신나도 됩니다.","s":0.6,"e":3.82},{"sp":"mom","en":"Look at that slide! Do you want to try?","ko":"저 미끄럼틀 봐! 타 볼래?","s":4.27,"e":7.44},{"sp":"mom","en":"Hold my hand when we cross the street.","ko":"길을 건널 때는 내 손을 잡아.","s":7.89,"e":9.94},{"sp":"kid","en":"Yes! Watch me!","ko":"응! 나 봐!","s":10.39,"e":12.13},{"sp":"mom","en":"It's getting dark. Let's say goodbye to the slide.","ko":"어두워지네. 미끄럼틀에 인사하자.","s":12.58,"e":16.31},{"sp":"mom","en":"Be careful. Hold on tight. Wow, you did it!","ko":"조심해. 꼭 잡아. 와, 해냈구나!","s":16.76,"e":21.96},{"sp":"mom","en":"Now let's play tag. You run and I'll catch you!","ko":"이제 술래잡기 하자. 네가 도망가면 내가 잡을 거야!","s":22.41,"e":26.29},{"sp":"kid","en":"You can't catch me!","ko":"엄마는 나 못 잡아!","s":26.74,"e":27.81},{"sp":"mom","en":"I'm going to get you! Ready or not, here I come.","ko":"잡으러 간다! 준비됐든 안 됐든 간다~","s":28.26,"e":32.3},{"sp":"narr","en":"Repeat the same phrases each time you play. Children learn best through routine.","ko":"놀 때마다 같은 표현을 반복해 주세요. 아이는 반복으로 가장 잘 배웁니다.","s":32.75,"e":38.3},{"sp":"mom","en":"Five more minutes, then we go home. Say bye-bye to the slide.","ko":"5분만 더 놀고 집에 가자. 미끄럼틀에 인사해.","s":38.75,"e":43.51}]},{"id":"mom-05","mode":"mom","emoji":"🌜","title":"Bedtime Talk","titleKo":"잠자리 대화 — 엄마표 영어","tag":"해율이랑 쓰는 영어","dur":52.7,"src":"audio/mom-05.mp3","lines":[{"sp":"narr","en":"Bedtime is a quiet, precious time for English.","ko":"잠자리는 조용하고 소중한 영어 시간입니다.","s":0.6,"e":4.12},{"sp":"narr","en":"If your child is worried, make the world feel small and safe.","ko":"아이가 걱정스러워하면 세상이 작고 안전하게 느껴지도록 해 주세요.","s":4.67,"e":8.83},{"sp":"mom","en":"It's time for bed, my love. Let's put on your pajamas.","ko":"잘 시간이야. 파자마 입자.","s":9.38,"e":13.88},{"sp":"kid","en":"Can I have a story?","ko":"이야기 하나 들려줄 수 있어?","s":14.43,"e":15.45},{"sp":"mom","en":"Of course. But first, let's talk about today. What was the best part?","ko":"그럼. 그런데 먼저 오늘 이야기 좀 하자. 가장 좋았던 건 뭐였어?","s":16.0,"e":22.22},{"sp":"mom","en":"You are safe. I am right here.","ko":"너는 안전해. 나는 바로 여기 있어.","s":22.77,"e":25.71},{"sp":"kid","en":"Playing with Coco.","ko":"코코랑 논 거.","s":26.26,"e":27.5},{"sp":"mom","en":"That sounds lovely. What made you laugh today?","ko":"멋지다. 오늘 뭐가 웃겼어?","s":28.05,"e":31.58},{"sp":"kid","en":"When Coco ran with the ball.","ko":"코코가 공 물고 달릴 때.","s":32.13,"e":33.8},{"sp":"mom","en":"I love your laugh. Close your eyes now. I'll sing you a song.","ko":"네 웃음이 정말 좋아. 이제 눈 감아. 노래 불러 줄게.","s":34.35,"e":39.92},{"sp":"narr","en":"End the day with only warm words. No questions about what went wrong.","ko":"하루는 따뜻한 말로만 마무리하세요. 잘못한 것을 묻지 마세요.","s":40.47,"e":45.19},{"sp":"mom","en":"Good night, my sweet boy. Sweet dreams. I love you.","ko":"잘 자, 내 사랑. 좋은 꿈 꿔. 사랑해.","s":45.74,"e":51.32}]},{"id":"mom-06","mode":"mom","emoji":"☕","title":"Ten Minutes in a Cafe","titleKo":"카페에서의 10분","tag":"엄마 일상 영어","dur":50.9,"src":"audio/mom-06.mp3","lines":[{"sp":"narr","en":"Ten minutes in a cafe. A short essay.","ko":"카페에서의 10분. 짧은 에세이입니다.","s":0.7,"e":3.46},{"sp":"mom","en":"I love the first ten minutes in a cafe.","ko":"나는 카페에서의 첫 10분을 좋아한다.","s":4.06,"e":6.41},{"sp":"mom","en":"Before the coffee comes, there is a small quiet space that belongs to no one.","ko":"커피가 나오기 전, 누구의 것도 아닌 작고 조용한 공간이 있다.","s":7.01,"e":11.51},{"sp":"mom","en":"I put my phone away. I listen to the cups, the soft music, the door opening and closing.","ko":"나는 휴대폰을 내려놓는다. 컵 소리, 잔잔한 음악, 문이 열리고 닫히는 소리를 듣는다.","s":12.11,"e":18.56},{"sp":"mom","en":"I order the same thing every time: a flat white, and a slice of butter cake if I am feeling brave.","ko":"늘 같은 걸 주문한다. 플랫화이트, 용기가 나면 버터 케이크 한 조각까지.","s":19.16,"e":25.12},{"sp":"mom","en":"When the coffee arrives, I hold the cup with both hands. It is warm.","ko":"커피가 오면 두 손으로 컵을 감싼다. 따뜻하다.","s":25.72,"e":30.81},{"sp":"mom","en":"For a moment I am not only a mother of a seven-year-old boy. I am just a person sitting by a window.","ko":"잠깐 동안 나는 일곱 살 남자아이의 엄마가 아니라, 창가에 앉은 한 사람일 뿐이다.","s":31.41,"e":37.76},{"sp":"mom","en":"Then I open my notebook and write down three things I want to do this week. Not ten. Three.","ko":"그러고 나서 수첩을 펴고 이번 주에 하고 싶은 일 세 가지를 적는다. 열 가지가 아니라, 세 가지.","s":38.36,"e":45.41},{"sp":"mom","en":"The coffee is finished too soon, but the quiet stays with me.","ko":"커피는 너무 빨리 사라지지만, 그 조용함은 내게 남는다.","s":46.01,"e":49.49}]},{"id":"mom-07","mode":"mom","emoji":"🌊","title":"A Small Trip","titleKo":"작은 여행","tag":"엄마 일상 영어","dur":46.9,"src":"audio/mom-07.mp3","lines":[{"sp":"narr","en":"A small trip with a child. A short essay.","ko":"아이와 다녀온 작은 여행. 짧은 에세이입니다.","s":0.7,"e":3.5},{"sp":"mom","en":"Last weekend we took a small trip. Not far, only an hour by car.","ko":"지난 주말 우리는 작은 여행을 다녀왔다. 멀지 않게, 차로 한 시간.","s":4.1,"e":9.44},{"sp":"mom","en":"My son packed his own bag, and he was so proud of it.","ko":"아들은 자기 가방을 스스로 쌌고, 무척 자랑스러워했다.","s":10.04,"e":13.31},{"sp":"mom","en":"We drove with the windows down and the radio on.","ko":"우리는 창문을 열고 라디오를 켜고 달렸다.","s":13.91,"e":16.42},{"sp":"mom","en":"When we arrived, the first thing he wanted to do was find the sea.","ko":"도착하자마자 아들이 가장 먼저 하고 싶어 한 건 바다를 찾는 일이었다.","s":17.02,"e":20.6},{"sp":"mom","en":"The water was cold, but he didn't care. He ran in and out of the waves, laughing at every one.","ko":"물은 차가웠지만 아들은 신경 쓰지 않았다. 파도 속을 들락날락하며 매번 웃었다.","s":21.2,"e":27.7},{"sp":"mom","en":"I sat on the sand and watched him. I didn't take out my phone. I just watched.","ko":"나는 모래 위에 앉아 아이를 바라봤다. 휴대폰은 꺼내지 않았다. 그냥 바라봤다.","s":28.3,"e":34.72},{"sp":"mom","en":"On the way home, he fell asleep with his head against my arm.","ko":"돌아오는 길에 아이는 내 팔에 머리를 대고 잠들었다.","s":35.32,"e":38.76},{"sp":"mom","en":"These are the days I want to remember. Nothing special, just us, and the sound of the sea.","ko":"이런 날을 기억하고 싶다. 특별할 것도 없이, 우리와 바다 소리뿐인 날.","s":39.36,"e":45.51}]},{"id":"mom-08","mode":"mom","emoji":"📷","title":"The Camera I Didn't Know I Needed","titleKo":"내가 몰랐던 카메라","tag":"엄마 일상 영어","dur":50.1,"src":"audio/mom-08.mp3","lines":[{"sp":"narr","en":"About photography. A short essay.","ko":"사진에 관한 짧은 에세이입니다.","s":0.7,"e":3.26},{"sp":"narr","en":"Three years ago, my husband gave me a small camera.","ko":"삼 년 전 남편이 작은 카메라를 선물했다.","s":3.86,"e":6.9},{"sp":"narr","en":"I didn't know how to use it, so I took pictures of everything: the kitchen, the laundry, the same tree outside my window.","ko":"사용법을 몰라서 닥치는 대로 찍었다. 부엌, 빨래, 창밖의 늘 같은 나무.","s":7.5,"e":15.29},{"sp":"narr","en":"Now I know what I love. I love the light in the late afternoon.","ko":"이제 내가 무엇을 좋아하는지 안다. 늦은 오후의 빛을 좋아한다.","s":15.89,"e":19.46},{"sp":"narr","en":"I still take bad photos. That is part of it.","ko":"지금도 망친 사진을 찍는다. 그것도 사진의 일부다.","s":20.06,"e":22.67},{"sp":"narr","en":"I love my son's hands, small and dirty from playing.","ko":"놀다가 작고 더러워진 아들의 손을 좋아한다.","s":23.27,"e":26.57},{"sp":"narr","en":"I love the way our dog sleeps with one ear open.","ko":"우리 강아지가 한쪽 귀를 열어 둔 채 자는 모습을 좋아한다.","s":27.17,"e":29.83},{"sp":"narr","en":"When I look at these photos, I see a life that looked ordinary while I was living it.","ko":"이 사진들을 보면, 살아가는 동안에는 평범해 보였던 삶이 보인다.","s":30.43,"e":35.34},{"sp":"narr","en":"But every week there is one small picture that says: this was my life, and it was good.","ko":"그래도 매주 한 장의 작은 사진이 말한다. 이것이 내 삶이었고, 좋았다고.","s":35.94,"e":41.18},{"sp":"narr","en":"That is the strange gift of a camera. You take a picture to keep a moment, and later you find out it kept you too.","ko":"그게 카메라의 이상한 선물이다. 순간을 붙잡으려 사진을 찍는데, 나중에 보면 그 사진이 나를 붙잡아 주고 있다.","s":41.78,"e":48.72}]},{"id":"mom-09","mode":"mom","emoji":"🍞","title":"An Ordinary Monday","titleKo":"평범한 월요일","tag":"엄마 일상 영어","dur":51.6,"src":"audio/mom-09.mp3","lines":[{"sp":"narr","en":"Small joys of an ordinary day. A short essay.","ko":"평범한 하루의 작은 기쁨. 짧은 에세이입니다.","s":0.7,"e":3.94},{"sp":"narr","en":"Some days are so ordinary that they disappear.","ko":"어떤 날은 너무 평범해서 그냥 사라진다.","s":4.54,"e":7.49},{"sp":"narr","en":"Monday was like that. I woke up early, washed the rice, and cut an apple into small pieces.","ko":"월요일이 그랬다. 일찍 일어나 쌀을 씻고, 사과를 작게 잘랐다.","s":8.09,"e":14.2},{"sp":"narr","en":"My son ate half and gave the rest to the dog.","ko":"아들은 반만 먹고 나머지는 강아지에게 주었다.","s":14.8,"e":17.69},{"sp":"narr","en":"After work, I walked home the long way. The air smelled like rain, but it never rained.","ko":"퇴근 후에는 먼 길로 걸어서 집에 갔다. 비 냄새가 났지만 비는 오지 않았다.","s":18.29,"e":23.86},{"sp":"narr","en":"I bought two pieces of bread from the bakery near the crossing.","ko":"건널목 근처 빵집에서 빵 두 개를 샀다.","s":24.46,"e":27.86},{"sp":"narr","en":"At home, we ate them warm with milk, sitting on the floor, watching the sky turn pink.","ko":"집에서 우리는 바닥에 앉아 하늘이 분홍빛으로 물드는 걸 보며 따뜻한 빵을 우유와 먹었다.","s":28.46,"e":34.46},{"sp":"narr","en":"Nothing happened. Nobody called. Nothing was finished.","ko":"아무 일도 없었다. 아무도 전화하지 않았다. 아무것도 끝나지 않았다.","s":35.06,"e":38.62},{"sp":"narr","en":"And still, when I lay down that night, I thought: I would like one more day like this.","ko":"그런데도 그날 밤 누우면서 생각했다. 이런 하루가 하루 더 있었으면 좋겠다고.","s":39.22,"e":44.72},{"sp":"narr","en":"Ordinary is not empty. Ordinary is full of things that are still here.","ko":"평범함은 비어 있지 않다. 평범함은 아직 여기에 있는 것들로 가득하다.","s":45.32,"e":50.15}]},{"id":"mom-10","mode":"mom","emoji":"💬","title":"Two Friends on the Phone","titleKo":"친구와의 전화 통화","tag":"엄마 일상 영어","dur":53.8,"src":"audio/mom-10.mp3","lines":[{"sp":"narr","en":"A short phone call between two friends, on a weekday evening.","ko":"평일 저녁, 두 친구의 짧은 전화 통화입니다.","s":0.7,"e":4.46},{"sp":"mom","en":"Hey! It's been so long. How are you?","ko":"야! 진짜 오랜만이야. 어떻게 지내?","s":4.86,"e":9.25},{"sp":"friend","en":"I'm good! Tired, but good. How is your son?","ko":"잘 지내! 피곤하지만 괜찮아. 아들은 어때?","s":9.65,"e":13.07},{"sp":"mom","en":"He started first grade. He is taller than me now, I swear.","ko":"초등학교 1학년 시작했어. 이제 나보다 키가 커, 정말이야.","s":13.47,"e":18.19},{"sp":"friend","en":"Already? Time goes so fast. Are you sleeping enough?","ko":"벌써? 시간 진짜 빠르다. 잠은 충분히 자?","s":18.59,"e":22.43},{"sp":"mom","en":"Barely. There is so much to do at night.","ko":"겨우 자. 밤에 할 일이 너무 많아.","s":22.83,"e":26.19},{"sp":"friend","en":"I know. But listen. Do you remember that little bakery near your old apartment?","ko":"알아. 그런데 말이야. 예전에 살던 집 근처 그 작은 빵집 기억나?","s":26.59,"e":31.58},{"sp":"mom","en":"Of course. The butter bread.","ko":"당연하지. 그 버터 빵.","s":31.98,"e":34.74},{"sp":"friend","en":"It's closing next month. The owner is retiring.","ko":"다음 달에 문 닫아. 사장님이 은퇴하신대.","s":35.14,"e":38.38},{"sp":"mom","en":"No way. That's so sad.","ko":"말도 안 돼. 너무 아쉽다.","s":38.78,"e":41.64},{"sp":"friend","en":"Should we go one last time? Saturday?","ko":"마지막으로 한 번 가 볼까? 토요일에?","s":42.04,"e":44.49},{"sp":"mom","en":"Yes. Let's steal an hour for ourselves.","ko":"응. 우리를 위해 한 시간만 훔쳐 보자.","s":44.89,"e":48.47},{"sp":"friend","en":"Perfect. Same old order.","ko":"좋아. 늘 먹던 걸로.","s":48.87,"e":51.12},{"sp":"mom","en":"Same old order.","ko":"늘 먹던 걸로.","s":51.52,"e":52.6}]}];
+</script>
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+  const au = $('#au');
+  const byId = {}; TRACKS.forEach(t => byId[t.id] = t);
+  const KID = TRACKS.filter(t => t.mode === 'kid');
+  const MOM = TRACKS.filter(t => t.mode === 'mom');
+
+  const S = {
+    mode: 'kid',
+    queue: KID.map(t => t.id),
+    qi: 0,
+    cur: null,
+    repeatAll: true,
+    shuffle: false,
+    auto: true,
+    rate: 1,
+    script: false,
+    timerEnd: 0,
+    timerMin: 0,
+    played: [],
+    pos: 0
+  };
+  const KEY = 'haeyuli_english_radio_v1';
+
+  /* ---------- storage ---------- */
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        mode:S.mode, repeatAll:S.repeatAll, shuffle:S.shuffle, auto:S.auto,
+        rate:S.rate, script:S.script, lastId:S.cur?S.cur.id:null, pos:au.currentTime||0, q:S.qi
+      }));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      const v = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if(typeof v.repeatAll === 'boolean') S.repeatAll = v.repeatAll;
+      if(typeof v.shuffle === 'boolean') S.shuffle = v.shuffle;
+      if(typeof v.auto === 'boolean') S.auto = v.auto;
+      if(typeof v.rate === 'number') S.rate = v.rate;
+      if(typeof v.script === 'boolean') S.script = v.script;
+      if(v.mode === 'mom' || v.mode === 'kid') S.mode = v.mode;
+      return v;
+    }catch(e){ return {}; }
+  }
+
+  /* ---------- helpers ---------- */
+  const fmt = s => {
+    if(!isFinite(s) || s < 0) s = 0;
+    s = Math.round(s);
+    const m = Math.floor(s/60), r = s%60;
+    return m + ':' + (r<10?'0':'') + r;
+  };
+  const mmss = s => {
+    if(!isFinite(s) || s<0) s = 0;
+    s = Math.ceil(s);
+    const m = Math.floor(s/60), r = s%60;
+    return m + ':' + (r<10?'0':'') + r;
+  };
+  let toastT = null;
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove('on'), 2200);
+  }
+
+  /* ---------- rendering ---------- */
+  function trackEl(t){
+    const b = document.createElement('button');
+    b.className = 'track';
+    b.dataset.id = t.id;
+    b.innerHTML =
+      '<span class="em">' + t.emoji + '</span>' +
+      '<span class="tx"><span class="t1">' + esc(t.title) + '</span>' +
+      '<span class="t2">' + esc(t.titleKo) + '</span>' +
+      '<span class="tt"><span class="pill">' + esc(t.tag) + '</span><span>' + fmt(t.dur) + '</span>' +
+      (t.lines.length>1 && t.mode==='mom' ? '<span>· 대화 ' + t.lines.length + '문장</span>' : '') +
+      '</span></span>' +
+      '<span class="go">▶</span>';
+    b.addEventListener('click', () => { setQueueFor(t.mode); playTrack(t.id); });
+    return b;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  function renderLists(){
+    const lk = $('#listKid'); lk.innerHTML = '';
+    KID.forEach(t => lk.appendChild(trackEl(t)));
+    const la = $('#listMomA'); la.innerHTML = '';
+    MOM.filter(t => t.tag === '해율이랑 쓰는 영어').forEach(t => la.appendChild(trackEl(t)));
+    const lb = $('#listMomB'); lb.innerHTML = '';
+    MOM.filter(t => t.tag !== '해율이랑 쓰는 영어').forEach(t => lb.appendChild(trackEl(t)));
+    const totK = KID.reduce((a,t)=>a+t.dur,0), totM = MOM.reduce((a,t)=>a+t.dur,0);
+    $('#statKid').innerHTML = KID.length + '편 · 약 ' + Math.round(totK/60) + '분<br>전체 반복 재생';
+    $('#statMom').innerHTML = MOM.length + '편 · 약 ' + Math.round(totM/60) + '분<br>이어서 자동 재생';
+  }
+
+  function markActive(){
+    const playing = !au.paused;
+    $$('.track').forEach(el => {
+      const on = !!(S.cur && el.dataset.id === S.cur.id);
+      el.classList.toggle('on', on);
+      el.querySelector('.go').textContent = on && playing ? '❚❚' : '▶';
+    });
+  }
+
+  function renderScript(){
+    const box = $('#scriptBody');
+    box.innerHTML = '';
+    if(!S.cur) return;
+    S.cur.lines.forEach((ln, i) => {
+      const d = document.createElement('div');
+      d.className = 'ln'; d.dataset.i = i;
+      const who = ln.sp === 'mom' ? '엄마 (Jenny)' : ln.sp === 'kid' ? '아이 (Ava)' :
+                  ln.sp === 'friend' ? '친구 (Emma)' : '';
+      d.innerHTML = (who ? '<div class="sp">' + who + '</div>' : '') +
+        '<div class="en">' + esc(ln.en) + '</div><div class="ko">' + esc(ln.ko) + '</div>';
+      box.appendChild(d);
+    });
+    box.scrollTop = 0;
+    highlight(true);
+  }
+  let lastHi = -1;
+  function highlight(force){
+    if(!S.cur || !S.script) return;
+    const t = au.currentTime || 0;
+    let idx = -1;
+    for(let i=0;i<S.cur.lines.length;i++){
+      const ln = S.cur.lines[i];
+      if(t >= ln.s - 0.15 && t < ln.e + 0.35) { idx = i; break; }
+    }
+    if(idx < 0){
+      for(let i=0;i<S.cur.lines.length;i++){ if(t >= S.cur.lines[i].s) idx = i; }
+    }
+    if(idx === lastHi && !force) return;
+    lastHi = idx;
+    const box = $('#scriptBody');
+    $$('#scriptBody .ln').forEach((el,i) => el.classList.toggle('act', i === idx));
+    const act = box.querySelector('.ln.act');
+    if(act){
+      const top = act.offsetTop - box.clientHeight * 0.42;
+      box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
+  /* ---------- playback ---------- */
+  function setQueueFor(mode){
+    S.mode = mode;
+    S.queue = (mode === 'kid' ? KID : MOM).map(t => t.id);
+    S.played = [];
+    if(S.cur) {
+      const i = S.queue.indexOf(S.cur.id);
+      S.qi = i >= 0 ? i : 0;
+    }
+  }
+
+  function playTrack(id, seekTo){
+    const t = byId[id];
+    if(!t) return;
+    const same = S.cur && S.cur.id === id;
+    S.cur = t;
+    const qi = S.queue.indexOf(id);
+    if(qi >= 0) S.qi = qi;
+    else { setQueueFor(t.mode); S.qi = S.queue.indexOf(id); }
+    if(!same || !au.src || au.src.indexOf(t.src) < 0){
+      au.src = t.src;
+      if(seekTo) au.addEventListener('loadedmetadata', function once(){ au.removeEventListener('loadedmetadata', once); try{au.currentTime = seekTo;}catch(e){} }, {once:true});
+    } else if(seekTo){
+      try{ au.currentTime = seekTo; }catch(e){}
+    }
+    au.playbackRate = S.rate;
+    const p = au.play();
+    if(p && p.catch) p.catch(()=>{ setPlayIcon(false); });
+    updateNow(); markActive(); renderScript(); save();
+  }
+
+  function updateNow(){
+    const t = S.cur;
+    if(!t){
+      $('#npTitle').textContent = '트랙을 골라 주세요';
+      $('#npSub').textContent = '해율이용 12편 · 엄마용 10편';
+      return;
+    }
+    $('#npEm').textContent = t.emoji;
+    $('#npTitle').textContent = t.title;
+    $('#npSub').textContent = t.titleKo;
+    $('#miniTitle').textContent = t.title;
+    $('#npCount').textContent = (S.qi + 1) + ' / ' + S.queue.length;
+    $('#dock').dataset.mode = t.mode;
+    setMediaSession(t);
+  }
+
+  function setPlayIcon(playing){
+    $('#btnPlay').textContent = playing ? '❚❚' : '▶';
+    $('#miniIco').textContent = playing ? '❚❚' : '▶';
+    markActive();
+    if('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  }
+
+  function nextId(dir){
+    if(!S.queue.length) return null;
+    if(S.shuffle){
+      if(S.played.length >= S.queue.length) S.played = [];
+      const pool = S.queue.filter(id => S.played.indexOf(id) < 0 && (!S.cur || id !== S.cur.id));
+      if(!pool.length) return S.repeatAll || dir > 0 ? S.queue[0] : null;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      return pick;
+    }
+    let i = S.qi + dir;
+    if(i >= S.queue.length){
+      if(!S.repeatAll && !S.auto) return null;
+      i = 0;
+    }
+    if(i < 0) i = S.queue.length - 1;
+    return S.queue[i];
+  }
+
+  function advance(auto){
+    if(auto && !S.auto){ setPlayIcon(false); return; }
+    const id = nextId(1);
+    if(!id){ setPlayIcon(false); return; }
+    if(S.shuffle) S.played.push(id);
+    playTrack(id);
+  }
+
+  function toggle(){
+    if(!S.cur){ playTrack(S.queue[0] || KID[0].id); return; }
+    if(au.paused){
+      if(!au.src) playTrack(S.cur.id);
+      else au.play().catch(()=>toast('한 번 더 눌러 주세요'));
+    } else au.pause();
+  }
+
+  /* ---------- media session ---------- */
+  function setMediaSession(t){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: t.title, artist: t.titleKo, album: '해율이 & 엄마 영어 흘려듣기 라디오'
+      });
+    }catch(e){}
+  }
+  function initSession(){
+    if(!('mediaSession' in navigator)) return;
+    const A = navigator.mediaSession;
+    try{
+      A.setActionHandler('play', () => toggle());
+      A.setActionHandler('pause', () => toggle());
+      A.setActionHandler('previoustrack', () => { const id = nextId(-1); if(id){ if(S.shuffle) S.played.push(id); playTrack(id);} });
+      A.setActionHandler('nexttrack', () => { const id = nextId(1); if(id){ if(S.shuffle) S.played.push(id); playTrack(id);} });
+    }catch(e){}
+  }
+
+  /* ---------- seek ---------- */
+  const bar = $('#bar');
+  let dragging = false;
+  function seekFromEvent(e){
+    const r = bar.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const f = Math.max(0, Math.min(1, x / r.width));
+    if(isFinite(au.duration) && au.duration > 0) au.currentTime = f * au.duration;
+    paint();
+  }
+  bar.addEventListener('pointerdown', e => { dragging = true; bar.setPointerCapture(e.pointerId); seekFromEvent(e); });
+  bar.addEventListener('pointermove', e => { if(dragging) seekFromEvent(e); });
+  bar.addEventListener('pointerup', e => { dragging = false; });
+  bar.addEventListener('pointercancel', () => { dragging = false; });
+
+  function paint(){
+    const d = au.duration || (S.cur ? S.cur.dur : 0);
+    const c = au.currentTime || 0;
+    const f = d ? Math.min(1, c / d) : 0;
+    $('#fill').style.width = (f * 100) + '%';
+    $('#knob').style.left = (f * 100) + '%';
+    $('#tCur').textContent = fmt(c);
+    $('#tDur').textContent = fmt(d);
+  }
+
+  au.addEventListener('timeupdate', () => {
+    if(!dragging) paint();
+    highlight(false);
+    if('mediaSession' in navigator && navigator.mediaSession.setPositionState && isFinite(au.duration) && au.duration > 0){
+      try{ navigator.mediaSession.setPositionState({duration: au.duration, position: Math.min(au.currentTime, au.duration), playbackRate: au.playbackRate}); }catch(e){}
+    }
+    if(Math.floor(au.currentTime) % 5 === 0 && Math.floor(au.currentTime) !== S.pos){ S.pos = Math.floor(au.currentTime); save(); }
+  });
+  au.addEventListener('loadedmetadata', () => { au.playbackRate = S.rate; paint(); });
+  au.addEventListener('play', () => setPlayIcon(true));
+  au.addEventListener('pause', () => setPlayIcon(false));
+  au.addEventListener('ended', () => { if(S.shuffle) S.played.push(S.cur && S.cur.id); advance(true); });
+  au.addEventListener('error', () => { toast('음원을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'); setPlayIcon(false); });
+
+  /* ---------- chips ---------- */
+  function paintChips(){
+    $('#chipRepeat').classList.toggle('on', S.repeatAll);
+    $('#chipShuffle').classList.toggle('on', S.shuffle);
+    $('#chipAuto').classList.toggle('on', S.auto);
+    $('#chipSpeed').textContent = (S.rate === 1 ? '1.0x' : S.rate === 0.8 ? '0.8x' : '1.15x');
+    $('#chipScript').classList.toggle('on', S.script);
+    $('#script').classList.toggle('on', S.script);
+    $('#chipTimer').classList.toggle('on', !!S.timerEnd);
+  }
+
+  $('#btnPlay').addEventListener('click', toggle);
+  $('#miniBtn').addEventListener('click', toggle);
+  $('#btnNext').addEventListener('click', () => { const id = nextId(1); if(id){ if(S.shuffle) S.played.push(id); playTrack(id);} });
+  $('#btnPrev').addEventListener('click', () => {
+    if(au.currentTime > 4 && S.cur){ au.currentTime = 0; return; }
+    const id = nextId(-1); if(id){ if(S.shuffle) S.played.push(id); playTrack(id); }
+  });
+
+  $('#chipRepeat').addEventListener('click', () => {
+    S.repeatAll = !S.repeatAll; paintChips(); save();
+    toast(S.repeatAll ? '🔁 전체 반복 — 목록 끝나면 처음으로 돌아가요' : '🔁 전체 반복 꺼짐');
+  });
+  $('#chipShuffle').addEventListener('click', () => {
+    S.shuffle = !S.shuffle; S.played = []; paintChips(); save();
+    toast(S.shuffle ? '🔀 셔플 — 순서를 섞어서 들려줘요' : '🔀 셔플 꺼짐');
+  });
+  $('#chipAuto').addEventListener('click', () => {
+    S.auto = !S.auto; paintChips(); save();
+    toast(S.auto ? '⏭ 자동 재생 — 한 편 끝나면 다음 편' : '⏭ 자동 재생 꺼짐 — 한 편만 듣고 멈춰요');
+  });
+  $('#chipSpeed').addEventListener('click', () => {
+    S.rate = S.rate === 1 ? 0.8 : S.rate === 0.8 ? 1.15 : 1;
+    au.playbackRate = S.rate; paintChips(); save();
+    toast(S.rate === 1 ? '속도 1.0x · 보통' : S.rate === 0.8 ? '속도 0.8x · 천천히' : '속도 1.15x · 조금 빠르게');
+  });
+  $('#chipScript').addEventListener('click', () => {
+    S.script = !S.script;
+    if(S.script && !$('#scriptBody').children.length) renderScript();
+    paintChips(); save();
+    if(S.script) highlight(true);
+  });
+  $('#scriptClose').addEventListener('click', () => {
+    S.script = false; S.script = false; paintChips(); save();
+  });
+
+  /* ---------- timer ---------- */
+  const tPop = $('#timerPop');
+  $('#chipTimer').addEventListener('click', e => { e.stopPropagation(); tPop.classList.toggle('on'); });
+  document.addEventListener('click', e => {
+    if(!tPop.contains(e.target) && e.target !== $('#chipTimer')) tPop.classList.remove('on');
+  });
+  $$('#timerPop button').forEach(b => b.addEventListener('click', () => {
+    const m = parseInt(b.dataset.timer, 10);
+    S.timerMin = m;
+    S.timerEnd = m ? Date.now() + m * 60000 : 0;
+    $$('#timerPop button').forEach(x => x.classList.toggle('on', x === b));
+    tPop.classList.remove('on');
+    paintChips();
+    if(m) toast('⏲ ' + m + '분 타이머 — 그동안 계속 틀어둘게요');
+    else toast('⏲ 타이머 꺼짐');
+  }));
+  setInterval(() => {
+    if(!S.timerEnd) { if($('#chipTimer').textContent !== '⏲ 타이머') $('#chipTimer').textContent = '⏲ 타이머'; return; }
+    const left = S.timerEnd - Date.now();
+    if(left <= 0){
+      S.timerEnd = 0; S.timerMin = 0;
+      fadeOutStop();
+      $('#chipTimer').textContent = '⏲ 타이머';
+      paintChips();
+      toast('타이머가 끝나서 재생을 멈췄어요');
+      return;
+    }
+    $('#chipTimer').textContent = '⏲ ' + mmss(left / 1000);
+    $('#chipTimer').classList.add('on');
+  }, 1000);
+
+  function fadeOutStop(){
+    const v0 = au.volume;
+    let n = 0;
+    const iv = setInterval(() => {
+      n++;
+      au.volume = Math.max(0, v0 * (1 - n / 12));
+      if(n >= 12){ clearInterval(iv); au.pause(); au.volume = v0; }
+    }, 200);
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(name){
+    $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    ['kid','mom','sites'].forEach(n => { $('#panel-' + n).hidden = n !== name; });
+    if(name !== 'sites'){ document.body.dataset.mode = name; }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $$('[data-playmode]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.playmode;
+    setQueueFor(m); S.played = [];
+    playTrack(S.queue[0]);
+  }));
+  $$('[data-shuffleplay]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.shuffleplay;
+    setQueueFor(m); S.shuffle = true; S.played = []; paintChips(); save();
+    playTrack(S.queue[Math.floor(Math.random() * S.queue.length)]);
+  }));
+
+  /* ---------- boot ---------- */
+  renderLists();
+  const prefs = load();
+  if(typeof prefs.rate === 'number') S.rate = prefs.rate;
+  au.playbackRate = S.rate;
+  paintChips();
+  setTab(S.mode === 'sites' ? 'kid' : S.mode);
+  initSession();
+  if(prefs.lastId && byId[prefs.lastId]){
+    const t = byId[prefs.lastId];
+    S.cur = t;
+    setQueueFor(t.mode);
+    S.qi = Math.max(0, S.queue.indexOf(t.id));
+    au.src = t.src;
+    if(prefs.pos && prefs.pos > 2 && prefs.pos < t.dur - 3){
+      au.addEventListener('loadedmetadata', function once(){ au.removeEventListener('loadedmetadata', once); try{ au.currentTime = prefs.pos; }catch(e){} paint(); }, {once:true});
+      $('#npSub').textContent = t.titleKo + ' · 이어듣기 ' + fmt(prefs.pos);
+    }
+    updateNow(); markActive(); renderScript(); paint();
+    if(S.script) $('#script').classList.add('on');
+  } else {
+    paint();
+  }
+  if(S.script) renderScript();
+  document.addEventListener('visibilitychange', () => { if(document.hidden) save(); });
+  window.addEventListener('pagehide', save);
+})();
+</script>
+</body>
+</html>
