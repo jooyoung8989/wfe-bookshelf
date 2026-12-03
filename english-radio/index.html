@@ -441,6 +441,7 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     script: false,
     timerEnd: 0,
     timerMin: 0,
+    resumeHint: 0,
     played: [],
     pos: 0
   };
@@ -583,6 +584,7 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     if(!t) return;
     const same = S.cur && S.cur.id === id;
     S.cur = t;
+    S.resumeHint = 0;
     const qi = S.queue.indexOf(id);
     if(qi >= 0) S.qi = qi;
     else { setQueueFor(t.mode); S.qi = S.queue.indexOf(id); }
@@ -607,7 +609,7 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     }
     $('#npEm').textContent = t.emoji;
     $('#npTitle').textContent = t.title;
-    $('#npSub').textContent = t.titleKo;
+    $('#npSub').textContent = t.titleKo + (S.resumeHint ? ' · 이어듣기 ' + fmt(S.resumeHint) : '');
     $('#miniTitle').textContent = t.title;
     $('#npCount').textContent = (S.qi + 1) + ' / ' + S.queue.length;
     $('#dock').dataset.mode = t.mode;
@@ -836,7 +838,7 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     au.src = t.src;
     if(prefs.pos && prefs.pos > 2 && prefs.pos < t.dur - 3){
       au.addEventListener('loadedmetadata', function once(){ au.removeEventListener('loadedmetadata', once); try{ au.currentTime = prefs.pos; }catch(e){} paint(); }, {once:true});
-      $('#npSub').textContent = t.titleKo + ' · 이어듣기 ' + fmt(prefs.pos);
+      S.resumeHint = prefs.pos;
     }
     updateNow(); markActive(); renderScript(); paint();
     if(S.script) $('#script').classList.add('on');
