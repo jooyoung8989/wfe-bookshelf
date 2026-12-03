@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6ec">
+<title>매일 영어 지문 · 엄마표 회화</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color:#242833;background:#fdf6ec;
+  background-image:radial-gradient(circle at 12% 8%,#ffe9cf 0,transparent 42%),radial-gradient(circle at 88% 4%,#e2f0ff 0,transparent 40%);
+  background-attachment:fixed;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.app{max-width:940px;margin:0 auto;padding:14px 12px 40px}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{font-size:28px;line-height:1}
+.brand h1{font-size:19px;margin:0;letter-spacing:-.4px}
+.brand .sub{margin:1px 0 0;font-size:11.5px;color:#8b8377;letter-spacing:-.2px}
+.modes{display:flex;align-items:center;gap:6px}
+.mode{border:0;background:#fff;color:#6b6357;font-size:14px;font-weight:700;padding:11px 13px;border-radius:14px;box-shadow:0 2px 8px rgba(120,90,50,.10);font-family:inherit;cursor:pointer;white-space:nowrap}
+.mode.on{background:linear-gradient(135deg,#ffb266,#ff8a3d);color:#fff;box-shadow:0 4px 12px rgba(255,138,61,.35)}
+.mode:active{transform:scale(.97)}
+.refresh{border:0;background:#fff;font-size:17px;width:44px;height:44px;border-radius:14px;box-shadow:0 2px 8px rgba(120,90,50,.10);cursor:pointer;line-height:1}
+.refresh.spin{animation:spin .6s ease}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- day chips ---------- */
+.daybar{display:flex;align-items:center;gap:6px;margin:0 -12px 12px;padding:2px 12px 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.daybar::-webkit-scrollbar{display:none}
+.nav{flex:0 0 auto;border:0;background:#fff;width:40px;height:44px;border-radius:12px;font-size:18px;color:#7c7264;box-shadow:0 2px 8px rgba(120,90,50,.10);cursor:pointer}
+.chip{position:relative;flex:0 0 auto;border:0;background:#fff;color:#6b6357;min-width:56px;height:52px;border-radius:15px;padding:5px 10px;font-family:inherit;font-size:11px;font-weight:700;line-height:1.15;box-shadow:0 2px 8px rgba(120,90,50,.09);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.chip b{font-size:16px;letter-spacing:-.3px}
+.chip.on{background:linear-gradient(160deg,#5aa9ff,#3b82f6);color:#fff;box-shadow:0 5px 14px rgba(59,130,246,.35)}
+.chip .dot{position:absolute;top:5px;right:6px;font-size:11px}
+.chip.today:not(.on){box-shadow:0 0 0 2px #ffcf9e,0 2px 8px rgba(120,90,50,.09)}
+
+/* ---------- card ---------- */
+.card{background:#fff;border-radius:26px;padding:16px 15px 18px;box-shadow:0 10px 30px rgba(150,115,70,.13);animation:rise .28s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dayhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.daynum{font-size:12px;font-weight:800;color:#ff8a3d;background:#fff2e3;padding:5px 9px;border-radius:9px;letter-spacing:.4px}
+.daytitle{margin:0;font-size:clamp(20px,5.2vw,25px);letter-spacing:-.6px;line-height:1.2}
+.dayko{font-size:13px;color:#948b7d;width:100%;letter-spacing:-.2px}
+
+.photo{margin:0 0 14px;border-radius:18px;overflow:hidden;background:#f1ece2;position:relative}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.photo .credit{position:absolute;right:6px;bottom:5px;font-size:9px;color:#fff;background:rgba(0,0,0,.28);padding:2px 5px;border-radius:6px;letter-spacing:0}
+
+.passage{font-size:clamp(21px,5.6vw,26px);line-height:1.78;letter-spacing:-.3px;font-weight:600;margin:2px 0 14px;color:#1f2330}
+.passage .line{display:block;border-radius:10px;padding:1px 4px;margin-left:-4px;transition:background .18s,color .18s}
+.passage .line.say{background:#fff1cf;color:#7a4a00}
+.passage .line.say::before{content:"🔈 ";font-size:.72em}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools button{border:0;font-family:inherit;font-weight:800;font-size:14.5px;padding:13px 15px;border-radius:14px;cursor:pointer;letter-spacing:-.2px;min-height:50px}
+.b1{background:linear-gradient(160deg,#66b3ff,#2f7ff0);color:#fff;box-shadow:0 4px 12px rgba(47,127,240,.28)}
+.b2{background:#fff5e4;color:#a05a12;box-shadow:inset 0 0 0 1.5px #ffd9a6}
+.b3{background:#eef7ee;color:#2f7a3e;box-shadow:inset 0 0 0 1.5px #bfe3c4}
+.b4{background:#f4f0ff;color:#5a3fb0;box-shadow:inset 0 0 0 1.5px #d8ccff}
+.tools button:active{transform:scale(.97)}
+.tools button.playing{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{filter:brightness(1.12)}}
+
+.koBox{background:#f7f4ee;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.7;color:#5b5347;margin:-2px 0 14px;letter-spacing:-.2px}
+.koBox b{color:#a06a20;font-size:12.5px;display:block;margin-bottom:4px}
+
+/* ---------- quiz ---------- */
+.quizTitle{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#4b4238;margin:6px 0 10px}
+.quizTitle .stars{margin-left:auto;font-size:16px;letter-spacing:2px}
+.q{background:#fbf8f2;border-radius:18px;padding:13px 13px 12px;margin-bottom:11px;box-shadow:inset 0 0 0 1.5px #efe7d9}
+.q .qh{display:flex;gap:7px;align-items:flex-start;margin-bottom:9px}
+.q .qn{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#ff8a3d;color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}
+.q .qtext{font-size:clamp(18px,4.4vw,21px);font-weight:700;letter-spacing:-.3px;line-height:1.35}
+.q .qko{font-size:12.5px;color:#9a9082;margin-top:3px;letter-spacing:-.2px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:0;font-family:inherit;text-align:left;background:#fff;border-radius:14px;padding:15px 14px;font-size:clamp(18px,4.3vw,20px);font-weight:700;color:#3c3730;letter-spacing:-.2px;display:flex;align-items:center;gap:11px;cursor:pointer;min-height:62px;box-shadow:0 2px 7px rgba(140,110,70,.09);transition:transform .12s,background .15s}
+.opt .mk{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2.5px solid #e2d8c7;display:grid;place-items:center;font-size:15px;color:#c8bda9;font-weight:800}
+.opt:active{transform:scale(.985)}
+.opt.right{background:#e9fbee;box-shadow:0 0 0 2.5px #43c265,0 4px 12px rgba(67,194,101,.22)}
+.opt.right .mk{border-color:#43c265;color:#1f9b46}
+.opt.wrong{background:#fff0f0;box-shadow:0 0 0 2.5px #ff8f8f}
+.opt.wrong .mk{border-color:#ff8f8f;color:#e05a5a}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.dim{opacity:.55}
+.qmsg{font-size:14px;font-weight:800;margin-top:9px;letter-spacing:-.2px;min-height:0}
+.qmsg.ok{color:#1f9b46}
+.qmsg.no{color:#e05a5a}
+.shake{animation:shake .38s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* ---------- done bar ---------- */
+.donebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:2px dashed #f0e7d7}
+.donebtn{border:0;font-family:inherit;font-weight:800;font-size:15px;padding:14px 18px;border-radius:15px;cursor:pointer;background:#fff;color:#8a7f6d;box-shadow:inset 0 0 0 2px #eee2cd;min-height:52px}
+.donebtn.ready{background:linear-gradient(160deg,#ffd166,#ffb703);color:#6b3f00;box-shadow:0 5px 16px rgba(255,183,3,.4);animation:tada 1.4s infinite}
+@keyframes tada{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.donebtn.done{background:linear-gradient(160deg,#7ed957,#43c265);color:#fff;box-shadow:0 5px 16px rgba(67,194,101,.35)}
+.starline{font-size:20px;letter-spacing:3px}
+.tip{font-size:11.5px;color:#a2988a;line-height:1.6;margin:14px 2px 0;letter-spacing:-.2px}
+
+/* ---------- mom view ---------- */
+.mcard{background:#fff;border-radius:26px;padding:16px 15px 18px;box-shadow:0 10px 30px rgba(150,115,70,.13)}
+.mhead{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.mhead .emo{font-size:26px}
+.mhead h2{margin:0;font-size:clamp(19px,4.8vw,23px);letter-spacing:-.5px}
+.mhead .en{font-size:12.5px;color:#9c9284;font-weight:700;letter-spacing:.2px}
+.msec{margin-top:16px}
+.msec h3{display:flex;align-items:center;gap:7px;font-size:14px;margin:0 0 9px;color:#7a6a52;letter-spacing:-.2px;font-weight:800}
+.msec h3 .tag{background:#fff1de;color:#c07617;font-size:11px;padding:3px 7px;border-radius:8px;letter-spacing:0}
+.srow{background:#fbf8f2;border-radius:15px;padding:11px 12px;margin-bottom:8px;box-shadow:inset 0 0 0 1.5px #efe7d9}
+.srow .en{display:flex;gap:8px;align-items:flex-start;font-size:clamp(16.5px,4.1vw,19px);font-weight:700;line-height:1.4;letter-spacing:-.2px;color:#262b36}
+.srow .en span{flex:1}
+.spk{flex:0 0 auto;border:0;background:#fff;color:#2f7ff0;width:38px;height:38px;border-radius:11px;font-size:15px;box-shadow:0 2px 6px rgba(120,90,50,.12);cursor:pointer}
+.spk:active{transform:scale(.94)}
+.srow .ko{margin-top:6px;font-size:13.5px;color:#8b8274;line-height:1.55;letter-spacing:-.2px}
+.wgrid{display:grid;grid-template-columns:1fr;gap:8px}
+.wrow{background:#fff;border-radius:14px;padding:11px 12px;box-shadow:inset 0 0 0 1.5px #efe7d9}
+.wrow .w{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wrow .w b{font-size:17px;letter-spacing:-.2px}
+.wrow .w i{font-style:normal;font-size:13.5px;color:#c07617;font-weight:800}
+.wrow .ex{font-size:13.5px;color:#5f574b;margin-top:5px;line-height:1.5}
+.wrow .ex em{font-style:normal;color:#a49a8b;display:block;font-size:12.5px}
+.fullbtn{border:0;width:100%;font-family:inherit;font-weight:800;font-size:15px;padding:15px;border-radius:15px;background:linear-gradient(160deg,#66b3ff,#2f7ff0);color:#fff;box-shadow:0 4px 14px rgba(47,127,240,.28);cursor:pointer;margin-bottom:12px;min-height:52px}
+.fullbtn.playing{animation:pulse 1.1s infinite}
+
+/* ---------- toast / burst ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#2c2f38;color:#fff;font-weight:800;font-size:15px;padding:13px 20px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:60;letter-spacing:-.2px;max-width:86vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+.burst span{position:absolute;font-size:26px;animation:fly 1.05s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.5);opacity:0}18%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--rot));opacity:0}}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall 2.2s linear forwards;z-index:56;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(420deg);opacity:.15}}
+
+/* ---------- print sheet ---------- */
+.printSheet{display:none}
+@media print{
+  html,body{background:#fff!important}
+  .app,.toast,.burst,.confetti{display:none!important}
+  .printSheet{display:block!important;color:#000}
+  @page{size:A4 portrait;margin:11mm 12mm}
+}
+.printSheet .ps-title{display:flex;align-items:baseline;gap:8px;border-bottom:2.2pt solid #111;padding-bottom:2.5mm;margin-bottom:3mm}
+.printSheet .ps-day{font-size:11.5pt;font-weight:800;letter-spacing:.4pt}
+.printSheet .ps-en{font-size:18pt;font-weight:800;letter-spacing:-.3pt}
+.printSheet .ps-ko{font-size:11pt;color:#444;font-weight:700}
+.printSheet .ps-meta{display:flex;justify-content:space-between;font-size:10.5pt;margin-bottom:4mm;color:#222}
+.printSheet .ps-photo{display:block;width:120mm;height:86mm;object-fit:cover;margin:0 auto 4.5mm;border:1pt solid #bbb;border-radius:2mm}
+.printSheet .ps-pass{font-size:17pt;line-height:1.9;font-weight:600;margin:0 0 5mm;letter-spacing:-.2pt}
+.printSheet .ps-pass div{margin:0}
+.printSheet .ps-q{margin:0 0 4.9mm;break-inside:avoid;page-break-inside:avoid}
+.printSheet .ps-qh{font-size:12.5pt;font-weight:800;margin-bottom:1.6mm}
+.printSheet .ps-qh em{font-style:normal;font-weight:600;font-size:10pt;color:#555}
+.printSheet .ps-opts{display:flex;gap:9mm;flex-wrap:wrap}
+.printSheet .ps-opt{font-size:13.5pt;font-weight:700;display:flex;align-items:center;gap:2.4mm}
+.printSheet .ps-opt i{font-style:normal;width:7.2mm;height:7.2mm;border:1.5pt solid #333;border-radius:50%;display:inline-block}
+.printSheet .ps-write{margin:1mm 0 4mm}
+.printSheet .ps-write .lb{font-size:11pt;font-weight:800;margin-bottom:1.5mm}
+.printSheet .ps-write .model{font-size:11.5pt;color:#777;font-weight:600;margin-bottom:3mm}
+.printSheet .ps-write .ln{border-bottom:.9pt solid #999;height:8mm}
+.printSheet .ps-write .ln + .ln{height:9mm}
+.printSheet .ps-foot{font-size:9pt;color:#777;border-top:.6pt dotted #999;padding-top:2mm;margin-top:1mm;display:flex;justify-content:space-between}
+
+@media (max-width:420px){
+  .app{padding:10px 10px 32px}
+  .brand h1{font-size:17px}
+  .mode{font-size:13px;padding:10px 11px}
+  .card,.mcard{border-radius:22px;padding:14px 12px 16px}
+  .tools button{font-size:13.5px;padding:12px 12px}
+  .opt{min-height:64px}
+}
+@media (min-width:760px){
+  .app{padding:20px 18px 50px}
+  .card,.mcard{padding:22px 22px 24px;border-radius:30px}
+  .photo img{aspect-ratio:16/10}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .modes{gap:8px}
+  .mode{font-size:15px;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">📸</span>
+      <div>
+        <h1>매일 영어 지문</h1>
+        <p class="sub">해율이 매일 읽기 · 엄마표 회화 14일</p>
+      </div>
+    </div>
+    <div class="modes">
+      <button class="mode on" id="modeKid">👶 해율이용</button>
+      <button class="mode" id="modeMom">👩 엄마용</button>
+      <button class="refresh" id="refreshBtn" aria-label="새로고침">🔄</button>
+    </div>
+  </header>
+
+  <nav class="daybar" id="dayBar" aria-label="날짜 선택"></nav>
+
+  <main id="kidView">
+    <section class="card" id="kidCard">
+      <div class="dayhead">
+        <span class="daynum" id="kDayNum">DAY 1</span>
+        <h2 class="daytitle" id="kTitle">My Funny Dog</h2>
+        <span class="dayko" id="kTitleKo">내 강아지 보미</span>
+      </div>
+      <figure class="photo">
+        <img id="kPhoto" src="" alt="">
+        <span class="credit" id="kCredit"></span>
+      </figure>
+      <div class="passage" id="kPassage"></div>
+      <div class="tools">
+        <button class="b1" id="btnPlay">🔊 지문 듣기</button>
+        <button class="b2" id="btnSlow">🐢 천천히 (0.8x)</button>
+        <button class="b3" id="btnKo">한국어 뜻 보기</button>
+        <button class="b4" id="btnPrint">🖨️ 학습지 PDF 뽑기</button>
+      </div>
+      <div class="koBox" id="kKo" hidden></div>
+      <div class="quizTitle">✏️ 지문 문제 <span class="stars" id="kStars"></span></div>
+      <div id="kQuiz"></div>
+      <div class="donebar">
+        <button class="donebtn" id="btnDone">⭐ 오늘 완료!</button>
+        <span class="starline" id="kStarLine"></span>
+        <button class="donebtn" id="btnReset" style="margin-left:auto;font-size:13px;padding:11px 13px">다시 풀기</button>
+      </div>
+      <p class="tip">💡 무음 모드면 소리가 안 들려요. 벨소리 스위치를 켜 주세요. &nbsp;|&nbsp; 사진: Wikimedia Commons · Flickr (CC)</p>
+    </section>
+  </main>
+
+  <main id="momView" hidden>
+    <section class="mcard">
+      <button class="fullbtn" id="btnMomPlay">🔊 오늘 표현 전체 듣기</button>
+      <div class="mhead">
+        <span class="emo" id="mEmoji">🌅</span>
+        <div>
+          <h2 id="mTheme">아침 기상</h2>
+          <div class="en" id="mThemeEn">Waking Up</div>
+        </div>
+        <span class="daynum" id="mDayNum" style="margin-left:auto">DAY 1</span>
+      </div>
+      <div class="msec">
+        <h3>👩 아이한테 바로 쓰는 엄마표 영어 <span class="tag">하루 3문장</span></h3>
+        <div id="mKidRows"></div>
+      </div>
+      <div class="msec">
+        <h3>☕ 엄마 일상 회화 <span class="tag">하루 3문장</span></h3>
+        <div id="mDailyRows"></div>
+      </div>
+      <div class="msec">
+        <h3>📝 오늘의 일상 단어 <span class="tag">5단어</span></h3>
+        <div class="wgrid" id="mWords"></div>
+      </div>
+      <p class="tip">💡 문장 옆 🔊 를 누르면 그 문장만 다시 들려줘요. 원어민 음성: en-US-JennyNeural</p>
+    </section>
+  </main>
+</div>
+
+<div class="printSheet" id="printSheet"></div>
+<div class="toast" id="toast"></div>
+<div class="burst" id="burst"></div>
+<audio id="player" preload="none"></audio>
+
+<script>
+const DATA = {"kid":[{"day":1,"emoji":"🐶","title_en":"My Funny Dog","title_ko":"내 강아지 보미","passage_en":["This is my dog, Bomi.","Bomi is fast and funny.","He grabs my toy and runs away.","I run after him. Ha ha!"],"passage_ko":"이건 우리 강아지 보미예요. 보미는 빠르고 웃겨요. 보미가 내 장난감을 물고 도망가요. 나는 보미를 쫓아가요. 하하!","questions":[{"q":"What is the dog's name?","q_ko":"강아지 이름은 뭐예요?","options":["Bomi","Mango","Coco"],"answer":0},{"q":"What does Bomi grab?","q_ko":"보미가 무엇을 물어요?","options":["my hat","my toy","my shoe"],"answer":1},{"q":"How is Bomi?","q_ko":"보미는 어떤 강아지예요?","options":["fast and funny","slow and sad","big and loud"],"answer":0}],"credit":"사진: Dirk Vorderstraße · CC BY 2.0"},{"day":2,"emoji":"🚓","title_en":"The Police Car","title_ko":"경찰차","passage_en":["Look at the police car!","It is white and blue.","It goes wee-woo, wee-woo!","It helps a lost puppy find his mom."],"passage_ko":"경찰차를 봐요! 경찰차는 하얗고 파래요. 삐뽀삐뽀 소리를 내요! 길 잃은 강아지가 엄마를 찾도록 도와줘요.","questions":[{"q":"What color is the police car?","q_ko":"경찰차는 무슨 색이에요?","options":["red and green","white and blue","black and yellow"],"answer":1},{"q":"What sound does it make?","q_ko":"무슨 소리를 내요?","options":["wee-woo","moo moo","ding dong"],"answer":0},{"q":"Who does it help?","q_ko":"누구를 도와줘요?","options":["a lost puppy","a big lion","a fish"],"answer":0}],"credit":"사진: hyolee2 · CC BY-SA 3.0"},{"day":3,"emoji":"🚀","title_en":"Blast Off!","title_ko":"로켓 출발!","passage_en":["A big rocket is ready.","Three, two, one... go!","The rocket goes up, up, up!","It flies to the moon. See you soon, Moon!"],"passage_ko":"커다란 로켓이 준비됐어요. 셋, 둘, 하나… 출발! 로켓이 위로, 위로, 위로 올라가요! 달까지 날아가요. 이따 봐요, 달아!","questions":[{"q":"What counts down?","q_ko":"어떻게 세어요?","options":["three, two, one","one, two, three","ten, nine, eight"],"answer":0},{"q":"Where does the rocket fly?","q_ko":"로켓은 어디로 날아가요?","options":["the sea","the moon","school"],"answer":1},{"q":"Does the rocket go up?","q_ko":"로켓은 위로 올라가요?","options":["Yes, up, up, up!","No, it goes down.","It stays."],"answer":0}],"credit":"사진: SpaceX · CC0"},{"day":4,"emoji":"✈️","title_en":"Paper Plane","title_ko":"종이비행기","passage_en":["I fold a paper plane.","I throw it up high.","It flies over the sofa.","Oops! It lands in Dad's soup. Ha ha!"],"passage_ko":"나는 종이비행기를 접어요. 높이 던져요. 소파 위를 날아가요. 앗! 아빠 수프에 빠졌어요. 하하!","questions":[{"q":"What do I fold?","q_ko":"무엇을 접어요?","options":["a paper boat","a paper plane","a paper hat"],"answer":1},{"q":"Where does it fly?","q_ko":"어디 위를 날아요?","options":["over the sofa","under the bed","in my bag"],"answer":0},{"q":"Where does it land?","q_ko":"어디에 떨어져요?","options":["on my head","in Dad's soup","on the moon"],"answer":1}],"credit":"사진: Dietmar Rabich · CC BY-SA 4.0"},{"day":5,"emoji":"🚒","title_en":"The Fire Truck","title_ko":"소방차","passage_en":["Here comes the fire truck!","It is big and red.","It has a long ladder.","A cat is up in the tree. The fire truck saves the cat!"],"passage_ko":"소방차가 와요! 소방차는 크고 빨개요. 긴 사다리가 있어요. 고양이가 나무 위에 있어요. 소방차가 고양이를 구해요!","questions":[{"q":"What color is the fire truck?","q_ko":"소방차는 무슨 색이에요?","options":["blue","red","white"],"answer":1},{"q":"What is up in the tree?","q_ko":"나무 위에 무엇이 있어요?","options":["a cat","a dog","a bird"],"answer":0},{"q":"What does the truck have?","q_ko":"소방차에 무엇이 있어요?","options":["a long ladder","a big boat","a red bike"],"answer":0}],"credit":"사진: Юрий Д.К. · CC BY 4.0"},{"day":6,"emoji":"🦖","title_en":"T. rex's Tiny Arms","title_ko":"티라노의 짧은 팔","passage_en":["Wow, a big dinosaur bone!","Long ago, dinosaurs lived here.","T. rex had tiny arms.","He could not reach the cookies. Poor T. rex!"],"passage_ko":"와, 커다란 공룡 뼈예요! 아주 오래전에 공룡들이 여기 살았어요. 티라노는 팔이 아주 짧았어요. 그래서 쿠키를 못 먹었어요. 불쌍한 티라노!","questions":[{"q":"What has tiny arms?","q_ko":"누가 팔이 아주 짧아요?","options":["T. rex","a cat","a robot"],"answer":0},{"q":"When did dinosaurs live?","q_ko":"공룡은 언제 살았어요?","options":["today","long ago","tomorrow"],"answer":1},{"q":"What could T. rex not reach?","q_ko":"티라노가 무엇을 못 먹었어요?","options":["the cookies","the tree","the water"],"answer":0}],"credit":"사진: Robosorne · CC BY-SA 3.0"},{"day":7,"emoji":"🐢","title_en":"The Sea Turtle","title_ko":"바다거북","passage_en":["This is a sea turtle.","It swims in the sea.","It carries a hard shell like a backpack.","It is slow, but it is not late!"],"passage_ko":"이건 바다거북이에요. 바다에서 헤엄쳐요. 단단한 등을 가방처럼 메고 다녀요. 느리지만 늦지는 않아요!","questions":[{"q":"Where does it swim?","q_ko":"어디에서 헤엄쳐요?","options":["in the sea","in a cup","in the sky"],"answer":0},{"q":"What is like a backpack?","q_ko":"무엇이 가방 같아요?","options":["its tail","its hard shell","its eyes"],"answer":1},{"q":"Is the turtle fast?","q_ko":"거북이는 빨라요?","options":["Yes, very fast.","No, it is slow.","It can fly."],"answer":1}],"credit":"사진: Alexander Vasenin · CC BY-SA 3.0"},{"day":8,"emoji":"🥞","title_en":"Pancake Bear","title_ko":"곰 팬케이크","passage_en":["Dad makes pancakes for me.","They are big and round.","I draw a bear face with honey.","I eat the ears first. Yum, yum!"],"passage_ko":"아빠가 팬케이크를 만들어 줘요. 크고 동그래요. 나는 꿀로 곰 얼굴을 그려요. 귀부터 먹어요. 냠냠!","questions":[{"q":"Who makes pancakes?","q_ko":"누가 팬케이크를 만들어요?","options":["Mom","Dad","Bomi"],"answer":1},{"q":"What do I draw with honey?","q_ko":"꿀로 무엇을 그려요?","options":["a bear face","a car","a star"],"answer":0},{"q":"What do I eat first?","q_ko":"무엇부터 먹어요?","options":["the nose","the ears","the eyes"],"answer":1}],"credit":"사진: Kritzolina · CC BY-SA 4.0"},{"day":9,"emoji":"🚲","title_en":"My New Bike","title_ko":"내 새 자전거","passage_en":["I have a new bike.","It is green and shiny.","I ride it with Dad.","Ring, ring! A dog runs after me. Go, go, go!"],"passage_ko":"나는 새 자전거가 있어요. 초록색이고 반짝여요. 아빠와 같이 타요. 딸랑딸랑! 강아지가 나를 따라와요. 가자, 가자!","questions":[{"q":"What color is the bike?","q_ko":"자전거는 무슨 색이에요?","options":["green","red","blue"],"answer":0},{"q":"Who do I ride with?","q_ko":"누구와 같이 타요?","options":["Mom","Dad","my teacher"],"answer":1},{"q":"What runs after me?","q_ko":"무엇이 나를 따라와요?","options":["a cat","a dog","a bus"],"answer":1}],"credit":"사진: Dawn Endico · CC BY-SA 2.0"},{"day":10,"emoji":"☔","title_en":"Rain Boots","title_ko":"비 오는 날","passage_en":["It is raining today.","I put on my yellow boots.","Splash! I jump in a puddle.","Dad gets wet too. Ha ha, sorry Dad!"],"passage_ko":"오늘은 비가 와요. 노란 장화를 신어요. 철썩! 물웅덩이에서 뛰어요. 아빠도 젖었어요. 하하, 미안해요 아빠!","questions":[{"q":"What do I put on?","q_ko":"무엇을 신어요?","options":["yellow boots","a red hat","green socks"],"answer":0},{"q":"What do I jump in?","q_ko":"무엇에서 뛰어요?","options":["a puddle","a box","a car"],"answer":0},{"q":"Who gets wet?","q_ko":"누가 젖어요?","options":["Mom","Dad","the cat"],"answer":1}],"credit":"사진: PittCaleb · CC BY-NC-ND 2.0"},{"day":11,"emoji":"⛄","title_en":"Snowman's Nose","title_ko":"눈사람의 코","passage_en":["It is snowing!","I make a little snowman.","He has a carrot nose and a stone smile.","A bird eats his nose. Now he has no nose!"],"passage_ko":"눈이 와요! 나는 작은 눈사람을 만들어요. 눈사람은 당근 코와 돌로 만든 미소가 있어요. 새가 코를 먹어 버렸어요. 이제 코가 없어요!","questions":[{"q":"What is the snowman's nose?","q_ko":"눈사람 코는 무엇이에요?","options":["a carrot","a stone","a sock"],"answer":0},{"q":"What is his smile made of?","q_ko":"미소는 무엇으로 만들었어요?","options":["honey","stones","paper"],"answer":1},{"q":"Who eats the nose?","q_ko":"누가 코를 먹어요?","options":["a bird","Dad","a dog"],"answer":0}],"credit":"사진: Venturist · CC BY 2.0"},{"day":12,"emoji":"🌙","title_en":"Good Night, Moon","title_ko":"잘 자요, 달아","passage_en":["Night is here.","I look up at the sky.","I can see many stars.","One star is big and round. That is the moon! Good night, Moon."],"passage_ko":"밤이 왔어요. 하늘을 올려다봐요. 별이 아주 많아요. 하나는 크고 동그래요. 달이에요! 잘 자요, 달아.","questions":[{"q":"When do I look up?","q_ko":"언제 하늘을 봐요?","options":["at night","at lunch","at school"],"answer":0},{"q":"What is big and round?","q_ko":"무엇이 크고 동그래요?","options":["a ball","the moon","a cookie"],"answer":1},{"q":"Are there many stars?","q_ko":"별이 많아요?","options":["No, just one.","Yes, many!","No stars."],"answer":1}],"credit":"사진: Leksa87 · CC BY-NC-ND 2.0"},{"day":13,"emoji":"🐄","title_en":"Moo! Moo!","title_ko":"음매, 음매!","passage_en":["Today I visit a farm.","A big cow looks at me.","The cow eats grass all day.","Moo! Moo! I say moo too. The cow is my friend."],"passage_ko":"오늘은 농장에 가요. 큰 소가 나를 봐요. 소는 하루 종일 풀을 먹어요. 음매! 음매! 나도 음매 하고 말해요. 소는 내 친구예요.","questions":[{"q":"Where do I go?","q_ko":"어디에 가요?","options":["a farm","a bank","the sea"],"answer":0},{"q":"What does the cow eat?","q_ko":"소는 무엇을 먹어요?","options":["cookies","grass","fish"],"answer":1},{"q":"What does the cow say?","q_ko":"소는 뭐라고 해요?","options":["moo","meow","woof"],"answer":0}],"credit":"사진: James Wheeler · CC BY-NC-SA 2.0"},{"day":14,"emoji":"🍪","title_en":"The Biggest Cookie","title_ko":"제일 큰 쿠키","passage_en":["We make cookies today.","The kitchen smells sweet.","I put chocolate chips on top.","My cookie is the biggest one. Crunch! Yum!"],"passage_ko":"오늘은 쿠키를 만들어요. 부엌이 달콤한 냄새로 가득해요. 나는 초콜릿 칩을 위에 올려요. 내 쿠키가 제일 커요. 와작! 냠!","questions":[{"q":"What do we make?","q_ko":"무엇을 만들어요?","options":["cookies","soup","pancakes"],"answer":0},{"q":"What do I put on top?","q_ko":"위에 무엇을 올려요?","options":["salt","chocolate chips","grass"],"answer":1},{"q":"Whose cookie is the biggest?","q_ko":"누구 쿠키가 제일 커요?","options":["Dad's","Bomi's","mine"],"answer":2}],"credit":"사진: hlkljgk · CC BY-SA 2.0"}],"mom":[{"day":1,"emoji":"🌅","theme_ko":"아침 기상","theme_en":"Waking Up","kid":[{"en":"Good morning, sweetie. Time to wake up!","ko":"좋은 아침이야, 우리 아가. 일어날 시간이야!"},{"en":"Give me a big hug. Let's get up.","ko":"안아 줘. 일어나자."},{"en":"You can do it. Up you go!","ko":"할 수 있어. 일어나 볼까!"}],"daily":[{"en":"Hi, can I get a large iced americano, please?","ko":"안녕하세요, 큰 아이스 아메리카노 하나 주세요."},{"en":"Could you make it less sweet, please?","ko":"덜 달게 해 주실 수 있나요?"},{"en":"For here, please.","ko":"여기서 마실 거예요."}],"words":[{"word":"wake up","ko":"일어나다","ex":"I wake up at seven.","ex_ko":"나는 7시에 일어나요."},{"word":"hug","ko":"포옹하다, 안아 주다","ex":"Give me a hug.","ex_ko":"안아 줘."},{"word":"blanket","ko":"담요, 이불","ex":"Here is your blanket.","ex_ko":"여기 네 담요야."},{"word":"stretch","ko":"기지개를 켜다","ex":"Let's stretch our arms.","ex_ko":"팔을 쭉 펴 보자."},{"word":"alarm","ko":"알람","ex":"My alarm rings at seven.","ex_ko":"내 알람은 7시에 울려요."}]},{"day":2,"emoji":"🪥","theme_ko":"양치·세수","theme_en":"Brushing Teeth","kid":[{"en":"Let's brush your teeth. Up and down, round and round.","ko":"이 닦자. 위아래로, 동글동글."},{"en":"Say ah! Let me see.","ko":"아 하고 해 봐. 엄마가 볼게."},{"en":"Splash some water on your face.","ko":"얼굴에 물 좀 끼얹자."}],"daily":[{"en":"Where is the milk?","ko":"우유는 어디에 있나요?"},{"en":"Do you have a smaller size?","ko":"더 작은 사이즈 있나요?"},{"en":"Can I pay by card?","ko":"카드로 계산할 수 있나요?"}],"words":[{"word":"toothbrush","ko":"칫솔","ex":"This is my toothbrush.","ex_ko":"이건 내 칫솔이에요."},{"word":"toothpaste","ko":"치약","ex":"Put a little toothpaste on it.","ex_ko":"치약을 조금 짜요."},{"word":"sink","ko":"세면대","ex":"Stand by the sink.","ex_ko":"세면대 옆에 서요."},{"word":"towel","ko":"수건","ex":"Wipe your hands with a towel.","ex_ko":"수건으로 손을 닦아요."},{"word":"mirror","ko":"거울","ex":"Look in the mirror.","ex_ko":"거울을 봐요."}]},{"day":3,"emoji":"🧥","theme_ko":"옷 입기","theme_en":"Getting Dressed","kid":[{"en":"Put your arms up. Let's put on your shirt.","ko":"팔 들어 봐. 셔츠 입자."},{"en":"It's chilly today. Wear your jacket.","ko":"오늘 쌀쌀해. 겉옷 입어."},{"en":"One, two — shoes on!","ko":"하나, 둘 — 신발 신자!"}],"daily":[{"en":"It's really cold today, isn't it?","ko":"오늘 정말 춥네요, 그렇죠?"},{"en":"I think it's going to rain later.","ko":"나중에 비가 올 것 같아요."},{"en":"It's warmer than yesterday.","ko":"어제보다 따뜻해요."}],"words":[{"word":"jacket","ko":"겉옷, 재킷","ex":"Put on your jacket.","ex_ko":"겉옷을 입어요."},{"word":"sleeve","ko":"소매","ex":"One sleeve is inside out.","ex_ko":"소매 하나가 뒤집혔어요."},{"word":"button","ko":"단추","ex":"Button up your shirt.","ex_ko":"셔츠 단추를 채워요."},{"word":"socks","ko":"양말","ex":"Where are my socks?","ex_ko":"내 양말 어디 있어요?"},{"word":"chilly","ko":"쌀쌀한","ex":"It's chilly this morning.","ex_ko":"오늘 아침은 쌀쌀해요."}]},{"day":4,"emoji":"🍳","theme_ko":"아침 식사","theme_en":"Breakfast","kid":[{"en":"Breakfast is ready! Sit down, please.","ko":"아침 다 됐어! 앉아 봐."},{"en":"Eat slowly and chew well.","ko":"천천히 꼭꼭 씹어 먹어."},{"en":"One more bite for me?","ko":"하나만 더 먹어 줄래?"}],"daily":[{"en":"Can I see the menu, please?","ko":"메뉴판 좀 볼 수 있을까요?"},{"en":"I'd like one kimchi fried rice.","ko":"김치볶음밥 하나 주세요."},{"en":"Could we get some water, please?","ko":"물 좀 주시겠어요?"}],"words":[{"word":"spoon","ko":"숟가락","ex":"Eat the rice with a spoon.","ex_ko":"숟가락으로 밥을 먹어요."},{"word":"fork","ko":"포크","ex":"I need a fork.","ex_ko":"포크가 필요해요."},{"word":"plate","ko":"접시","ex":"Put it on the plate.","ex_ko":"접시에 담아요."},{"word":"bite","ko":"한 입","ex":"Take a big bite.","ex_ko":"크게 한 입 먹어요."},{"word":"menu","ko":"메뉴판","ex":"Here is the menu.","ex_ko":"여기 메뉴판이에요."}]},{"day":5,"emoji":"🎒","theme_ko":"등원·하원","theme_en":"Off to School","kid":[{"en":"Let's hurry, we're late for school!","ko":"서두르자, 학교 늦겠다!"},{"en":"Hold my hand. Look both ways.","ko":"손 잡아. 양쪽 다 봐."},{"en":"Have a good day. See you later!","ko":"즐거운 하루 보내. 이따 봐!"}],"daily":[{"en":"Excuse me, how do I get to the station?","ko":"실례합니다, 역까지 어떻게 가요?"},{"en":"Is it far from here?","ko":"여기서 먼가요?"},{"en":"Thank you so much.","ko":"정말 감사합니다."}],"words":[{"word":"crosswalk","ko":"횡단보도","ex":"Cross at the crosswalk.","ex_ko":"횡단보도에서 건너요."},{"word":"bus stop","ko":"버스 정류장","ex":"The bus stop is over there.","ex_ko":"버스 정류장은 저쪽이에요."},{"word":"hurry","ko":"서두르다","ex":"We have to hurry.","ex_ko":"서둘러야 해요."},{"word":"backpack","ko":"책가방","ex":"Your backpack is heavy.","ex_ko":"네 책가방이 무거워요."},{"word":"seatbelt","ko":"안전벨트","ex":"Fasten your seatbelt.","ex_ko":"안전벨트를 매요."}]},{"day":6,"emoji":"🍎","theme_ko":"간식 시간","theme_en":"Snack Time","kid":[{"en":"Do you want a snack?","ko":"간식 먹을래?"},{"en":"Wash your hands first, please.","ko":"먼저 손 씻어."},{"en":"Just one cookie, okay?","ko":"쿠키는 하나만, 알았지?"}],"daily":[{"en":"I have a sore throat.","ko":"목이 아파요."},{"en":"Do I need to take this medicine every day?","ko":"이 약을 매일 먹어야 하나요?"},{"en":"Thank you, doctor.","ko":"감사합니다, 선생님."}],"words":[{"word":"snack","ko":"간식","ex":"I want a snack.","ex_ko":"간식 먹고 싶어요."},{"word":"medicine","ko":"약","ex":"Take your medicine.","ex_ko":"약을 먹어요."},{"word":"throat","ko":"목","ex":"My throat hurts.","ex_ko":"목이 아파요."},{"word":"fever","ko":"열","ex":"He has a fever.","ex_ko":"아이가 열이 나요."},{"word":"rest","ko":"쉬다, 휴식","ex":"You need some rest.","ex_ko":"좀 쉬어야 해요."}]},{"day":7,"emoji":"🧸","theme_ko":"정리정돈","theme_en":"Cleaning Up","kid":[{"en":"Let's clean up the toys together.","ko":"같이 장난감 정리하자."},{"en":"Put the blocks in the box, please.","ko":"블록은 상자에 넣어 줘."},{"en":"Good job! Everything is in its place.","ko":"잘했어! 다 제자리에 있네."}],"daily":[{"en":"Good morning, Mrs. Kim. How are you?","ko":"안녕하세요, 김 씨. 잘 지내세요?"},{"en":"Nice to see you!","ko":"만나서 반가워요!"},{"en":"Have a nice day!","ko":"좋은 하루 보내세요!"}],"words":[{"word":"toy","ko":"장난감","ex":"The toys are on the floor.","ex_ko":"장난감이 바닥에 있어요."},{"word":"box","ko":"상자","ex":"Put it in the box.","ex_ko":"상자에 넣어요."},{"word":"tidy","ko":"정돈된","ex":"Your room is tidy.","ex_ko":"네 방이 깔끔해요."},{"word":"shelf","ko":"선반","ex":"Put the book on the shelf.","ex_ko":"책을 선반에 꽂아요."},{"word":"neighbor","ko":"이웃","ex":"My neighbor has a dog.","ex_ko":"이웃집에 강아지가 있어요."}]},{"day":8,"emoji":"📚","theme_ko":"책 읽기","theme_en":"Reading Together","kid":[{"en":"Let's read a book together.","ko":"같이 책 읽자."},{"en":"Can you find the red bird in the picture?","ko":"그림에서 빨간 새 찾을 수 있어?"},{"en":"What happens next? Tell me!","ko":"다음에 어떻게 될까? 말해 봐!"}],"daily":[{"en":"Hello, I'm calling about my package.","ko":"안녕하세요, 택배 때문에 전화드렸어요."},{"en":"Is it out for delivery today?","ko":"오늘 배송 나가나요?"},{"en":"Can you leave it at the door?","ko":"문 앞에 놓아 주실 수 있나요?"}],"words":[{"word":"page","ko":"페이지","ex":"Turn to page ten.","ex_ko":"10페이지를 펴요."},{"word":"story","ko":"이야기","ex":"This story is funny.","ex_ko":"이 이야기는 웃겨요."},{"word":"picture","ko":"그림","ex":"Look at the picture.","ex_ko":"그림을 봐요."},{"word":"library","ko":"도서관","ex":"Let's go to the library.","ex_ko":"도서관에 가요."},{"word":"read","ko":"읽다","ex":"I read every night.","ex_ko":"나는 매일 밤 책을 읽어요."}]},{"day":9,"emoji":"🛝","theme_ko":"놀이터","theme_en":"At the Playground","kid":[{"en":"Let's go to the playground!","ko":"놀이터 가자!"},{"en":"Hold on tight on the swing.","ko":"그네 꼭 잡아."},{"en":"It's time to go home. Say bye-bye!","ko":"집에 갈 시간이야. 인사해!"}],"daily":[{"en":"What a nice day for a walk.","ko":"산책하기 좋은 날이네요."},{"en":"Beautiful weather, isn't it?","ko":"날씨가 좋네요, 그렇죠?"},{"en":"Let's walk along the river.","ko":"강을 따라 걸어요."}],"words":[{"word":"swing","ko":"그네","ex":"I like the swing.","ex_ko":"나는 그네가 좋아요."},{"word":"slide","ko":"미끄럼틀","ex":"Go down the slide.","ex_ko":"미끄럼틀을 타요."},{"word":"sandbox","ko":"모래놀이터","ex":"Let's play in the sandbox.","ex_ko":"모래놀이터에서 놀자."},{"word":"park","ko":"공원","ex":"The park is near my house.","ex_ko":"공원은 우리 집 근처예요."},{"word":"walk","ko":"산책하다","ex":"We walk every evening.","ex_ko":"우리는 매일 저녁 산책해요."}]},{"day":10,"emoji":"🍚","theme_ko":"저녁 식사","theme_en":"Dinner Time","kid":[{"en":"Dinner is on the table!","ko":"저녁상 차렸어!"},{"en":"Take a bite of the soup.","ko":"수프 한 입 먹어 봐."},{"en":"Thank you for eating so well.","ko":"잘 먹어 줘서 고마워."}],"daily":[{"en":"Are you free this Saturday?","ko":"이번 토요일에 시간 돼?"},{"en":"Do you want to grab a coffee?","ko":"커피 한잔할래?"},{"en":"See you at three.","ko":"세 시에 봐."}],"words":[{"word":"dinner","ko":"저녁 식사","ex":"Dinner is ready.","ex_ko":"저녁 준비됐어요."},{"word":"soup","ko":"수프, 국","ex":"The soup is hot.","ex_ko":"국이 뜨거워요."},{"word":"hungry","ko":"배고픈","ex":"I'm very hungry.","ex_ko":"나 너무 배고파요."},{"word":"free","ko":"시간이 되는","ex":"Are you free today?","ex_ko":"오늘 시간 돼요?"},{"word":"meet","ko":"만나다","ex":"Let's meet at six.","ex_ko":"6시에 만나요."}]},{"day":11,"emoji":"🛁","theme_ko":"목욕","theme_en":"Bath Time","kid":[{"en":"Time for a bath!","ko":"목욕할 시간이야!"},{"en":"Close your eyes. No soap in them!","ko":"눈 감아. 비누 들어가면 안 돼!"},{"en":"All clean! You smell nice.","ko":"다 씻었다! 냄새 좋다."}],"daily":[{"en":"Hello, I'm Haeyul's mom.","ko":"안녕하세요, 해율이 엄마예요."},{"en":"Thank you for helping him today.","ko":"오늘 해율이를 도와주셔서 감사해요."},{"en":"Please let me know if he has any trouble.","ko":"혹시 무슨 일 있으면 알려 주세요."}],"words":[{"word":"bath","ko":"목욕","ex":"It's bath time.","ex_ko":"목욕할 시간이에요."},{"word":"soap","ko":"비누","ex":"Wash with soap.","ex_ko":"비누로 씻어요."},{"word":"shampoo","ko":"샴푸","ex":"Try not to get shampoo in your eyes.","ex_ko":"샴푸가 눈에 안 들어가게 해요."},{"word":"warm","ko":"따뜻한","ex":"The water is warm.","ex_ko":"물이 따뜻해요."},{"word":"clean","ko":"깨끗한","ex":"Now you are clean.","ex_ko":"이제 깨끗해요."}]},{"day":12,"emoji":"🌜","theme_ko":"잠자리","theme_en":"Bedtime","kid":[{"en":"It's time for bed. Let's read one story.","ko":"잘 시간이야. 이야기 하나 읽자."},{"en":"Close your eyes and say good night.","ko":"눈 감고 잘 자 해 봐."},{"en":"Sweet dreams, my love.","ko":"좋은 꿈 꾸렴, 내 사랑."}],"daily":[{"en":"I'm so tired today.","ko":"오늘 너무 피곤해요."},{"en":"I'm a little worried about it.","ko":"그게 조금 걱정돼요."},{"en":"Actually, that makes me happy.","ko":"사실 그게 나를 기쁘게 해요."}],"words":[{"word":"sleepy","ko":"졸린","ex":"I'm sleepy.","ex_ko":"나 졸려요."},{"word":"dream","ko":"꿈","ex":"I had a funny dream.","ex_ko":"웃긴 꿈을 꿨어요."},{"word":"light","ko":"불빛","ex":"Turn off the light.","ex_ko":"불을 꺼요."},{"word":"pillow","ko":"베개","ex":"Your pillow is soft.","ex_ko":"네 베개는 폭신해요."},{"word":"worry","ko":"걱정하다","ex":"Don't worry.","ex_ko":"걱정하지 마요."}]},{"day":13,"emoji":"🍂","theme_ko":"산책·날씨","theme_en":"A Walk Outside","kid":[{"en":"Let's go outside!","ko":"밖에 나가자!"},{"en":"It's windy. Zip up your jacket.","ko":"바람이 부네. 겉옷 지퍼 올려."},{"en":"Look at the pretty flowers!","ko":"예쁜 꽃 좀 봐!"}],"daily":[{"en":"Hello, this is Juyeong speaking.","ko":"안녕하세요, 박주영입니다."},{"en":"Sorry, she's not here right now. Can I take a message?","ko":"죄송해요, 지금 자리에 없어요. 메모 남겨 드릴까요?"},{"en":"Could you call back later?","ko":"나중에 다시 전화 주시겠어요?"}],"words":[{"word":"windy","ko":"바람 부는","ex":"It's windy today.","ex_ko":"오늘 바람이 불어요."},{"word":"flower","ko":"꽃","ex":"The flowers are pretty.","ex_ko":"꽃이 예뻐요."},{"word":"pretty","ko":"예쁜","ex":"What a pretty sky!","ex_ko":"하늘이 정말 예뻐요!"},{"word":"outside","ko":"밖에, 밖","ex":"Let's play outside.","ex_ko":"밖에서 놀자."},{"word":"weather","ko":"날씨","ex":"The weather is nice today.","ex_ko":"오늘 날씨가 좋아요."}]},{"day":14,"emoji":"🍪","theme_ko":"쿠키 만들기","theme_en":"Making Cookies","kid":[{"en":"Let's make cookies today!","ko":"오늘은 쿠키를 만들자!"},{"en":"Can you put the chips in the bowl?","ko":"칩을 그릇에 넣어 줄래?"},{"en":"Hot! Let's wait before we eat.","ko":"뜨거워! 먹기 전에 조금 기다리자."}],"daily":[{"en":"Excuse me, where is the bread?","ko":"실례합니다, 빵은 어디에 있나요?"},{"en":"How much is this?","ko":"이거 얼마예요?"},{"en":"Can I have a bag, please?","ko":"봉투 하나 주시겠어요?"}],"words":[{"word":"flour","ko":"밀가루","ex":"We need some flour.","ex_ko":"밀가루가 필요해요."},{"word":"sugar","ko":"설탕","ex":"Add a little sugar.","ex_ko":"설탕을 조금 넣어요."},{"word":"bowl","ko":"그릇","ex":"Mix it in the bowl.","ex_ko":"그릇에 넣고 섞어요."},{"word":"bag","ko":"봉투, 가방","ex":"I need a bag.","ex_ko":"봉투가 필요해요."},{"word":"change","ko":"거스름돈","ex":"Here is your change.","ex_ko":"여기 거스름돈이요."}]}],"anchor":"2026-12-04"};
+const KID = DATA.kid, MOM = DATA.mom;
+const TOTAL_DAYS = 14;
+const ANCHOR = DATA.anchor;           // 이 날이 Day 1
+const LS = 'dailyEnglish_v1';
+
+/* ---------- state ---------- */
+function loadState(){
+  try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ return {}; }
+}
+function saveState(s){
+  try { localStorage.setItem(LS, JSON.stringify(s)); } catch(e){}
+}
+let ST = loadState();
+if (!ST.mode) ST.mode = 'kid';
+ST.solved = ST.solved || {};   // { "1": [0,1,2] }
+
+function dayIndexForDate(d){
+  const a = new Date(ANCHOR + 'T00:00:00');
+  const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const diff = Math.round((b - a) / 86400000);
+  return ((diff % TOTAL_DAYS) + TOTAL_DAYS) % TOTAL_DAYS + 1;
+}
+const TODAY_DAY = dayIndexForDate(new Date());
+let day = ST.day && ST.day >= 1 && ST.day <= TOTAL_DAYS ? ST.day : TODAY_DAY;
+if (day > TOTAL_DAYS) day = 1;
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const kidOf = d => KID.find(x => x.day === d);
+const momOf = d => MOM.find(x => x.day === d);
+function koDate(d){
+  const w = ['일','월','화','수','목','금','토'][d.getDay()];
+  return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${w})`;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 1700);
+}
+function starBurst(x, y, n = 9){
+  const emo = ['⭐','✨','🌟','💫','🎉','👏'];
+  const box = $('burst');
+  for (let i = 0; i < n; i++){
+    const s = document.createElement('span');
+    s.textContent = emo[Math.floor(Math.random()*emo.length)];
+    const dx = (Math.random()*260 - 130).toFixed(0);
+    const dy = (-Math.random()*190 - 40).toFixed(0);
+    s.style.left = (x + (Math.random()*40-20)) + 'px';
+    s.style.top = (y + (Math.random()*20-10)) + 'px';
+    s.style.setProperty('--dx', dx + 'px');
+    s.style.setProperty('--dy', dy + 'px');
+    s.style.setProperty('--rot', (Math.random()*140-70).toFixed(0) + 'deg');
+    s.style.animationDelay = (i*35) + 'ms';
+    box.appendChild(s);
+    setTimeout(()=>s.remove(), 1500 + i*35);
+  }
+}
+function confetti(){
+  for (let i = 0; i < 26; i++){
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.textContent = ['⭐','✨','🎉','🌟','🍬','🎈'][i % 6];
+    s.style.left = Math.random()*96 + 'vw';
+    s.style.animationDelay = (Math.random()*0.5) + 's';
+    s.style.animationDuration = (1.7 + Math.random()) + 's';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 3200);
+  }
+}
+
+/* ---------- audio ---------- */
+const player = $('player');
+let curBtns = [];
+function clearSayHighlight(){
+  document.querySelectorAll('.passage .line.say').forEach(el=>el.classList.remove('say'));
+}
+let lineStartFrac = [];
+let activeAudioLines = null;
+function playSrc(src, btn, {rate = 1, lines = null} = {}){
+  try { player.pause(); } catch(e){}
+  player.currentTime = 0;
+  player.src = src;
+  player.playbackRate = rate;
+  player.defaultPlaybackRate = rate;
+  curBtns.forEach(b=>b.classList.remove('playing'));
+  curBtns = btn ? [btn] : [];
+  curBtns.forEach(b=>b.classList.add('playing'));
+  activeAudioLines = lines;
+  clearSayHighlight();
+  player.play().catch(()=>{ toast('소리가 재생되지 않았어요. 무음 모드를 확인해 주세요.'); curBtns.forEach(b=>b.classList.remove('playing')); });
+}
+player.addEventListener('ended', ()=>{
+  curBtns.forEach(b=>b.classList.remove('playing'));
+  curBtns = [];
+  clearSayHighlight();
+});
+player.addEventListener('error', ()=>{
+  if (player.src) { toast('음성을 불러오지 못했어요. 새로고침(🔄) 해 주세요.'); }
+  curBtns.forEach(b=>b.classList.remove('playing')); curBtns = [];
+});
+player.addEventListener('timeupdate', ()=>{
+  if (!activeAudioLines || !activeAudioLines.length || !player.duration) return;
+  const f = player.currentTime / player.duration;
+  let idx = 0;
+  for (let i = 0; i < lineStartFrac.length; i++) if (f >= lineStartFrac[i]) idx = i;
+  activeAudioLines.forEach((el, i)=> el.classList.toggle('say', i === idx));
+});
+
+/* ---------- day bar ---------- */
+function buildDayBar(){
+  const bar = $('dayBar');
+  bar.innerHTML = '';
+  const prev = document.createElement('button');
+  prev.className = 'nav'; prev.textContent = '‹'; prev.setAttribute('aria-label','이전 날');
+  prev.onclick = ()=> selectDay(day === 1 ? TOTAL_DAYS : day - 1);
+  bar.appendChild(prev);
+  for (let d = 1; d <= TOTAL_DAYS; d++){
+    const k = kidOf(d);
+    const b = document.createElement('button');
+    b.className = 'chip' + (d === day ? ' on' : '') + (d === TODAY_DAY ? ' today' : '');
+    const solved = (ST.solved[d] || []).length;
+    b.innerHTML = `<b>Day ${d}</b><span>${k.emoji}</span>` + (/^https?:/.test(location.protocol) ? '' : '') +
+      (solved >= 3 ? '<span class="dot">⭐</span>' : (solved > 0 ? '<span class="dot">🟡</span>' : ''));
+    b.onclick = ()=> selectDay(d);
+    bar.appendChild(b);
+  }
+  const next = document.createElement('button');
+  next.className = 'nav'; next.textContent = '›'; next.setAttribute('aria-label','다음 날');
+  next.onclick = ()=> selectDay(day === TOTAL_DAYS ? 1 : day + 1);
+  bar.appendChild(next);
+  // keep active chip in view
+  const on = bar.querySelector('.chip.on');
+  if (on) on.scrollIntoView({block:'nearest', inline:'center'});
+}
+
+function selectDay(d){
+  if (d === day && document.querySelector('#kQuiz .q')) { return; }
+  day = d; ST.day = d; saveState(ST);
+  renderKid(); renderMom(); buildDayBar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- kid view ---------- */
+function renderKid(){
+  const k = kidOf(day);
+  $('kDayNum').textContent = `DAY ${k.day}`;
+  $('kTitle').textContent = k.title_en;
+  $('kTitleKo').textContent = k.title_ko;
+  const img = $('kPhoto');
+  img.src = `images/day${String(k.day).padStart(2,'0')}.jpg`;
+  img.alt = k.title_ko;
+  $('kCredit').textContent = k.credit || '';
+
+  // passage
+  const p = $('kPassage');
+  p.innerHTML = '';
+  const lines = [];
+  k.passage_en.forEach((s, i)=>{
+    const el = document.createElement('span');
+    el.className = 'line';
+    el.textContent = s;
+    p.appendChild(el);
+    lines.push(el);
+  });
+  // proportional timing per sentence
+  const chars = k.passage_en.map(s => s.length);
+  const total = chars.reduce((a, b)=>a+b, 0);
+  let acc = 0; lineStartFrac = chars.map(c => { const v = acc / total; acc += c; return v; });
+
+  const src = `audio/kid_day${String(k.day).padStart(2,'0')}.mp3`;
+  $('btnPlay').onclick = ()=> playSrc(src, $('btnPlay'), {rate: 1, lines});
+  $('btnSlow').onclick = ()=> playSrc(src, $('btnSlow'), {rate: 0.8, lines});
+
+  $('kKo').innerHTML = `<b>한국어 뜻</b>${k.passage_ko}`;
+  $('kKo').hidden = true;
+  $('btnKo').textContent = '한국어 뜻 보기';
+  $('btnKo').onclick = ()=>{
+    const box = $('kKo');
+    box.hidden = !box.hidden;
+    $('btnKo').textContent = box.hidden ? '한국어 뜻 보기' : '한국어 뜻 숨기기';
+  };
+  $('btnPrint').onclick = ()=>{ buildPrintSheet(); setTimeout(()=>window.print(), 60); };
+
+  renderQuiz(k);
+  renderStars(k);
+  buildPrintSheet();
+}
+
+function renderStars(k){
+  const solved = ST.solved[day] || [];
+  const stars = [0,1,2].map(i => solved.includes(i) ? '⭐' : '☆').join('');
+  $('kStars').textContent = stars;
+  $('kStarLine').textContent = solved.length === 3 ? '⭐ 오늘 완료!' : '';
+  const btn = $('btnDone');
+  btn.classList.toggle('ready', solved.length === 3);
+  btn.classList.toggle('done', solved.length === 3);
+  btn.textContent = solved.length === 3 ? '✅ 오늘 완료!' : '⭐ 오늘 완료!';
+}
+
+function renderQuiz(k){
+  const box = $('kQuiz');
+  box.innerHTML = '';
+  const solved = ST.solved[day] || [];
+  k.questions.forEach((q, qi)=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'q';
+    const head = document.createElement('div');
+    head.className = 'qh';
+    head.innerHTML = `<span class="qn">${qi+1}</span><div><div class="qtext"></div><div class="qko"></div></div>`;
+    head.querySelector('.qtext').textContent = q.q;
+    head.querySelector('.qko').textContent = q.q_ko || '';
+    wrap.appendChild(head);
+
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    const btns = [];
+    q.options.forEach((o, oi)=>{
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = `<span class="mk">${'ABC'[oi]}</span><span class="otx"></span>`;
+      b.querySelector('.otx').textContent = o;
+      b.onclick = ()=>{
+        if (b.disabled) return;
+        if (oi === q.answer){
+          btns.forEach(x => { x.disabled = true; });
+          b.classList.add('right');
+          b.querySelector('.mk').textContent = '⭕';
+          msg.className = 'qmsg ok';
+          msg.textContent = ['정답이야! 멋져! ⭐','딩동댕! 잘했어! 🎉','완벽해! 정답! 🌟'][qi % 3];
+          const r = b.getBoundingClientRect();
+          starBurst(r.left + r.width/2, r.top + r.height/2, 8);
+          const cur = new Set(ST.solved[day] || []);
+          cur.add(qi); ST.solved[day] = [...cur].sort(); saveState(ST);
+          renderStars(k); buildDayBar();
+          if (ST.solved[day].length === 3) setTimeout(()=>{ toast('⭐ 세 문제 모두 정답! 오늘 완료!'); confetti(); }, 350);
+        } else {
+          b.classList.add('wrong','shake','dim');
+          b.disabled = true;
+          b.querySelector('.mk').textContent = '✗';
+          msg.className = 'qmsg no';
+          msg.textContent = '아쉬워요! 다시 한 번 읽어 볼까요? 🐢';
+          setTimeout(()=>b.classList.remove('shake'), 420);
+        }
+      };
+      btns.push(b);
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    const msg = document.createElement('div');
+    msg.className = 'qmsg';
+    wrap.appendChild(msg);
+
+    // restore solved state
+    if (solved.includes(qi)){
+      const b = btns[q.answer];
+      btns.forEach(x => x.disabled = true);
+      b.classList.add('right');
+      b.querySelector('.mk').textContent = '⭕';
+      msg.className = 'qmsg ok';
+      msg.textContent = '정답! ⭐';
+    }
+    box.appendChild(wrap);
+  });
+
+  $('btnDone').onclick = ()=>{
+    const s = ST.solved[day] || [];
+    if (s.length < 3){
+      toast(`문제를 ${3 - s.length}개 더 풀면 완료! 💪`);
+      return;
+    }
+    ST.done = ST.done || {}; ST.done[day] = true; saveState(ST);
+    toast('⭐ 오늘 완료! 참 잘했어요!');
+    confetti();
+  };
+  $('btnReset').onclick = ()=>{
+    delete ST.solved[day]; saveState(ST);
+    renderQuiz(k); renderStars(k); buildDayBar();
+    toast('다시 풀 준비 완료!');
+  };
+}
+
+/* ---------- mom view ---------- */
+function renderMom(){
+  const m = momOf(day);
+  $('mEmoji').textContent = m.emoji;
+  $('mTheme').textContent = m.theme_ko;
+  $('mThemeEn').textContent = m.theme_en;
+  $('mDayNum').textContent = `DAY ${m.day}`;
+  const n = String(m.day).padStart(2,'0');
+
+  const kidRows = $('mKidRows'); kidRows.innerHTML = '';
+  m.kid.forEach((s, i)=>{
+    kidRows.appendChild(sentenceRow(s, `audio/mom_day${n}_k${i+1}.mp3`));
+  });
+  const dailyRows = $('mDailyRows'); dailyRows.innerHTML = '';
+  m.daily.forEach((s, i)=>{
+    dailyRows.appendChild(sentenceRow(s, `audio/mom_day${n}_d${i+1}.mp3`));
+  });
+  const words = $('mWords'); words.innerHTML = '';
+  m.words.forEach(w=>{
+    const row = document.createElement('div');
+    row.className = 'wrow';
+    row.innerHTML = `<div class="w"><b></b><i></i></div><div class="ex"><span></span><em></em></div>`;
+    row.querySelector('b').textContent = w.word;
+    row.querySelector('i').textContent = w.ko;
+    row.querySelector('.ex span').textContent = w.ex;
+    row.querySelector('.ex em').textContent = w.ex_ko;
+    words.appendChild(row);
+  });
+  $('btnMomPlay').onclick = ()=> playSrc(`audio/mom_day${n}_full.mp3`, $('btnMomPlay'), {rate: 1});
+}
+function sentenceRow(s, src){
+  const row = document.createElement('div');
+  row.className = 'srow';
+  row.innerHTML = `<div class="en"><span></span><button class="spk" aria-label="듣기">🔊</button></div><div class="ko"></div>`;
+  row.querySelector('.en span').textContent = s.en;
+  row.querySelector('.ko').textContent = s.ko;
+  const btn = row.querySelector('.spk');
+  btn.onclick = ()=> playSrc(src, btn, {rate: 1});
+  return row;
+}
+
+/* ---------- print ---------- */
+function buildPrintSheet(){
+  const k = kidOf(day);
+  const img = `images/day${String(k.day).padStart(2,'0')}.jpg`;
+  const qs = k.questions.map((q, i)=>`
+    <div class="ps-q">
+      <div class="ps-qh">${i+1}. ${q.q} <em>(${q.q_ko})</em></div>
+      <div class="ps-opts">${q.options.map(o=>`<span class="ps-opt"><i></i>${o}</span>`).join('')}</div>
+    </div>`).join('');
+  $('printSheet').innerHTML = `
+    <div class="ps-title">
+      <span class="ps-day">DAY ${k.day}</span>
+      <span class="ps-en">${k.title_en}</span>
+      <span class="ps-ko">${k.title_ko}</span>
+    </div>
+    <div class="ps-meta"><span>오늘 날짜: ${koDate(new Date())}</span><span>이름: ____________________</span></div>
+    <img class="ps-photo" src="${img}" alt="">
+    <div class="ps-pass">${k.passage_en.map(s=>`<div>${s}</div>`).join('')}</div>
+    ${qs}
+    <div class="ps-write">
+      <div class="lb">✍️ 따라 쓰기</div>
+      <div class="model">${k.passage_en[0]}</div>
+      <div class="ln"></div><div class="ln"></div>
+    </div>
+    <div class="ps-foot"><span>매일 영어 지문 · 해율이 학습지</span><span>정답에 ○표 하세요</span></div>`;
+}
+
+/* ---------- modes ---------- */
+function setMode(m){
+  ST.mode = m; saveState(ST);
+  $('modeKid').classList.toggle('on', m === 'kid');
+  $('modeMom').classList.toggle('on', m === 'mom');
+  $('kidView').hidden = m !== 'kid';
+  $('momView').hidden = m !== 'mom';
+  try { player.pause(); } catch(e){}
+  clearSayHighlight();
+  curBtns.forEach(b=>b.classList.remove('playing')); curBtns = [];
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('modeKid').onclick = ()=> setMode('kid');
+$('modeMom').onclick = ()=> setMode('mom');
+$('refreshBtn').onclick = ()=>{
+  const b = $('refreshBtn'); b.classList.add('spin');
+  setTimeout(()=>location.reload(), 180);
+};
+
+/* ---------- boot ---------- */
+buildDayBar();
+renderKid();
+renderMom();
+setMode(ST.mode || 'kid');
+if (!ST.seen){ ST.seen = true; saveState(ST); }
+</script>
+</body>
+</html>
