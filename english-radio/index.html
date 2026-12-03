@@ -42,7 +42,7 @@
     -webkit-font-smoothing:antialiased;
     word-break:keep-all;overflow-wrap:break-word;
     min-height:100vh;
-    padding-bottom:calc(212px + var(--safe));
+    padding-bottom:calc(var(--dockh, 196px) + 14px);
     transition:background-color .4s ease;
   }
   body[data-mode="mom"]{
@@ -156,11 +156,11 @@
 
   /* ---------- script sheet ---------- */
   #script{
-    position:fixed;left:0;right:0;bottom:calc(196px + var(--safe));z-index:45;
+    position:fixed;left:0;right:0;bottom:calc(var(--dockh, 196px) + 2px);z-index:45;
     display:none;padding:0 10px
   }
   #script:before{
-    content:"";position:fixed;left:0;right:0;top:0;bottom:calc(196px + var(--safe));
+    content:"";position:fixed;left:0;right:0;top:0;bottom:calc(var(--dockh, 196px) + 2px);
     background:rgba(6,7,12,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
     z-index:-1;pointer-events:none
   }
@@ -227,7 +227,7 @@
 
   /* timer popover */
   #timerPop{
-    position:fixed;right:12px;bottom:calc(186px + var(--safe));z-index:60;display:none;
+    position:fixed;right:12px;bottom:calc(var(--dockh, 196px) - 12px);z-index:60;display:none;
     background:rgba(26,27,37,.99);border:1px solid var(--line);border-radius:16px;
     padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.5);width:186px
   }
@@ -241,7 +241,7 @@
   #timerPop button small{color:var(--tx3);font-size:10px}
 
   .toast{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(214px + var(--safe));z-index:70;
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dockh, 196px) + 16px);z-index:70;
     background:rgba(30,31,42,.98);border:1px solid var(--line);color:var(--tx);
     padding:11px 16px;border-radius:14px;font-size:12.5px;box-shadow:0 12px 30px rgba(0,0,0,.45);
     opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:88vw;text-align:center
@@ -256,7 +256,6 @@
     .chip{padding:7px 9px;font-size:10.5px}
     .ctl .nav{width:40px;height:40px;flex-basis:40px}
     .ctl .play{width:52px;height:52px;flex-basis:52px;font-size:18px}
-    body{padding-bottom:calc(220px + var(--safe))}
   }
   @media(max-width:360px){
     .brand h1{font-size:13.5px}
@@ -822,6 +821,15 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     playTrack(S.queue[Math.floor(Math.random() * S.queue.length)]);
   }));
 
+  /* ---------- dock height ---------- */
+  function syncDock(){
+    const h = $('#dock').offsetHeight;
+    document.documentElement.style.setProperty('--dockh', h + 'px');
+  }
+  window.addEventListener('resize', syncDock);
+  window.addEventListener('orientationchange', () => setTimeout(syncDock, 200));
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', syncDock);
+
   /* ---------- boot ---------- */
   renderLists();
   const prefs = load();
@@ -846,6 +854,7 @@ const TRACKS = [{"id":"kid-01","mode":"kid","emoji":"🐶","title":"A Day with C
     paint();
   }
   if(S.script) renderScript();
+  syncDock(); setTimeout(syncDock, 300);
   document.addEventListener('visibilitychange', () => { if(document.hidden) save(); });
   window.addEventListener('pagehide', save);
 })();
