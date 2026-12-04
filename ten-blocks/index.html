@@ -1407,6 +1407,7 @@ function beginGhost(e){
   g.style.width=r.width+"px"; g.style.height=r.height+"px";
   document.body.appendChild(g);
   D.ghost=g;
+  D.srcs=$$(".src");
   D.ox=e.clientX-r.left; D.oy=e.clientY-r.top;
   moveGhost(e.clientX,e.clientY);
   document.body.classList.add("dragging");
@@ -1436,7 +1437,7 @@ function highlightStart(){
     });
   }
   if(info.from==="board"){
-    $$(".src").forEach(function(s){ s.classList.add("rm-aim"); });
+    (D.srcs||[]).forEach(function(s){ s.classList.add("rm-aim"); });
   }
 }
 function hoverAt(x,y){
@@ -1448,7 +1449,7 @@ function hoverAt(x,y){
     D.hover=drop;
     if(drop) drop.classList.add("dz-hover");
   }
-  $$(".src").forEach(function(s){ s.classList.toggle("dz-hover", s===src && D.info.from==="board"); });
+  (D.srcs||[]).forEach(function(s){ s.classList.toggle("dz-hover", s===src && D.info.from==="board"); });
 }
 var lastScrollY=0;
 function edgeScroll(y){
