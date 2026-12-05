@@ -575,6 +575,8 @@ function ageOf(p){
   var y = parseYMD(p.takenAt);
   return y ? ageYears(y) : null;
 }
+/* 만 나이 칸은 최소 만 7세까지는 늘 보여 준다 (지금 만 6세여도 다음 칸을 미리) */
+function maxAgeSlot(){ return Math.max(7, ageYears(todayYMD())); }
 function fmtDate(iso){
   var y = parseYMD(iso);
   if(!y) return '날짜 없음';
@@ -944,7 +946,7 @@ function render(){
 function renderTabs(){
   var ok = okList();
   var warn = warnList();
-  var maxAge = Math.max(0, ageYears(todayYMD()));
+  var maxAge = maxAgeSlot();
   var curYear = todayYMD().y;
   var html = '';
 
@@ -987,7 +989,7 @@ function renderOverview(){
     return;
   }
   var ok = okList();
-  var maxAge = Math.max(0, ageYears(todayYMD()));
+  var maxAge = maxAgeSlot();
   var html = '';
   for(var a=0; a<=maxAge; a++){
     var list = ok.filter(function(p){ return ageOf(p) === a; });
