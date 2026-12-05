@@ -1425,6 +1425,9 @@ function importBackup(file){
 /* ===================== 인쇄 / PDF ===================== */
 var printOpt = { target: 'tab', layout: 4, memo: true };
 var printUrls = [];
+var printSig = '';            /* #printArea 에 지금 그려져 있는 내용의 서명 */
+var prebuildTimer = null;
+var PRINT_PREBUILD_MAX = 100; /* 이 장수까지는 모달을 여는 순간 미리 그려 둡니다 */
 
 function tabName(key){
   if(key === 'all') return '전체 앨범';
@@ -1450,6 +1453,55 @@ function printList(){
   if(printOpt.target === 'all') return sortByTaken(okList(), false);
   var l = currentList().filter(function(p){ return p.status === 'ok'; });
   return l;
+}
+function printListSig(list){
+  var ids = [];
+  for(var i=0; i<list.length; i++){
+    var p = list[i];
+    var note = (p.note || '');
+    ids.push(p.id + ':' + (p.takenAt || '') + ':' + note.length + ':' + note.slice(0, 24) + ':' + (p.star ? 1 : 0));
+  }
+  return printOpt.target + '|' + printOpt.layout + '|' + (printOpt.memo ? 1 : 0) + '|' + ids.join(',');
+}
+/* 아이폰 사파리는 '탭과 같은 실행 흐름'에서 부른 window.print() 만 인쇄 창으로 받아 줍니다.
+   그래서 인쇄물은 사용자가 옵션을 고르는 동안 미리 #printArea 에 그려 두고(이미지 디코딩까지),
+   #pGo 를 누른 순간에는 기다림 없이 바로 window.print() 를 부릅니다. */
+function warmPrintImages(){
+  var imgs = $('#printArea').querySelectorAll('img');
+  for(var i=0; i<imgs.length; i++){
+    var im = imgs[i];
+    if(im.decode){ try{ im.decode().catch(function(){}); }catch(e){} }
+  }
+}
+function prebuildPrint(list, delay){
+  clearTimeout(prebuildTimer);
+  if(!list.length){ printSig = ''; return; }
+  if(printListSig(list) === printSig) return;
+  var run = function(){
+    var l = printList();
+    if(!l.length) return;
+    if(printListSig(l) === printSig) return;
+    buildPrint(l);
+    warmPrintImages();
+  };
+  if(delay || list.length > PRINT_PREBUILD_MAX){
+    prebuildTimer = setTimeout(run, delay || 260);
+  }else{
+    run();
+  }
+}
+var printKeepUntil = 0;
+/* 인쇄를 누르지 않고 창을 그냥 닫았을 때는 미리 그려 둔 사진(메모리)을 돌려줍니다. */
+function dropPrintArea(delay){
+  setTimeout(function(){
+    var m = $('#printModal');
+    if(m && m.classList.contains('on')) return;      /* 다시 열었으면 유지 */
+    if(Date.now() < printKeepUntil) return;          /* 인쇄 직후에는 유지 */
+    printUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} });
+    printUrls = [];
+    $('#printArea').innerHTML = '';
+    printSig = '';
+  }, delay || 700);
 }
 function openPrint(){
   if(!okList().length){ toast('먼저 사진을 담아 주세요'); return; }
@@ -1477,6 +1529,8 @@ function syncPrintUI(){
   $('#pGo').style.opacity = list.length ? 1 : .45;
   var hint = $('#pMemo').closest('.check');
   if(hint) hint.style.opacity = printOpt.memo ? 1 : .55;
+  /* 지금 고른 대상·장수·메모로 인쇄물을 미리 그려 둡니다 */
+  prebuildPrint(list, 0);
 }
 function esc(s){
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1513,24 +1567,28 @@ function buildPrint(list){
     html = '<section class="p-page" data-layout="' + per + '"><div class="p-empty">인쇄할 사진이 없어요</div></section>';
   }
   $('#printArea').innerHTML = html;
+  printSig = printListSig(list);
 }
 function printNow(){
   var list = printList();
   if(!list.length){ toast('인쇄할 사진이 없어요'); return; }
-  buildPrint(list);
-  var imgs = Array.prototype.slice.call($('#printArea').querySelectorAll('img'));
-  var waits = imgs.map(function(im){
-    if(im.decode) return im.decode().catch(function(){});
-    return Promise.resolve();
-  });
-  Promise.all(waits).then(function(){
-    closeModal('printModal');
-    setTimeout(function(){
-      try{ window.print(); }
-      catch(e){ toast('이 브라우저에서는 인쇄 창을 열 수 없어요'); }
-      setTimeout(function(){ toast('인쇄 화면에서 PDF로 저장할 수 있어요'); }, 700);
-    }, 150);
-  });
+  clearTimeout(prebuildTimer);
+  /* 대기(Promise·setTimeout) 없이, 누른 그 순간에 인쇄물을 확정합니다. */
+  var fresh = false;
+  try{ fresh = (printListSig(list) === printSig) && !!$('#printArea').querySelector('.p-page'); }
+  catch(e){ fresh = false; }
+  if(!fresh) buildPrint(list);
+  printKeepUntil = Date.now() + 120000;   /* 인쇄 창이 닫힐 때까지 인쇄물을 그대로 둡니다 */
+  closeModal('printModal');
+  /* ⚠️ iOS Safari: 이 아래를 setTimeout/Promise 로 감싸면 사용자 탭으로 인정되지 않아
+     인쇄 창이 아예 뜨지 않습니다. 반드시 동기적으로 바로 호출해야 합니다. */
+  try{
+    window.print();
+  }catch(e){
+    toast('이 브라우저에서는 인쇄 창을 열 수 없어요');
+    return;
+  }
+  setTimeout(function(){ toast('인쇄 화면에서 PDF로 저장할 수 있어요'); }, 700);
 }
 
 /* ===================== 저장 공간 안내 ===================== */
@@ -2234,8 +2292,11 @@ function bind(){
   $$('[data-close]').forEach(function(el){
     el.addEventListener('click', function(){
       var id = el.dataset.close;
-      if(id === 'viewer') closeViewer();
-      else closeModal(id);
+      if(id === 'viewer'){ closeViewer(); }
+      else{
+        closeModal(id);
+        if(id === 'printModal') dropPrintArea(700);
+      }
     });
   });
 
