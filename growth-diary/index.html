@@ -288,6 +288,10 @@ textarea.input.ta{resize:vertical;min-height:86px;line-height:1.55}
 .pdfrow{display:flex;gap:8px;margin:8px 0 0}
 .pdfrow[hidden]{display:none}
 .pdfrow .btn{flex:1 1 auto;min-width:0;font-size:13.5px;padding:0 10px}
+@media (max-width:430px){
+  .pdfrow{flex-direction:column}
+  .pdfrow .btn{width:100%}
+}
 
 /* ---------- 인쇄(A4·Letter) ---------- */
 .print-area{display:none}
