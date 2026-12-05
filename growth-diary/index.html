@@ -279,6 +279,15 @@ textarea.input.ta{resize:vertical;min-height:86px;line-height:1.55}
 .pinfo{font-size:12.5px;font-weight:800;color:var(--ink3);margin:0 2px 14px}
 .pdesc{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:14px}
 .phelp{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:12px;background:#FFF9EE;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+/* PDF 직접 만들기(순수 JS) */
+.pdfbar{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#FFF9EE;border:1px solid var(--line)}
+.pdfbar[hidden]{display:none}
+.pdfbar b{display:block;font-size:12.5px;font-weight:800;color:#7A5F1F;margin-bottom:8px}
+.pdfbar .pbar{height:8px;border-radius:99px;background:#F0E3CB;overflow:hidden}
+.pdfbar .pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F7C244,#F5B301);transition:width .18s ease}
+.pdfrow{display:flex;gap:8px;margin:8px 0 0}
+.pdfrow[hidden]{display:none}
+.pdfrow .btn{flex:1 1 auto;min-width:0;font-size:13.5px;padding:0 10px}
 
 /* ---------- 인쇄(A4·Letter) ---------- */
 .print-area{display:none}
@@ -477,8 +486,17 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     </div>
     <label class="check"><input type="checkbox" id="pMemo" checked> 한 줄 성장일기 메모도 함께</label>
     <div class="pinfo" id="pInfo"></div>
-    <button class="btn primary" id="pGo" style="width:100%">🖨️ 인쇄 / PDF로 저장</button>
-    <p class="phelp">아이폰·아이패드는 인쇄 화면에서 미리보기를 넓힌 뒤 <b>'PDF로 저장'</b>을 고르면 파일로 남아요. 컴퓨터에서는 인쇄 대화상자의 <b>'PDF로 저장'</b>을 고르세요.</p>
+    <div class="pdfbar" id="pPdfProg" hidden>
+      <b id="pPdfTxt">PDF 만드는 중…</b>
+      <div class="pbar"><i id="pPdfBar"></i></div>
+    </div>
+    <button class="btn primary" id="pPdf" style="width:100%">📄 PDF 파일 만들기 (저장·인쇄)</button>
+    <div class="pdfrow" id="pPdfDone" hidden>
+      <button class="btn primary" id="pDeliver">📥 만든 PDF 저장 / 프린트 열기</button>
+      <button class="btn ghost" id="pDownload">⬇️ 파일로 저장</button>
+    </div>
+    <button class="btn ghost sm" id="pGo" style="width:100%;margin-top:8px">🖨️ 브라우저 인쇄</button>
+    <p class="phelp"><b>📄 PDF 파일 만들기</b>는 인쇄 창을 거치지 않고 A4 PDF 파일을 바로 만들어요. 아이폰·아이패드는 공유 시트에서 <b>'프린트'</b> 또는 <b>'파일에 저장'</b>을 고르면 되고, 공유 시트가 안 뜨면 <b>📥 만든 PDF 저장 / 프린트 열기</b>를 한 번 더 눌러 주세요. 컴퓨터에서는 PDF가 바로 내려받아져요.<br><br><b>🖨️ 브라우저 인쇄</b>는 사파리·크롬의 인쇄 화면을 여는 예전 방식이에요.
   </div>
 </div>
 
@@ -495,8 +513,8 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     <p>태어나기 전(2020.07.08 이전) 날짜, 미래 날짜, 1970년대 같은 오류 날짜, 촬영일 정보가 없는 사진은 <b>⚠️ 제외함</b> 탭에 따로 모아요. 사진을 눌러 날짜를 직접 지정하면 앨범으로 옮겨져요.</p>
     <h3>3. 사진은 어디에 저장되나요?</h3>
     <p>사진은 우선 <b>이 브라우저 안(IndexedDB)</b>에 저장해요. <b>👥 가족 코드</b>를 연결하면 사진·메모·⭐·삭제가 가족과 함께 보이도록 클라우드에도 자동으로 올라가고, 코드를 넣지 않으면 이 기기 밖으로 나가지 않아요.</p>
-    <h3>4. 앨범으로 인쇄하기</h3>
-    <p>위쪽 <b>🖨️ 인쇄</b>를 누르면 지금 보고 있는 나이 탭·⭐ 소중한 순간·전체 앨범을 골라 A4·Letter 용지에 4장(2×2) 또는 6장(2×3)씩 카드로 인쇄해요. 사진 아래에 촬영일·나이·한 줄 일기가 함께 인쇄되고, 인쇄 화면에서 <b>PDF로 저장</b>하면 파일로도 남길 수 있어요.</p>
+    <h3>4. 앨범으로 PDF 만들기</h3>
+    <p>위쪽 <b>🖨️ 인쇄</b>에서 <b>📄 PDF 파일 만들기</b>를 누르면 A4 한 장에 사진 4장(2×2) 또는 6장(2×3)을 담은 PDF 파일을 바로 만들어요(사진 아래에 촬영일·나이·한 줄 일기). 아이폰에서는 공유 시트가 떠서 <b>프린트</b>나 <b>파일에 저장</b>을 고르면 되고, 공유 시트가 안 뜨면 <b>📥 만든 PDF 저장 / 프린트 열기</b>를 한 번 더 눌러 주세요. 컴퓨터에서는 PDF가 바로 내려받아져요.</p>
     <div class="tip">
       💡 <b>가족과 함께 보기</b><br>
       위쪽 <b>👥 가족 코드</b>를 눌러 코드를 만들거나, 가족이 쓰는 코드(예: 대시보드·스터디 보드의 코드)를 그대로 넣으면 엄마·아빠 기기에 같은 앨범이 보여요. 사진을 담거나 메모·⭐·삭제를 바꾸면 자동으로 올라가고, 다른 기기에서 올린 사진은 <b>🔄</b>를 누르거나 잠시 기다리면 받아와요.<br><br>
@@ -1529,6 +1547,9 @@ function syncPrintUI(){
   $('#pGo').style.opacity = list.length ? 1 : .45;
   var hint = $('#pMemo').closest('.check');
   if(hint) hint.style.opacity = printOpt.memo ? 1 : .55;
+  /* 옵션이 바뀌면 만들어 둔 PDF는 버립니다(메모리 회수) */
+  if(pdfCache && (!list.length || printListSig(list) !== pdfCache.sig)){ pdfCache = null; lastPdf = null; }
+  pdfResetUI();
   /* 지금 고른 대상·장수·메모로 인쇄물을 미리 그려 둡니다 */
   prebuildPrint(list, 0);
 }
@@ -1589,6 +1610,437 @@ function printNow(){
     return;
   }
   setTimeout(function(){ toast('인쇄 화면에서 PDF로 저장할 수 있어요'); }, 700);
+}
+
+/* ===================== A4 PDF 직접 만들기 (순수 JS · 외부 라이브러리 0) =====================
+   - 각 페이지를 1240×1754 (A4 비율·150DPI) 캔버스에 직접 그린다 → 한글 폰트·잘림 걱정 없음
+   - 캔버스를 JPEG(q=0.84)로 뽑아 %PDF-1.4 바이트를 직접 조립한다 (/Subtype /Image, /DCTDecode)
+   - 인쇄 창(window.print)이 iOS 에 막히는 기기에서도 파일이 만들어 진다. */
+var PDF_W = 1240, PDF_H = 1754, PDF_Q = 0.84;
+var PDF_FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif';
+var pdfCache = null;   /* { sig, blob, pages } — 같은 옵션이면 다시 만들지 않음 */
+var pdfBusy = false;
+var lastPdf = null;    /* { file, blob, pages, name } */
+
+function pdfYield(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+function pdfTxtBytes(s){
+  var a = new Uint8Array(s.length);
+  for(var i=0; i<s.length; i++) a[i] = s.charCodeAt(i) & 0xFF;
+  return a;
+}
+function pdfDataUrlBytes(d){
+  var i = String(d).indexOf(',');
+  var bin = atob(String(d).slice(i+1));
+  var a = new Uint8Array(bin.length);
+  for(var k=0; k<bin.length; k++) a[k] = bin.charCodeAt(k) & 0xFF;
+  return a;
+}
+function pdfRound(ctx, x, y, w, h, r){
+  var rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr, y);
+  ctx.arcTo(x+w, y, x+w, y+h, rr);
+  ctx.arcTo(x+w, y+h, x, y+h, rr);
+  ctx.arcTo(x, y+h, x, y, rr);
+  ctx.arcTo(x, y, x+w, y, rr);
+  ctx.closePath();
+}
+/* 한 줄에 맞게 자르고 … 붙이기 */
+function pdfFit(ctx, text, maxW){
+  var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if(!t) return '';
+  if(ctx.measureText(t).width <= maxW) return t;
+  var lo = 0, hi = t.length;
+  while(lo < hi){
+    var mid = Math.ceil((lo + hi) / 2);
+    if(ctx.measureText(t.slice(0, mid) + '…').width <= maxW) lo = mid; else hi = mid - 1;
+  }
+  return t.slice(0, lo) + '…';
+}
+function pdfBytesLabel(n){
+  if(n >= 1024*1024) return (n/1024/1024).toFixed(1) + 'MB';
+  return Math.max(1, Math.round(n/1024)) + 'KB';
+}
+function pdfFileBase(){
+  var d = new Date();
+  return '해율이_성장일기_' + d.getFullYear() + pad2(d.getMonth()+1) + pad2(d.getDate());
+}
+function pdfGeo(per){
+  var MX = 64;
+  var gy = 152;
+  var gh = PDF_H - 82 - gy;
+  var gw = PDF_W - MX*2;
+  var gap = 22;
+  var rows = Math.max(1, Math.round(per / 2));
+  return { MX: MX, gy: gy, gh: gh, gw: gw, gap: gap, rows: rows,
+           cardW: (gw - gap) / 2, cardH: (gh - gap*(rows-1)) / rows };
+}
+/* 사진을 카드 칸에 꽉 차게(cover) 그리되, 얼굴이 상하지 않도록 위쪽을 살리고 자른다.
+   아주 극단적인 비율(가로로 긴 사진을 세로 칸에 넣는 경우 등)만 비율 유지로 다 보여 준다 */
+function pdfDrawPhoto(ctx, im, x, y, w, h){
+  var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+  if(!iw || !ih) return;
+  var sCover = Math.max(w/iw, h/ih);
+  var visW = w / (iw * sCover);      /* cover 로 담을 때 남는 가로 비율(1=전부 보임) */
+  var visH = h / (ih * sCover);
+  var useCover = (visW >= 0.45 && visH >= 0.45);
+  var s = useCover ? sCover : Math.min(w/iw, h/ih);
+  var dw = iw*s, dh = ih*s;
+  var dx = x + (w-dw)/2;
+  var dy = y + (h-dh)/2;
+  if(useCover && dh > h + 1){
+    /* 세로로 잘릴 때: 위쪽 15%만 조금 잘리고 얼굴·상반신이 살아남게 */
+    dy = y + (h - dh) * 0.15;
+  }
+  ctx.save();
+  pdfRound(ctx, x, y, w, h, 12);
+  ctx.clip();
+  if(!useCover){ ctx.fillStyle = '#F7F2E6'; ctx.fillRect(x, y, w, h); }
+  ctx.drawImage(im, dx, dy, dw, dh);
+  ctx.restore();
+}
+function pdfDrawChrome(ctx, list, per, pageIdx, pages){
+  ctx.save();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, PDF_W, PDF_H);
+  var g = pdfGeo(per);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#3B3225';
+  ctx.font = '800 40px ' + PDF_FONT;
+  var title = '🌱 해율이 성장일기';
+  ctx.fillText(title, g.MX, 100);
+  var tw = ctx.measureText(title).width;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#8A7A5C';
+  ctx.font = '700 22px ' + PDF_FONT;
+  ctx.fillText(pdfFit(ctx, printScopeLabel() + ' · ' + list.length + '장', Math.max(120, g.gw - tw - 40)), PDF_W - g.MX, 97);
+  ctx.strokeStyle = '#E7DAC1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(g.MX, 126);
+  ctx.lineTo(PDF_W - g.MX, 126);
+  ctx.stroke();
+  /* 꼬리말 */
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#A7977C';
+  ctx.font = '700 21px ' + PDF_FONT;
+  ctx.fillText('해율이 성장일기 · ' + (pageIdx+1) + ' / ' + pages, PDF_W/2, PDF_H - 36);
+  ctx.restore();
+}
+function pdfDrawCard(ctx, g, slot, p, h){
+  var col = slot % 2, row = Math.floor(slot / 2);
+  var x = g.MX + col*(g.cardW + g.gap);
+  var y = g.gy + row*(g.cardH + g.gap);
+  ctx.save();
+  pdfRound(ctx, x, y, g.cardW, g.cardH, 18);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#E7DAC1';
+  ctx.stroke();
+  ctx.restore();
+
+  var memoOn = (printOpt.memo !== false);
+  var padX = 14, padY = 14;
+  var dateH = 46;
+  var memoH = memoOn ? 56 : 0;
+  var pw = g.cardW - padX*2;
+  var ph = g.cardH - padY*2 - dateH - memoH;
+  var px = x + padX, py = y + padY;
+
+  if(h && h.ok && h.img){
+    pdfDrawPhoto(ctx, h.img, px, py, pw, ph);
+  }else{
+    ctx.save();
+    pdfRound(ctx, px, py, pw, ph, 12);
+    ctx.fillStyle = '#F7F2E6';
+    ctx.fill();
+    ctx.fillStyle = '#C9B995';
+    ctx.textAlign = 'center';
+    ctx.font = '700 26px ' + PDF_FONT;
+    ctx.fillText('사진을 열 수 없어요', px + pw/2, py + ph/2);
+    ctx.restore();
+  }
+
+  var age = ageOf(p);
+  var dateLine = (p.star ? '⭐ ' : '') + fmtShort(p.takenAt) + (age !== null ? ' · 만 ' + age + '세' : '');
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#5A4A2A';
+  ctx.font = '800 27px ' + PDF_FONT;
+  ctx.fillText(pdfFit(ctx, dateLine, pw), px, py + ph + 33);
+  if(memoOn){
+    var note = String(p.note || '').replace(/\s+/g, ' ').trim();
+    ctx.fillStyle = note ? '#6E6250' : '#C2B69F';
+    ctx.font = '600 24px ' + PDF_FONT;
+    ctx.fillText(note ? pdfFit(ctx, note, pw) : ' ', px, py + ph + 33 + 38);
+  }
+  ctx.restore();
+}
+function pdfLoadImage(p){
+  return new Promise(function(res){
+    var done = false, url = null;
+    function finish(ok, img){
+      if(done) return; done = true;
+      res({ ok: ok, img: img || null, url: url });
+    }
+    if(!p || !p.blob){ finish(false); return; }
+    try{
+      url = URL.createObjectURL(p.blob);
+      var im = new Image();
+      im.onload = function(){ finish(true, im); };
+      im.onerror = function(){ finish(false); };
+      im.src = url;
+    }catch(e){ finish(false); }
+  });
+}
+function pdfReleaseImage(h){
+  if(!h) return;
+  try{ if(h.url) URL.revokeObjectURL(h.url); }catch(e){}
+  if(h.img){ try{ h.img.src = ''; }catch(e){} h.img = null; }
+}
+function pdfFillCards(ctx, list, per, pageIdx){
+  var g = pdfGeo(per);
+  var items = [];
+  for(var k=0; k<per; k++){
+    var idx = pageIdx*per + k;
+    if(idx >= list.length) break;
+    items.push({ slot: k, p: list[idx] });
+  }
+  var seq = Promise.resolve();
+  items.forEach(function(it){
+    seq = seq.then(function(){
+      return pdfLoadImage(it.p).then(function(h){
+        try{ pdfDrawCard(ctx, g, it.slot, it.p, h); }catch(e){}
+        pdfReleaseImage(h);
+        return pdfYield();
+      });
+    });
+  });
+  return seq;
+}
+function pdfCanvasJpeg(canvas){
+  return new Promise(function(res, rej){
+    function fallback(){
+      try{ res(pdfDataUrlBytes(canvas.toDataURL('image/jpeg', PDF_Q))); }
+      catch(e){ rej(e); }
+    }
+    try{
+      if(canvas.toBlob){
+        canvas.toBlob(function(b){
+          if(!b){ fallback(); return; }
+          try{
+            if(b.arrayBuffer){
+              b.arrayBuffer().then(function(ab){ res(new Uint8Array(ab)); }).catch(fallback);
+            }else{
+              var fr = new FileReader();
+              fr.onload = function(){ res(new Uint8Array(fr.result)); };
+              fr.onerror = fallback;
+              fr.readAsArrayBuffer(b);
+            }
+          }catch(e){ fallback(); }
+        }, 'image/jpeg', PDF_Q);
+        return;
+      }
+    }catch(e){}
+    fallback();
+  });
+}
+function pdfFinish(chunks, xref, offset, total){
+  var x = 'xref\n0 ' + (total+1) + '\n0000000000 65535 f \n';
+  for(var n=1; n<=total; n++){
+    x += ('0000000000' + (xref[n] || 0)).slice(-10) + ' 00000 n \n';
+  }
+  x += 'trailer\n<< /Size ' + (total+1) + ' /Root 1 0 R >>\nstartxref\n' + offset + '\n%%EOF\n';
+  chunks.push(pdfTxtBytes(x));
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+function buildA4Pdf(list, onProg){
+  return new Promise(function(resolve, reject){
+    var per = printOpt.layout;
+    var pages = Math.max(1, Math.ceil(list.length / per));
+    var total = 2 + pages*3;
+    var canvas = document.createElement('canvas');
+    canvas.width = PDF_W; canvas.height = PDF_H;
+    var ctx = null;
+    try{ ctx = canvas.getContext('2d'); }catch(e){ ctx = null; }
+    if(!ctx){ reject(new Error('canvas-unavailable')); return; }
+
+    var chunks = [], offset = 0, xref = [];
+    function put(data){
+      var b = (typeof data === 'string') ? pdfTxtBytes(data) : data;
+      chunks.push(b);
+      offset += b.length;
+    }
+    function objOpen(n){ xref[n] = offset; put(n + ' 0 obj\n'); }
+    function objClose(){ put('endobj\n'); }
+
+    put('%PDF-1.4\n');
+    put('\u00E2\u00E3\u00CF\u00D3\n');
+
+    var kids = [];
+    for(var k=0; k<pages; k++) kids.push((3 + k*3) + ' 0 R');
+    objOpen(1); put('<< /Type /Catalog /Pages 2 0 R >>\n'); objClose();
+    objOpen(2); put('<< /Type /Pages /Count ' + pages + ' /Kids [' + kids.join(' ') + '] >>\n'); objClose();
+
+    var i = 0;
+    function step(){
+      if(i >= pages){ resolve(pdfFinish(chunks, xref, offset, total)); return; }
+      var pg = i;
+      try{ pdfDrawChrome(ctx, list, per, pg, pages); }
+      catch(e){ reject(e); return; }
+      pdfFillCards(ctx, list, per, pg).then(function(){
+        return pdfCanvasJpeg(canvas);
+      }).then(function(jpeg){
+        if(!jpeg || !jpeg.length){ reject(new Error('jpeg-empty')); return; }
+        var pn = 3 + pg*3, inum = pn + 1, cn = pn + 2;
+        objOpen(pn);
+        put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ' + inum + ' 0 R >> /ProcSet [/PDF /ImageC] >> /Contents ' + cn + ' 0 R >>\n');
+        objClose();
+        objOpen(inum);
+        put('<< /Type /XObject /Subtype /Image /Width ' + PDF_W + ' /Height ' + PDF_H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n');
+        put(jpeg);
+        put('\nendstream\n');
+        objClose();
+        var cs = 'q 595 0 0 842 0 0 cm /Im0 Do Q\n';
+        objOpen(cn);
+        put('<< /Length ' + pdfTxtBytes(cs).length + ' >>\nstream\n' + cs + 'endstream\n');
+        objClose();
+        i++;
+        if(onProg){ try{ onProg(i, pages); }catch(e){} }
+        setTimeout(step, 0);
+      }).catch(function(e){ reject(e); });
+    }
+    step();
+  });
+}
+
+/* ---------- 진행률·버튼 상태 ---------- */
+function pdfSetProg(done, total, text){
+  var box = $('#pPdfProg'), bar = $('#pPdfBar'), txt = $('#pPdfTxt');
+  if(!box || !bar || !txt) return;
+  if(text != null) txt.textContent = text;
+  if(total > 0){
+    box.hidden = false;
+    bar.style.width = Math.max(3, Math.round(done / total * 100)) + '%';
+  }else{
+    bar.style.width = '0%';
+  }
+}
+function pdfSetBusy(on){
+  var b = $('#pPdf');
+  if(!b) return;
+  b.disabled = !!on;
+  b.style.opacity = on ? .6 : 1;
+}
+function pdfCanShare(){
+  try{
+    if(!lastPdf || !lastPdf.file) return false;
+    if(!navigator.canShare) return false;
+    return !!navigator.canShare({ files: [lastPdf.file] });
+  }catch(e){ return false; }
+}
+function pdfDownload(){
+  if(!lastPdf || !lastPdf.blob){ return; }
+  var url = '';
+  try{
+    url = URL.createObjectURL(lastPdf.blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = lastPdf.name || (pdfFileBase() + '.pdf');
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('PDF를 저장했어요 · 파일 앱에서 열어 보세요');
+  }catch(e){ toast('PDF를 저장하지 못했어요'); }
+  setTimeout(function(){ if(url){ try{ URL.revokeObjectURL(url); }catch(e){} } }, 60000);
+}
+/* 사용자가 직접 누른 탭 안에서 부르는 공유 — 아이폰 공유 시트의 '프린트'·'파일에 저장'으로 이어짐 */
+function pdfDeliver(){
+  if(!lastPdf){ toast('먼저 PDF를 만들어 주세요'); return; }
+  if(pdfCanShare()){
+    navigator.share({ files: [lastPdf.file], title: '해율이 성장일기' }).catch(function(err){
+      if(err && err.name === 'AbortError') return;
+      pdfDownload();
+    });
+  }else{
+    pdfDownload();
+  }
+}
+function pdfResetUI(){
+  var list = printList();
+  var sig = list.length ? printListSig(list) : '';
+  var ready = !!(lastPdf && pdfCache && sig && pdfCache.sig === sig);
+  var b = $('#pPdf'), done = $('#pPdfDone'), box = $('#pPdfProg');
+  if(!b) return;
+  pdfBusy = false;
+  pdfSetBusy(false);
+  b.disabled = !list.length;
+  b.style.opacity = list.length ? 1 : .45;
+  b.textContent = ready ? '📄 PDF 다시 만들기' : '📄 PDF 파일 만들기 (저장·인쇄)';
+  if(done) done.hidden = !ready;
+  if(box) box.hidden = !ready;
+  if(ready){
+    pdfSetProg(lastPdf.pages, lastPdf.pages, '✅ PDF 준비됨 · ' + lastPdf.pages + '쪽 · ' + pdfBytesLabel(lastPdf.blob.size));
+  }else{
+    pdfSetProg(0, 0, '');
+  }
+}
+function pdfMake(){
+  var list = printList();
+  if(!list.length){ toast('인쇄할 사진이 없어요'); return; }
+  if(pdfBusy) return;
+  var sig = printListSig(list);
+  var pages = Math.max(1, Math.ceil(list.length / printOpt.layout));
+  pdfBusy = true;
+  pdfSetBusy(true);
+  $('#pPdf').textContent = '⏳ PDF 만드는 중... (0 / ' + pages + '쪽)';
+  pdfSetProg(0, pages, 'PDF 만드는 중... (0 / ' + pages + '쪽)');
+
+  var job;
+  if(pdfCache && pdfCache.sig === sig){
+    job = Promise.resolve(pdfCache.blob);
+  }else{
+    job = buildA4Pdf(list, function(doneN, totalN){
+      $('#pPdf').textContent = '⏳ PDF 만드는 중... (' + doneN + ' / ' + totalN + '쪽)';
+      pdfSetProg(doneN, totalN, 'PDF 만드는 중... (' + doneN + ' / ' + totalN + '쪽)');
+    }).then(function(blob){
+      pdfCache = { sig: sig, blob: blob, pages: pages };
+      return blob;
+    });
+  }
+
+  job.then(function(blob){
+    pdfBusy = false;
+    pdfSetBusy(false);
+    var name = pdfFileBase() + '.pdf';
+    var file = null;
+    try{ file = new File([blob], name, { type: 'application/pdf' }); }catch(e){ file = null; }
+    lastPdf = { file: file, blob: blob, pages: pages, name: name };
+    $('#pPdf').textContent = '📄 PDF 다시 만들기';
+    $('#pPdfDone').hidden = false;
+    pdfSetProg(pages, pages, '✅ PDF 완성 · ' + pages + '쪽 · ' + pdfBytesLabel(blob.size));
+    /* 한 번 더 바로 공유 시도 (아이폰은 제스처 만료로 막힐 수 있음 → 아래 버튼이 안전장치) */
+    if(pdfCanShare()){
+      navigator.share({ files: [lastPdf.file], title: '해율이 성장일기' }).then(function(){
+        toast('PDF를 내보냈어요');
+      }).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        toast('아래 📥 만든 PDF 저장 / 프린트 열기 를 눌러 주세요');
+      });
+    }else{
+      pdfDownload();
+    }
+  }).catch(function(err){
+    pdfBusy = false;
+    pdfSetBusy(false);
+    $('#pPdf').textContent = '📄 PDF 파일 만들기 (저장·인쇄)';
+    pdfSetProg(0, pages, 'PDF를 만들지 못했어요');
+    toast('PDF를 만들지 못했어요');
+    try{ if(window.console) console.error('growth-diary pdf', err); }catch(e){}
+  });
 }
 
 /* ===================== 저장 공간 안내 ===================== */
@@ -2229,6 +2681,9 @@ function bind(){
     syncPrintUI();
   });
   $('#pGo').addEventListener('click', printNow);
+  $('#pPdf').addEventListener('click', pdfMake);
+  $('#pDeliver').addEventListener('click', pdfDeliver);
+  $('#pDownload').addEventListener('click', pdfDownload);
   $('#mClear').addEventListener('click', function(){
     if(!photos.length){ toast('지울 사진이 없어요'); return; }
     if(!window.confirm('사진 ' + photos.length + '장과 메모를 모두 지울까요?\n되돌릴 수 없어요. 먼저 백업을 권해요.' + famDelTail())) return;
