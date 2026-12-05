@@ -277,7 +277,7 @@ textarea.input.ta{resize:vertical;min-height:86px;line-height:1.55}
 .pdesc{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:14px}
 .phelp{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:12px;background:#FFF9EE;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 
-/* ---------- 인쇄(A4) ---------- */
+/* ---------- 인쇄(A4·Letter) ---------- */
 .print-area{display:none}
 @media print{
   @page{margin:8mm 10mm}
@@ -410,7 +410,7 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     <div class="mhead"><span>설정과 백업</span><button class="iconbtn" data-close="menu" aria-label="닫기">✕</button></div>
     <button class="mrow" id="mBackup"><span>💾</span><div><b>앨범 백업 파일 저장</b><i>사진·메모·⭐까지 JSON 한 파일로</i></div></button>
     <button class="mrow" id="mRestore"><span>📥</span><div><b>백업 불러오기</b><i>새 기기·새 브라우저에서 그대로 복원</i></div></button>
-    <button class="mrow" id="mPrint"><span>🖨️</span><div><b>앨범 인쇄 / PDF 저장</b><i>나이별·소중한 순간만 A4로 출력</i></div></button>
+    <button class="mrow" id="mPrint"><span>🖨️</span><div><b>앨범 인쇄 / PDF 저장</b><i>나이별·소중한 순간만 종이 앨범으로</i></div></button>
     <div class="mstat" id="mStat">저장 공간 확인 중…</div>
     <button class="mrow" id="mGuide"><span>ℹ️</span><div><b>사용 안내</b><i>아이폰 사진(HEIC)·백업·홈 화면 추가</i></div></button>
     <button class="mrow danger" id="mClear"><span>🧹</span><div><b>사진 전체 지우기</b><i>이 기기의 앨범을 비워요</i></div></button>
@@ -422,7 +422,7 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
   <div class="backdrop" data-close="printModal"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="앨범 인쇄">
     <div class="mhead"><span>🖨️ 앨범 인쇄 · PDF</span><button class="iconbtn" data-close="printModal" aria-label="닫기">✕</button></div>
-    <p class="pdesc" id="pDesc">A4 용지에 앨범 카드로 인쇄해요.</p>
+    <p class="pdesc" id="pDesc">A4·Letter 어느 용지든 1장에 넘치지 않게 앨범 카드로 인쇄해요.</p>
     <div class="lbl">무엇을 인쇄할까요?</div>
     <div class="chips" id="pTarget">
       <button class="chip on" data-target="tab">현재 탭</button>
@@ -455,7 +455,7 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     <h3>3. 사진은 어디에 저장되나요?</h3>
     <p>사진은 서버로 보내지 않고 <b>이 브라우저 안(IndexedDB)</b>에만 저장해요. 그래서 다른 기기나 다른 브라우저에서는 보이지 않아요.</p>
     <h3>4. 앨범으로 인쇄하기</h3>
-    <p>위쪽 <b>🖨️ 인쇄</b>를 누르면 지금 보고 있는 나이 탭·⭐ 소중한 순간·전체 앨범을 골라 A4 용지에 4장(2×2) 또는 6장(2×3)씩 카드로 인쇄해요. 사진 아래에 촬영일·나이·한 줄 일기가 함께 인쇄되고, 인쇄 화면에서 <b>PDF로 저장</b>하면 파일로도 남길 수 있어요.</p>
+    <p>위쪽 <b>🖨️ 인쇄</b>를 누르면 지금 보고 있는 나이 탭·⭐ 소중한 순간·전체 앨범을 골라 A4·Letter 용지에 4장(2×2) 또는 6장(2×3)씩 카드로 인쇄해요. 사진 아래에 촬영일·나이·한 줄 일기가 함께 인쇄되고, 인쇄 화면에서 <b>PDF로 저장</b>하면 파일로도 남길 수 있어요.</p>
     <div class="tip">
       💡 <b>아이폰 사진이 안 열린다면</b><br>
       아이폰 기본 사진 형식(HEIC)은 브라우저가 못 여는 경우가 있어요. 사진 앱에서 <b>공유 → 파일에 저장</b> 또는 설정 → 카메라 → 포맷 → <b>높은 호환성</b>으로 바꾸면 JPEG로 들어와요.<br><br>
@@ -1414,9 +1414,9 @@ function syncPrintUI(){
   $$('#pLayout .chip').forEach(function(c){ c.classList.toggle('on', +c.dataset.layout === printOpt.layout); });
   var list = printList();
   var pages = Math.max(1, Math.ceil(list.length / printOpt.layout));
-  $('#pInfo').textContent = list.length + '장 · A4 ' + pages + '페이지';
+  $('#pInfo').textContent = list.length + '장 · ' + pages + '페이지';
   $('#pDesc').textContent = list.length
-    ? ('“' + printScopeLabel() + '” 사진 ' + list.length + '장을 A4 앨범 카드로 인쇄해요.')
+    ? ('“' + printScopeLabel() + '” 사진 ' + list.length + '장을 앨범 카드로 인쇄해요.')
     : '인쇄할 사진이 없어요. 다른 대상을 골라 보세요.';
   $('#pGo').disabled = !list.length;
   $('#pGo').style.opacity = list.length ? 1 : .45;
