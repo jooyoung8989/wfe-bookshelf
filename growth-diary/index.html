@@ -80,11 +80,14 @@ h1{font-size:17.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;ove
 .btn.danger-ghost{background:transparent;border-color:#F2CDC2;color:var(--danger);box-shadow:none}
 .btn.sm{min-height:38px;padding:0 12px;font-size:13px;border-radius:11px}
 @media (max-width:430px){
-  .top{padding-left:12px;padding-right:12px}
-  h1{font-size:16px}
-  .logo{width:36px;height:36px;font-size:19px;border-radius:12px}
-  .btn{padding:0 12px;font-size:14px}
-  .btn.icon{width:40px;flex:0 0 40px}
+  .top{padding-left:11px;padding-right:11px}
+  .top-in{gap:6px}
+  .top-btns{gap:5px}
+  h1{font-size:15.5px}
+  .logo{width:32px;height:32px;font-size:17px;border-radius:11px}
+  .top .btn{padding:0 9px;font-size:13px}
+  .top .btn.code{padding:0 8px}
+  .top .btn.icon{width:38px;flex:0 0 38px}
 }
 @media (min-width:520px){ .only-short{display:none !important} }
 @media (max-width:519px){ .only-long{display:none !important} }
@@ -305,6 +308,33 @@ textarea.input.ta{resize:vertical;min-height:86px;line-height:1.55}
 .guide h3{font-size:13.5px;font-weight:800;margin:16px 0 6px;color:var(--ink)}
 .guide .tip{background:#FFF8E8;border:1px solid #F3E3BC;border-radius:14px;padding:12px 14px;font-size:12.5px;color:#7A5F1F;line-height:1.65}
 
+/* ---------- 가족 코드 · 동기화 ---------- */
+.btn.code{position:relative;gap:5px;padding:0 11px;white-space:nowrap}
+.btn.code .cd{font-size:12.5px;font-weight:800;letter-spacing:.06em}
+.btn.code.ok{background:linear-gradient(160deg,#EAF6E3,#CFE9C1);border-color:#B7DCA4;color:#3F6B33}
+.btn.code.err{border-color:#EFC0B2}
+.sdot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:transparent}
+.btn.code.ok .sdot{background:#5E8F5B}
+.btn.code.err .sdot{background:var(--danger)}
+.btn .ico{display:inline-block;line-height:1}
+.btn.spin .ico{animation:gdspin 1s linear infinite}
+.btn.spin{opacity:.75}
+@keyframes gdspin{to{transform:rotate(360deg)}}
+.fhint{font-size:13px;color:var(--ink2);line-height:1.65;margin-bottom:12px}
+.fcode{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:14px;border-radius:16px;background:linear-gradient(160deg,#FFF8E2,#FFEFC4);border:1px solid #F3E0AC;margin-bottom:10px}
+.fcode .fbig{font-size:23px;font-weight:800;letter-spacing:.16em;color:#7A5A00}
+.fstat{font-size:12px;color:var(--ink3);font-weight:700;margin:0 2px 14px;line-height:1.55}
+.frow{display:flex;gap:8px;align-items:center}
+.frow .input{flex:1;min-width:0;letter-spacing:.12em;text-transform:uppercase}
+.fhelp{font-size:11.5px;color:var(--ink3);line-height:1.65;margin-top:12px;background:#FFF9EE;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts .btn{flex:1 1 auto;min-width:0;font-size:13.5px}
+@media (max-width:560px){
+  .btn.code{padding:0 10px}
+  .btn.code .cd{display:none}
+  .fcode .fbig{font-size:21px}
+}
+
 /* ---------- progress / toast ---------- */
 .prog{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(24px + var(--sb));background:rgba(52,40,18,.28)}
 .prog[hidden]{display:none}
@@ -335,10 +365,12 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
       <div class="logo">🌱</div>
       <div class="brand-txt">
         <h1>해율이 성장일기</h1>
-        <p class="sub"><span>2020.07.08</span><span class="sub-more"> · 사진은 이 기기에만 저장돼요</span></p>
+        <p class="sub"><span>2020.07.08</span><span class="sub-more" id="subSync"> · 이 기기에 저장돼요</span></p>
       </div>
     </div>
     <div class="top-btns">
+      <button class="btn code ghost" id="codeBtn" aria-label="가족 코드"><span class="ico">👥</span><span class="cd" id="codeLbl">가족 코드</span><i class="sdot"></i></button>
+      <button class="btn icon ghost" id="syncBtn" aria-label="가족 사진 동기화"><span class="ico">🔄</span></button>
       <label for="fileInput" id="addBtn" class="btn primary" role="button" tabindex="0" aria-label="사진 추가">
         <span>📷</span><span class="only-long">사진 추가</span><span class="only-short">사진</span>
       </label>
@@ -417,6 +449,15 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
   </div>
 </div>
 
+<!-- 가족 코드 -->
+<div class="modal" id="fam" aria-hidden="true">
+  <div class="backdrop" data-close="fam"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="가족 코드">
+    <div class="mhead"><span>👥 가족 코드</span><button class="iconbtn" data-close="fam" aria-label="닫기">✕</button></div>
+    <div id="famBody"></div>
+  </div>
+</div>
+
 <!-- 인쇄 -->
 <div class="modal" id="printModal" aria-hidden="true">
   <div class="backdrop" data-close="printModal"></div>
@@ -453,10 +494,12 @@ body.sheet-open .toast.on{transform:translate(-50%,0)}
     <h3>2. 날짜가 이상한 사진</h3>
     <p>태어나기 전(2020.07.08 이전) 날짜, 미래 날짜, 1970년대 같은 오류 날짜, 촬영일 정보가 없는 사진은 <b>⚠️ 제외함</b> 탭에 따로 모아요. 사진을 눌러 날짜를 직접 지정하면 앨범으로 옮겨져요.</p>
     <h3>3. 사진은 어디에 저장되나요?</h3>
-    <p>사진은 서버로 보내지 않고 <b>이 브라우저 안(IndexedDB)</b>에만 저장해요. 그래서 다른 기기나 다른 브라우저에서는 보이지 않아요.</p>
+    <p>사진은 우선 <b>이 브라우저 안(IndexedDB)</b>에 저장해요. <b>👥 가족 코드</b>를 연결하면 사진·메모·⭐·삭제가 가족과 함께 보이도록 클라우드에도 자동으로 올라가고, 코드를 넣지 않으면 이 기기 밖으로 나가지 않아요.</p>
     <h3>4. 앨범으로 인쇄하기</h3>
     <p>위쪽 <b>🖨️ 인쇄</b>를 누르면 지금 보고 있는 나이 탭·⭐ 소중한 순간·전체 앨범을 골라 A4·Letter 용지에 4장(2×2) 또는 6장(2×3)씩 카드로 인쇄해요. 사진 아래에 촬영일·나이·한 줄 일기가 함께 인쇄되고, 인쇄 화면에서 <b>PDF로 저장</b>하면 파일로도 남길 수 있어요.</p>
     <div class="tip">
+      💡 <b>가족과 함께 보기</b><br>
+      위쪽 <b>👥 가족 코드</b>를 눌러 코드를 만들거나, 가족이 쓰는 코드(예: 대시보드·스터디 보드의 코드)를 그대로 넣으면 엄마·아빠 기기에 같은 앨범이 보여요. 사진을 담거나 메모·⭐·삭제를 바꾸면 자동으로 올라가고, 다른 기기에서 올린 사진은 <b>🔄</b>를 누르거나 잠시 기다리면 받아와요.<br><br>
       💡 <b>아이폰 사진이 안 열린다면</b><br>
       아이폰 기본 사진 형식(HEIC)은 브라우저가 못 여는 경우가 있어요. 사진 앱에서 <b>공유 → 파일에 저장</b> 또는 설정 → 카메라 → 포맷 → <b>높은 호환성</b>으로 바꾸면 JPEG로 들어와요.<br><br>
       💡 <b>사진이 사라지지 않게</b><br>
@@ -990,7 +1033,7 @@ function renderMain(){
 
   if(!photos.length){
     main.innerHTML = emptyBox('📷', '해율이 사진을 모아 볼까요?',
-      '사진을 여러 장 한 번에 고르면 촬영 날짜를 읽어서 만 0세부터 지금까지 나이별로 자동 정리해요. 사진은 이 기기 밖으로 나가지 않아요.',
+      '사진을 여러 장 한 번에 고르면 촬영 날짜를 읽어서 만 0세부터 지금까지 나이별로 자동 정리해요. 가족 코드를 넣기 전에는 사진이 이 기기 밖으로 나가지 않아요.',
       true);
     return;
   }
@@ -1075,6 +1118,7 @@ function ingest(files){
             note: '',
             star: false,
             createdAt: nowISO(),
+            upd: Date.now(),
             status: cls.status,
             reason: cls.reason,
             thumb: img.thumb,
@@ -1111,6 +1155,7 @@ function ingest(files){
     if(!msg.length) msg.push('새로 담은 사진이 없어요');
     if(quotaHit) msg.push('저장 공간이 부족해요 — 백업 후 정리해 주세요');
     toast(msg.join(' · '));
+    if(added) queueSync(1200);
     if(failed.length && !quotaHit) setTimeout(function(){ toast('HEIC 사진은 설정 → 카메라 → 포맷 → 높은 호환성으로 바꾸면 열 수 있어요'); }, 2900);
   });
 }
@@ -1176,7 +1221,8 @@ function commitNote(){
   var v = ta ? ta.value.trim() : '';
   if(v === (p.note || '')) return Promise.resolve();
   p.note = v;
-  return putRec(p).catch(function(){ toast('메모를 저장하지 못했어요'); });
+  touchRec(p);
+  return putRec(p).then(function(){ queueSync(); }).catch(function(){ toast('메모를 저장하지 못했어요'); });
 }
 function closeViewer(){
   commitNote().then(function(){
@@ -1199,19 +1245,23 @@ function toggleStar(){
   var p = viewer.list[viewer.idx];
   if(!p) return;
   p.star = !p.star;
+  touchRec(p);
   putRec(p).then(function(){
+    queueSync();
     $('#vStar').textContent = p.star ? '⭐' : '☆';
     $('#vStar').classList.toggle('on', !!p.star);
     renderSummary();
     toast(p.star ? '⭐ 소중한 순간에 담았어요' : '⭐ 표시를 풀었어요');
   });
 }
+function famDelTail(){ return SY.code ? '\n가족 코드에 연결돼 있어 가족 기기에서도 함께 사라져요.' : ''; }
 function deletePhoto(){
   var p = viewer.list[viewer.idx];
   if(!p) return;
-  if(!window.confirm('이 사진을 앨범에서 지울까요?\n지우면 되돌릴 수 없어요.')) return;
+  if(!window.confirm('이 사진을 앨범에서 지울까요?\n지우면 되돌릴 수 없어요.' + famDelTail())) return;
   delRec(p.id).then(function(){
     photos = photos.filter(function(x){ return x.id !== p.id; });
+    markDeleted(p.id);
     viewer.list = currentList();
     closeModal('viewer');
     if(curObjUrl){ URL.revokeObjectURL(curObjUrl); curObjUrl = null; }
@@ -1237,7 +1287,9 @@ function applyDate(){
     p.status = 'exclusion';
     p.reason = cls.reason;
   }
+  touchRec(p);
   putRec(p).then(function(){
+    queueSync();
     closeModal('viewer');
     if(curObjUrl){ URL.revokeObjectURL(curObjUrl); curObjUrl = null; }
     $('#vPhoto').removeAttribute('src');
@@ -1278,8 +1330,7 @@ function exportBackup(){
           id: p.id, takenAt: p.takenAt, dateSource: p.dateSource, fileName: p.fileName,
           w: p.w, h: p.h, note: p.note, star: p.star, createdAt: p.createdAt,
           status: p.status, reason: p.reason, thumb: p.thumb, data: data
-        });
-      });
+        });      });
     });
   });
   chain.then(function(){
@@ -1340,7 +1391,8 @@ function importBackup(file){
           status: it.status === 'ok' ? 'ok' : 'exclusion',
           reason: it.reason || null,
           thumb: it.thumb || '',
-          blob: blob
+          blob: blob,
+          upd: Date.now()
         };
         return putRec(rec).then(function(){
           photos.push(rec);
@@ -1360,6 +1412,7 @@ function importBackup(file){
       if(dup) msg.push(dup + '장은 이미 있어요');
       if(fail) msg.push(fail + '장은 읽지 못했어요');
       toast(msg.length ? msg.join(' · ') : '새로 불러온 사진이 없어요');
+      if(add) queueSync(1200);
     });
   }).catch(function(err){
     showProg(false);
@@ -1494,6 +1547,542 @@ function updateStorageInfo(){
   }
 }
 
+/* ===================== 가족 코드 동기화 (MantleDB) ===================== */
+/*  · 같은 가족 코드를 넣은 기기끼리 사진·메모·⭐·삭제를 주고받아요.
+    · MantleDB 무료 항목은 하나가 64KB까지라 문서를 둘로 나눕니다.
+        haeyuli-gd-<코드>-idx          → 사진 메타 목록(색인)
+        haeyuli-gd-<코드>-p-<사진id>   → 그 사진 한 장(full + thumb)
+    · 올릴 때는 full+thumb 를 합친 JSON 이 55KB 를 넘지 않게 캔버스·화질을 낮춰 다시 그립니다.
+    · 로컬 고화질 원본은 IndexedDB 에 그대로 두고, 클라우드용만 따로 줄입니다. */
+var MB_API = 'https://mantledb.sh/v2/';
+var KGD_SYNC = 'haeyuli.gd.sync.v1';
+var KGD_TOMB = 'haeyuli.gd.tomb.v1';
+var KGD_SENT = 'haeyuli.gd.sent.v1';
+var KFAM_A = 'haeyuli.family.v1';
+var KFAM_B = 'haeyuli.family.code.v1';
+var KFAM_C = 'yuli.famsync.v1';
+var GD_BUDGET = 55000;
+var GD_POLL = 45000;
+var GD_CODESET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+var SY = { code:'', busy:false, err:'', last:0, cloud:0, timer:0, ivl:0, queue:false, edit:false, suggest:'' };
+
+function gdNum(n){ n = Number(n); return isFinite(n) ? n : 0; }
+function lsJSON(k, fb){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return (v === null) ? fb : v; }catch(e){ return fb; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+function lsStr(k, fb){ try{ var v = localStorage.getItem(k); return v == null ? fb : v; }catch(e){ return fb; } }
+function lsStrSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+function gdHM(ts){
+  if(!ts) return '';
+  var d = new Date(gdNum(ts));
+  var h = d.getHours(), m = d.getMinutes();
+  return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + pad2(m);
+}
+
+/* ---------------- 코드 ---------------- */
+function normCode(v){ return String(v == null ? '' : v).toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12); }
+function newFamCode(){
+  var s = '';
+  for(var i=0; i<6; i++) s += GD_CODESET.charAt(Math.floor(Math.random() * GD_CODESET.length));
+  return s;
+}
+/* 다른 보드가 이미 쓰는 가족 코드는 '읽기만' 한다 — 여기서 만든 코드가 스터디 보드 설정을 바꾸지 않게 */
+function sharedFamCode(){
+  var f = lsJSON(KFAM_A, null);
+  if(f && typeof f === 'object' && f.code) return normCode(f.code);
+  var raw = lsStr(KFAM_B, '');
+  if(raw){
+    var t = String(raw).trim();
+    if(t.charAt(0) === '{'){
+      try{ var o = JSON.parse(t); if(o && o.code) return normCode(o.code); }catch(e){}
+    } else if(t) return normCode(t);
+  }
+  var g = lsJSON(KFAM_C, null);
+  if(g && typeof g === 'object' && g.code) return normCode(g.code);
+  return '';
+}
+function ownCode(){
+  var g = lsJSON(KGD_SYNC, null);
+  return (g && typeof g === 'object' && g.code) ? normCode(g.code) : '';
+}
+function saveSyncState(){
+  var g = lsJSON(KGD_SYNC, null);
+  if(!g || typeof g !== 'object') g = {};
+  g.code = SY.code; g.last = SY.last;
+  lsSet(KGD_SYNC, g);
+}
+function shareLink(code){
+  return location.origin + location.pathname + '?code=' + encodeURIComponent(code || SY.code);
+}
+
+/* ---------------- 삭제·전송 기록(이 기기) ---------------- */
+function tombAll(){ var o = lsJSON(KGD_TOMB, null); return (o && typeof o === 'object') ? o : {}; }
+function tombMap(code){
+  var all = tombAll(), m = all[code];
+  if(!m || typeof m !== 'object'){ m = all[code] = {}; }
+  return m;
+}
+function saveTomb(code, m){
+  var all = tombAll();
+  if(m && Object.keys(m).length) all[code] = m; else delete all[code];
+  lsSet(KGD_TOMB, all);
+}
+function sentAll(){ var o = lsJSON(KGD_SENT, null); return (o && typeof o === 'object') ? o : {}; }
+function sentMap(code){
+  var all = sentAll(), m = all[code];
+  if(!m || typeof m !== 'object'){ m = all[code] = {}; }
+  return m;
+}
+function saveSent(code, m){
+  var all = sentAll();
+  if(m && Object.keys(m).length) all[code] = m; else delete all[code];
+  lsSet(KGD_SENT, all);
+}
+function markDeleted(id){
+  if(!SY.code) return;
+  var m = tombMap(SY.code);
+  m[id] = Date.now();
+  saveTomb(SY.code, m);
+  queueSync(700);
+}
+function rememberSent(id){
+  if(!SY.code) return;
+  var m = sentMap(SY.code);
+  if(m[id]) return;
+  m[id] = 1;
+  saveSent(SY.code, m);
+}
+
+/* ---------------- 클라우드 ---------------- */
+function gdIdxNs(code){ return 'haeyuli-gd-' + String(code || SY.code || '').toLowerCase() + '-idx'; }
+function gdPhotoNs(id){ return 'haeyuli-gd-' + String(SY.code || '').toLowerCase() + '-p-' + String(id); }
+function mbGet(ns){
+  return fetch(MB_API + encodeURIComponent(ns) + '/data?t=' + Date.now(), { cache:'no-store', mode:'cors' })
+    .then(function(r){
+      if(r.status === 404) return null;
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+}
+function mbPut(ns, doc){
+  var body = JSON.stringify(doc);
+  if(body.length > 63000) return Promise.reject(new Error('TOOBIG'));
+  return fetch(MB_API + encodeURIComponent(ns) + '/data', {
+    method:'POST', headers:{ 'Content-Type':'application/json' }, body:body
+  }).then(function(r){
+    if(r.status === 413) throw new Error('TOOBIG');
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+
+/* ---------------- 색인 ---------------- */
+function normIndex(d){
+  var o = { v:1, code:SY.code, at:0, photos:[] };
+  if(!d || typeof d !== 'object') return o;
+  o.at = gdNum(d.at);
+  if(Array.isArray(d.photos)){
+    var seen = {};
+    for(var i=0; i<d.photos.length; i++){
+      var e = d.photos[i];
+      if(!e || !e.id) continue;
+      var id = String(e.id);
+      if(seen[id]) continue;
+      seen[id] = 1;
+      o.photos.push({
+        id:id,
+        takenAt: e.takenAt ? String(e.takenAt) : null,
+        status: (e.status === 'ok') ? 'ok' : 'exclusion',
+        reason: e.reason ? String(e.reason) : null,
+        star: !!e.star,
+        note: String(e.note || '').slice(0, 500),
+        dateSource: String(e.dateSource || '').slice(0, 16),
+        updatedAt: gdNum(e.updatedAt),
+        deleted: !!e.deleted
+      });
+    }
+  }
+  return o;
+}
+/* 색인이 너무 커지면 오래된 삭제 기록부터 걷어낸다 */
+function trimIndex(doc){
+  if(doc.photos.length <= 500) return doc;
+  var del = doc.photos.filter(function(e){ return e.deleted; })
+    .sort(function(a, b){ return a.updatedAt - b.updatedAt; });
+  var over = doc.photos.length - 500;
+  var drop = {};
+  for(var i=0; i<del.length && over > 0; i++, over--){ drop[del[i].id] = 1; }
+  if(Object.keys(drop).length){
+    doc.photos = doc.photos.filter(function(e){ return !drop[e.id]; });
+  }
+  return doc;
+}
+
+/* ---------------- 로컬 레코드 ↔ 색인 ---------------- */
+function photoById(id){
+  for(var i=0; i<photos.length; i++){ if(photos[i].id === id) return photos[i]; }
+  return null;
+}
+function recUpd(p){
+  if(p && p.upd) return gdNum(p.upd);
+  var t = (p && p.createdAt) ? Date.parse(p.createdAt) : 0;
+  return t || 1;
+}
+function touchRec(p){ if(p) p.upd = Date.now(); return p; }
+function mergeMetaLocal(l, e){
+  l.takenAt = e.takenAt || null;
+  l.status = (e.status === 'ok') ? 'ok' : 'exclusion';
+  l.reason = e.reason || null;
+  l.star = !!e.star;
+  l.note = String(e.note || '');
+  l.upd = gdNum(e.updatedAt) || recUpd(l);
+}
+function recFromDoc(e, doc){
+  var full = String(doc.full || '');
+  var blob = null;
+  try{ blob = dataURLToBlob(full); }catch(err){ blob = null; }
+  return {
+    id: e.id,
+    takenAt: e.takenAt || null,
+    dateSource: e.dateSource || '가족 코드',
+    fileName: String(doc.file || '') || ('가족사진-' + e.id + '.jpg'),
+    mime: 'image/jpeg',
+    w: gdNum(doc.w), h: gdNum(doc.h),
+    bytes: blob ? blob.size : 0,
+    note: String(e.note || ''),
+    star: !!e.star,
+    createdAt: new Date(gdNum(doc.at) || gdNum(e.updatedAt) || Date.now()).toISOString(),
+    status: (e.status === 'ok') ? 'ok' : 'exclusion',
+    reason: e.reason || null,
+    thumb: String(doc.thumb || '') || full,
+    blob: blob,
+    upd: gdNum(e.updatedAt) || Date.now()
+  };
+}
+
+/* ---------------- 클라우드용 사진 줄이기 ---------------- */
+var GD_LADDER = [[1100,.74],[1000,.70],[940,.66],[880,.62],[820,.58],[780,.55],[740,.52],[700,.50],[660,.46],[620,.44],[580,.40],[520,.38],[460,.36]];
+function buildCloudPhoto(p){
+  if(!p.blob) return Promise.reject(new Error('no-blob'));
+  return loadImage(p.blob).then(function(o){
+    try{
+      var img = o.img;
+      var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      if(!w0 || !h0) throw new Error('no-size');
+      var last = null;
+      for(var i=0; i<GD_LADDER.length; i++){
+        var edge = GD_LADDER[i][0], q = GD_LADDER[i][1];
+        var sc = Math.min(1, edge / Math.max(w0, h0));
+        var cw = Math.max(1, Math.round(w0 * sc)), ch = Math.max(1, Math.round(h0 * sc));
+        var c1 = document.createElement('canvas'); c1.width = cw; c1.height = ch;
+        var x1 = c1.getContext('2d');
+        x1.fillStyle = '#FFFFFF'; x1.fillRect(0, 0, cw, ch);
+        x1.drawImage(img, 0, 0, cw, ch);
+        var full = c1.toDataURL('image/jpeg', q);
+
+        var tsc = Math.min(1, 240 / Math.max(cw, ch));
+        var tw = Math.max(1, Math.round(cw * tsc)), th = Math.max(1, Math.round(ch * tsc));
+        var c2 = document.createElement('canvas'); c2.width = tw; c2.height = th;
+        var x2 = c2.getContext('2d');
+        x2.fillStyle = '#FFFFFF'; x2.fillRect(0, 0, tw, th);
+        x2.drawImage(c1, 0, 0, tw, th);
+        var thumb = c2.toDataURL('image/jpeg', 0.62);
+
+        var doc = { v:1, id:p.id, at:Date.now(), w:cw, h:ch, file:String(p.fileName || '').slice(0, 60), full:full, thumb:thumb };
+        if(JSON.stringify(doc).length <= GD_BUDGET) return doc;
+        last = doc;
+      }
+      if(last){
+        /* 아주 큰 사진은 본문을 썸네일 크기로만 (그래도 55KB 안) */
+        var small = { v:1, id:p.id, at:Date.now(), w:last.w, h:last.h, file:String(p.fileName || '').slice(0, 60), full:last.thumb, thumb:last.thumb };
+        if(JSON.stringify(small).length <= GD_BUDGET) return small;
+      }
+      throw new Error('too-big');
+    } finally {
+      URL.revokeObjectURL(o.url);
+    }
+  });
+}
+
+/* ---------------- 받아오기 ---------------- */
+function applyRemote(idx){
+  var code = SY.code;
+  var changed = false;
+  var chain = Promise.resolve();
+  idx.photos.forEach(function(e){
+    chain = chain.then(function(){
+      if(code !== SY.code) return;
+      var l = photoById(e.id);
+      if(e.deleted){
+        if(!l) return;
+        return delRec(e.id).then(function(){
+          photos = photos.filter(function(x){ return x.id !== e.id; });
+          changed = true;
+        }).catch(function(){});
+      }
+      if(l){
+        /* 이미 이 기기에 있는 사진 → 본문은 안 받고 메모·⭐·날짜만 최신것으로 맞춘다 */
+        if(gdNum(e.updatedAt) <= recUpd(l)) return;
+        mergeMetaLocal(l, e);
+        return putRec(l).then(function(){ changed = true; }).catch(function(){});
+      }
+      /* 처음 보는 사진 → 본문 1장만 내려받기 */
+      return mbGet(gdPhotoNs(e.id)).then(function(doc){
+        if(!doc || !doc.full) return;
+        if(photoById(e.id)) return;
+        var rec = recFromDoc(e, doc);
+        return putRec(rec).then(function(){
+          photos.push(rec);
+          rememberSent(e.id);
+          changed = true;
+        });
+      }).catch(function(){ /* 본문이 아직 없거나 오류 → 다음에 다시 */ });
+    });
+  });
+  return chain.then(function(){ return changed; });
+}
+
+/* ---------------- 올리기 ---------------- */
+function pushLocal(idx){
+  var code = SY.code;
+  var rem = {};
+  idx.photos.forEach(function(e){ rem[e.id] = e; });
+  var tom = tombMap(code);
+  var sent = sentMap(code);
+  var tomTouched = false, sentTouched = false;
+  var dirty = false, up = 0;
+
+  /* 1) 이 기기에서 지운 사진 → tombstone */
+  Object.keys(tom).forEach(function(id){
+    var t = gdNum(tom[id]);
+    if(!t){ delete tom[id]; tomTouched = true; return; }
+    var e = rem[id];
+    if(e && gdNum(e.updatedAt) >= t){ delete tom[id]; tomTouched = true; return; }
+    if(e){ e.deleted = true; e.updatedAt = t; }
+    else {
+      var ent = { id:id, takenAt:null, status:'exclusion', reason:null, star:false, note:'', dateSource:'', updatedAt:t, deleted:true };
+      idx.photos.push(ent);
+      rem[id] = ent;
+    }
+    dirty = true;
+  });
+
+  /* 2) 이 기기 사진 → 색인 + 본문 */
+  var chain = Promise.resolve();
+  photos.forEach(function(p){
+    chain = chain.then(function(){
+      if(code !== SY.code) return;
+      var u = recUpd(p);
+      if(tom[p.id] && gdNum(tom[p.id]) >= u) return;
+      var e = rem[p.id];
+      if(e && gdNum(e.updatedAt) >= u) return;   /* 최신이거나 다른 기기에서 지운 사진 */
+      var entry = {
+        id: p.id,
+        takenAt: p.takenAt || null,
+        status: (p.status === 'ok') ? 'ok' : 'exclusion',
+        reason: p.reason || null,
+        star: !!p.star,
+        note: String(p.note || '').slice(0, 500),
+        dateSource: String(p.dateSource || '').slice(0, 16),
+        updatedAt: u,
+        deleted: false
+      };
+      function applyEntry(){
+        if(e){ for(var k in entry) e[k] = entry[k]; }
+        else { idx.photos.push(entry); rem[p.id] = entry; }
+        dirty = true;
+      }
+      if(sent[p.id]){ applyEntry(); return; }
+      return buildCloudPhoto(p).then(function(doc){
+        return mbPut(gdPhotoNs(p.id), doc).then(function(){
+          sent[p.id] = 1; sentTouched = true; up++;
+          applyEntry();
+        });
+      }).catch(function(){ /* 본문을 못 올리면 색인에도 넣지 않는다 */ });
+    });
+  });
+
+  return chain.then(function(){
+    return {
+      dirty: dirty,
+      uploaded: up,
+      commit: function(){
+        if(tomTouched) saveTomb(code, tom);
+        if(sentTouched) saveSent(code, sent);
+      }
+    };
+  });
+}
+
+/* ---------------- 동기화 한 번 ---------------- */
+function syncNow(manual){
+  if(!SY.code){
+    if(manual){ toast('먼저 가족 코드를 연결해 주세요'); openModal('fam'); renderFam(); }
+    return Promise.resolve(false);
+  }
+  if(SY.busy){ SY.queue = true; return Promise.resolve(false); }
+  var code = SY.code;
+  SY.busy = true; SY.queue = false;
+  paintSync();
+  var pulled = false, idx = null, res = null, existed = false;
+
+  return mbGet(gdIdxNs(code)).then(function(d){
+    if(code !== SY.code) throw new Error('code');
+    existed = !!d;
+    idx = normIndex(d);
+    SY.cloud = idx.photos.filter(function(e){ return !e.deleted; }).length;
+    return applyRemote(idx).then(function(ch){ pulled = ch; });
+  }).then(function(){
+    if(code !== SY.code) throw new Error('code');
+    return pushLocal(idx);
+  }).then(function(r){
+    if(code !== SY.code) throw new Error('code');
+    res = r;
+    /* 처음 연결한 코드는 빈 색인이라도 한 번 만들어 둔다 (매번 404 로그가 쌓이지 않게) */
+    if(!r.dirty && existed) return null;
+    idx.v = 1; idx.code = code; idx.at = Date.now();
+    trimIndex(idx);
+    if(JSON.stringify(idx).length > 63000) throw new Error('TOOBIG');
+    return mbPut(gdIdxNs(code), idx).then(function(){
+      r.commit();
+      SY.cloud = idx.photos.filter(function(e){ return !e.deleted; }).length;
+    });
+  }).then(function(){
+    if(res) res.commit();
+    SY.err = ''; SY.last = Date.now();
+    saveSyncState();
+    if(pulled) refreshAfterSync();
+    return true;
+  }).catch(function(e){
+    var m = String((e && e.message) || e);
+    SY.err = (m === 'code') ? '' : (m === 'TOOBIG' ? '색인이 너무 커요' : (m === 'Failed to fetch' ? '인터넷 연결을 확인해 주세요' : m));
+    return false;
+  }).then(function(ok){
+    SY.busy = false;
+    paintSync();
+    if(manual && $('#fam').classList.contains('on')) renderFam();
+    if(manual){
+      if(ok) toast(pulled ? '🔄 가족 사진·메모를 새로 맞췄어요' : '✅ 가족과 같아요');
+      else if(SY.err) toast('동기화하지 못했어요 · ' + SY.err);
+    }
+    if(SY.queue){ SY.queue = false; setTimeout(function(){ syncNow(false); }, 700); }
+    return ok;
+  });
+}
+function refreshAfterSync(){
+  /* 사진 보기를 열어 둔 채면 방해하지 않는다 (가족 코드 창은 #main 과 상관없음) */
+  if($('#viewer').classList.contains('on')) return;
+  render();
+}
+function queueSync(delay){
+  if(!SY.code) return;
+  clearTimeout(SY.timer);
+  SY.timer = setTimeout(function(){ syncNow(false); }, delay || 900);
+}
+
+/* ---------------- 화면 반영 ---------------- */
+function paintSync(){
+  var cb = $('#codeBtn'), lbl = $('#codeLbl'), sb = $('#syncBtn'), sub = $('#subSync');
+  if(cb){
+    cb.classList.toggle('ok', !!SY.code);
+    cb.classList.toggle('err', !!SY.err && !!SY.code);
+    cb.setAttribute('aria-label', SY.code ? ('가족 코드 ' + SY.code) : '가족 코드 연결');
+    cb.title = SY.code ? ('가족 코드 ' + SY.code + ' · 눌러서 공유·설정') : '가족 코드로 가족과 함께 보기';
+  }
+  if(lbl) lbl.textContent = SY.code || '가족 코드';
+  if(sb){
+    sb.classList.toggle('spin', !!SY.busy);
+    sb.setAttribute('aria-label', SY.code ? '가족 사진 새로 맞추기' : '가족 코드를 먼저 연결해 주세요');
+    sb.title = SY.busy ? '동기화 중…' : (SY.code ? '가족 사진 새로 맞추기' : '가족 코드를 먼저 연결해 주세요');
+  }
+  if(sub) sub.textContent = SY.code ? ' · 가족과 함께 보기' : ' · 이 기기에 저장돼요';
+  if(!SY.edit && $('#fam') && $('#fam').classList.contains('on')) renderFam();
+}
+function famStatusLine(){
+  if(SY.busy) return '⏳ 맞추는 중…';
+  if(SY.err) return '⚠️ ' + SY.err;
+  if(SY.last) return '마지막 동기화 ' + gdHM(SY.last) + ' · 가족 사진 ' + SY.cloud + '장';
+  return '아직 동기화 전 · 🔄 를 눌러 주세요';
+}
+function famFormHTML(current){
+  return '<p class="fhint">같은 <b>가족 코드</b>를 넣은 기기끼리 사진·메모·⭐·삭제가 함께 보여요. 코드를 새로 만들거나, 가족이 쓰는 코드(대시보드·스터디 보드 코드)를 그대로 넣어 주세요.</p>' +
+    (current ? '<label class="lbl">지금 코드</label><div class="fcode"><span class="fbig">' + esc(current) + '</span><button class="btn sm" data-act="copy">🔗 링크 복사</button></div>' : '') +
+    ((!current && SY.suggest) ? '<button class="mrow" data-act="suggest"><span>👥</span><div><b>이 기기의 가족 코드 ' + esc(SY.suggest) + ' 로 연결</b><i>대시보드·스터디 보드에 저장된 코드예요</i></div></button>' : '') +
+    '<button class="mrow" data-act="new"><span>✨</span><div><b>새 가족 코드 만들기</b><i>만든 코드나 링크를 가족에게 알려 주세요</i></div></button>' +
+    '<label class="lbl" for="famInput">가족 코드 입력</label>' +
+    '<div class="frow"><input id="famInput" class="input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="예) N4XBNC"><button class="btn primary" data-act="join">🔗 연결</button></div>' +
+    '<p class="fhelp">사진은 이 기기에 원본 그대로 두고, 가족과 함께 볼 수 있게 줄인 사본만 올려요. 코드를 넣지 않으면 사진은 이 기기 밖으로 나가지 않아요.</p>' +
+    (current ? '<div class="facts"><button class="btn" data-act="cancel">취소</button></div>' : '');
+}
+function renderFam(){
+  var box = $('#famBody');
+  if(!box) return;
+  if(!SY.code || SY.edit){
+    box.innerHTML = famFormHTML(SY.edit ? SY.code : '');
+    return;
+  }
+  box.innerHTML =
+    '<div class="fcode"><span class="fbig">' + esc(SY.code) + '</span><button class="btn sm" data-act="copy">🔗 링크 복사</button></div>' +
+    '<div class="fstat">' + esc(famStatusLine()) + '</div>' +
+    '<p class="fhint">사진을 담거나 메모·⭐·삭제를 바꾸면 자동으로 올라가요. 다른 기기에서 올린 사진은 <b>🔄</b>를 누르거나 잠시 기다리면 받아와요.</p>' +
+    '<div class="facts">' +
+      '<button class="btn primary" data-act="sync">🔄 지금 동기화</button>' +
+      '<button class="btn" data-act="edit">✏️ 코드 바꾸기</button>' +
+    '</div>' +
+    '<p class="fhelp">이 기기: 사진 ' + photos.length + '장 · 가족: 사진 ' + SY.cloud + '장<br>가족 코드는 이 앨범에만 쓰고, 스터디 보드·대시보드 설정은 바꾸지 않아요.</p>';
+}
+function setCode(code, opts){
+  opts = opts || {};
+  code = normCode(code);
+  if(!code || code.length < 4){ toast('가족 코드를 다시 확인해 주세요'); return false; }
+  SY.code = code;
+  SY.err = ''; SY.last = 0; SY.cloud = 0; SY.edit = false;
+  saveSyncState();
+  paintSync();
+  renderFam();
+  if(!opts.silent) toast('👥 가족 코드 ' + code + '로 연결했어요');
+  syncNow(false);
+  return true;
+}
+function copyShare(){
+  var txt = shareLink();
+  var done = function(){ toast('🔗 공유 링크를 복사했어요 · 가족에게 보내 주세요'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){ window.prompt('이 링크를 복사해 주세요', txt); });
+  } else {
+    window.prompt('이 링크를 복사해 주세요', txt);
+  }
+}
+function startSync(){
+  var q = '';
+  try{ q = new URLSearchParams(location.search).get('code') || ''; }catch(e){}
+  var g = lsJSON(KGD_SYNC, null);
+  if(g && typeof g === 'object' && g.last) SY.last = gdNum(g.last);
+  /* 자동 연결은 ?code= 링크와 이 앨범에서 이미 연결한 코드만.
+     다른 보드에 저장된 코드는 '한 번 눌러 연결' 후보로만 보여 줍니다 (모르는 새 사진이 올라가지 않게). */
+  var code = normCode(q) || ownCode();
+  SY.suggest = sharedFamCode();
+  if(SY.suggest === code) SY.suggest = '';
+  if(code && code.length >= 4){
+    SY.code = code;
+    saveSyncState();
+    paintSync();
+    syncNow(false);
+  } else {
+    paintSync();
+  }
+  clearInterval(SY.ivl);
+  SY.ivl = setInterval(function(){
+    if(document.hidden || !SY.code) return;
+    syncNow(false);
+  }, GD_POLL);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden || !SY.code) return;
+    if(Date.now() - SY.last > 15000) syncNow(false);
+  });
+  window.addEventListener('online', function(){ if(SY.code) syncNow(false); });
+}
+
 /* ===================== 이벤트 ===================== */
 function bind(){
   // #addBtn 은 <label for="fileInput"> 이라 iOS 사파리가 파일 선택기를 직접 열어요(여러 장 선택).
@@ -1511,6 +2100,52 @@ function bind(){
   $('#menuBtn').addEventListener('click', function(){
     updateStorageInfo();
     openModal('menu');
+  });
+
+  /* 가족 코드 · 동기화 */
+  $('#codeBtn').addEventListener('click', function(){
+    SY.edit = false;
+    renderFam();
+    openModal('fam');
+  });
+  $('#syncBtn').addEventListener('click', function(){
+    if(!SY.code){
+      SY.edit = false; renderFam(); openModal('fam');
+      toast('가족 코드를 먼저 연결해 주세요');
+      return;
+    }
+    syncNow(true);
+  });
+  $('#famBody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if(!b) return;
+    var act = b.dataset.act;
+    if(act === 'new'){
+      var c = newFamCode();
+      if(setCode(c)){ toast('👥 새 가족 코드 ' + c + ' 를 만들었어요 · 가족에게 알려 주세요'); }
+    } else if(act === 'join'){
+      var inp = $('#famInput');
+      var v = inp ? normCode(inp.value) : '';
+      if(!v || v.length < 4){ toast('가족 코드를 입력해 주세요'); if(inp) inp.focus(); return; }
+      setCode(v);
+    } else if(act === 'copy'){
+      copyShare();
+    } else if(act === 'suggest'){
+      setCode(SY.suggest);
+    } else if(act === 'sync'){
+      syncNow(true);
+    } else if(act === 'edit'){
+      SY.edit = true; renderFam();
+    } else if(act === 'cancel'){
+      SY.edit = false; renderFam();
+    }
+  });
+  $('#famBody').addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    if(!e.target || e.target.id !== 'famInput') return;
+    e.preventDefault();
+    var b = $('#famBody [data-act="join"]');
+    if(b) b.click();
   });
   $('#mBackup').addEventListener('click', exportBackup);
   $('#mRestore').addEventListener('click', function(){ $('#restoreInput').click(); });
@@ -1536,9 +2171,11 @@ function bind(){
   $('#pGo').addEventListener('click', printNow);
   $('#mClear').addEventListener('click', function(){
     if(!photos.length){ toast('지울 사진이 없어요'); return; }
-    if(!window.confirm('이 기기의 사진 ' + photos.length + '장과 메모를 모두 지울까요?\n되돌릴 수 없어요. 먼저 백업을 권해요.')) return;
+    if(!window.confirm('사진 ' + photos.length + '장과 메모를 모두 지울까요?\n되돌릴 수 없어요. 먼저 백업을 권해요.' + famDelTail())) return;
+    var gone = photos.slice();
     clearRecs().then(function(){
       photos = [];
+      gone.forEach(function(p){ markDeleted(p.id); });
       closeModal('menu');
       render();
       toast('앨범을 비웠어요');
@@ -1577,10 +2214,10 @@ function bind(){
     var clearBtn = e.target.closest('#clearWarn');
     if(clearBtn){
       var n = warnList().length;
-      if(!window.confirm('제외한 사진 ' + n + '장을 모두 지울까요?\n되돌릴 수 없어요.')) return;
+      if(!window.confirm('제외한 사진 ' + n + '장을 모두 지울까요?\n되돌릴 수 없어요.' + famDelTail())) return;
       var victims = warnList();
       var chain = Promise.resolve();
-      victims.forEach(function(p){ chain = chain.then(function(){ return delRec(p.id); }); });
+      victims.forEach(function(p){ chain = chain.then(function(){ return delRec(p.id); }).then(function(){ markDeleted(p.id); }); });
       chain.then(function(){
         photos = photos.filter(function(p){ return p.status === 'ok'; });
         render();
@@ -1658,6 +2295,7 @@ function init(){
   dbAll().then(function(list){
     photos = list || [];
     render();
+    startSync();
   }).catch(function(){
     useMem = true;
     photos = Array.from(memStore.values());
@@ -1665,6 +2303,7 @@ function init(){
     b.hidden = false;
     b.textContent = '이 브라우저에서는 사진 저장(IndexedDB)이 막혀 있어요. 시크릿 모드를 끄거나 다른 브라우저에서 열어 주세요.';
     render();
+    startSync();
   });
 }
 init();
