@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13294b">
+<title>경찰헌법 요약·OX 퀴즈</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1d3b6b; --line:#e3e8f0; --ink:#16202e; --ink2:#47536a;
+    --muted:#7b879b; --bg:#f4f6fa; --card:#fff; --blue:#2a5cc8; --blue-soft:#eaf0fd;
+    --o:#16805a; --o-soft:#e8f7f0; --x:#c0392b; --x-soft:#fdeeec; --gold:#b3852f;
+    --radius:16px; --shadow:0 1px 2px rgba(16,32,56,.05), 0 8px 20px rgba(16,32,56,.05);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px; line-height:1.65; letter-spacing:-.01em; word-break:keep-all;
+    -webkit-text-size-adjust:100%; overflow-x:hidden;
+  }
+  h1,h2,h3{margin:0; line-height:1.35; letter-spacing:-.02em}
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  .wrap{max-width:920px; margin:0 auto; padding:0 14px}
+
+  /* header */
+  .top{background:linear-gradient(180deg,#13294b,#1d3b6b); color:#fff; padding:calc(14px + env(safe-area-inset-top)) 0 0;}
+  .brand{display:flex; align-items:center; gap:9px; font-size:19px; font-weight:800}
+  .brand .mark{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:16px}
+  .top .sub{color:#a9bcd6; font-size:12.5px; margin-top:4px}
+  .tabs{display:flex; gap:6px; margin-top:14px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto; padding:11px 16px; border-radius:12px 12px 0 0; color:#c8d6ea; font-size:14.5px; font-weight:700; white-space:nowrap}
+  .tab.on{background:var(--bg); color:var(--navy)}
+
+  main{padding:16px 0 calc(28px + env(safe-area-inset-bottom))}
+  .view{display:none}
+  .view.on{display:block}
+
+  /* toolbar */
+  .tools{display:flex; flex-direction:column; gap:10px; margin-bottom:12px}
+  .search{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:0 12px; min-height:46px; box-shadow:var(--shadow)}
+  .search input{flex:1; border:0; outline:0; font-size:15.5px; background:transparent; min-width:0; padding:10px 0}
+  .chips{display:flex; gap:7px; overflow-x:auto; padding-bottom:2px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 13px; font-size:13.5px; color:var(--ink2); min-height:38px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+  .chip.on{background:var(--navy); border-color:var(--navy); color:#fff; font-weight:700}
+  .chip .n{font-size:11.5px; opacity:.7}
+  .switches{display:flex; gap:8px; flex-wrap:wrap}
+  .sw{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:#fff; border-radius:10px; padding:8px 12px; font-size:13.5px; color:var(--ink2); min-height:38px}
+  .sw.on{background:var(--blue-soft); border-color:#bcd0f5; color:var(--blue); font-weight:700}
+  .sw .dot{width:8px;height:8px;border-radius:50%;background:#cfd8e6}
+  .sw.on .dot{background:var(--blue)}
+
+  /* summary */
+  .chgroup{margin-top:20px}
+  .chgroup > h2{font-size:17px; font-weight:800; color:var(--navy); padding-left:11px; border-left:4px solid var(--navy); margin-bottom:10px}
+  .sechead{display:flex; align-items:center; gap:8px; margin:14px 0 8px; cursor:pointer; user-select:none}
+  .sechead .t{font-size:14.5px; font-weight:800; color:var(--ink2); flex:1}
+  .sechead .cnt{font-size:11.5px; color:var(--muted)}
+  .sechead .ar{font-size:11px; color:var(--muted); transition:.2s}
+  .secbody.hide{display:none}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 15px; margin-bottom:9px; box-shadow:var(--shadow)}
+  .card h3{font-size:15px; font-weight:800; display:flex; gap:7px; align-items:flex-start; flex-wrap:wrap}
+  .card .pg{font-size:11.5px; color:var(--muted); font-weight:600; background:#f4f6fa; border-radius:6px; padding:1px 6px}
+  .card ul{margin:8px 0 0; padding-left:16px}
+  .card li{font-size:14.5px; color:var(--ink2); line-height:1.62; margin:3px 0}
+  .imp{font-size:11px; color:var(--gold); font-weight:800; letter-spacing:1px}
+  .blur .card li{color:transparent; text-shadow:0 0 8px rgba(70,86,110,.55); user-select:none}
+  .blur .card li:hover{color:var(--ink2); text-shadow:none}
+  mark{background:#fff0a8; color:inherit; border-radius:3px; padding:0 2px}
+  .empty{text-align:center; color:var(--muted); font-size:14px; padding:34px 0}
+
+  /* quiz */
+  .qbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .qbar .left{font-size:13px; color:var(--muted); font-weight:700}
+  .qbar .right{font-size:13px; color:var(--ink2)}
+  .bar{height:7px; background:#e6ebf3; border-radius:99px; overflow:hidden; margin-bottom:14px}
+  .bar > i{display:block; height:100%; background:linear-gradient(90deg,#2a5cc8,#4b83ea); width:0; transition:.25s}
+  .qcard{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 16px 16px; box-shadow:var(--shadow)}
+  .qmeta{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; color:var(--muted); margin-bottom:9px}
+  .qmeta .sec{background:#eef2f9; color:var(--ink2); border-radius:7px; padding:3px 8px; font-weight:700}
+  .qtext{font-size:17.5px; font-weight:700; line-height:1.62; letter-spacing:-.02em; margin:6px 0 16px}
+  .oxrow{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+  .ox{min-height:76px; border-radius:16px; border:2px solid var(--line); background:#fff; font-size:34px; font-weight:900; display:flex; align-items:center; justify-content:center; gap:8px; transition:.12s}
+  .ox.o{border-color:#bfe6d6; color:var(--o)} .ox.x{border-color:#f6cdc7; color:var(--x)}
+  .ox:active{transform:scale(.985)}
+  .ox[disabled]{opacity:.95}
+  .ox.correct{background:var(--o-soft); border-color:var(--o); color:#0f6a4a}
+  .ox.wrong{background:var(--x-soft); border-color:var(--x); color:var(--x)}
+  .fb{margin-top:14px; border-radius:14px; padding:13px 14px; display:none}
+  .fb.on{display:block}
+  .fb.ok{background:var(--o-soft); border:1px solid #c6e9d9}
+  .fb.no{background:var(--x-soft); border:1px solid #f6d2cc}
+  .fb .head{font-weight:800; font-size:15px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .fb .head .ans{font-size:12.5px; background:#fff; border-radius:7px; padding:2px 8px; border:1px solid rgba(0,0,0,.06)}
+  .fb p{margin:7px 0 0; font-size:14.5px; color:var(--ink2); line-height:1.6}
+  .qacts{display:flex; gap:8px; margin-top:14px}
+  .btn{flex:1; min-height:50px; border-radius:13px; font-weight:800; font-size:15.5px; display:flex; align-items:center; justify-content:center; gap:7px}
+  .btn.primary{background:var(--navy); color:#fff}
+  .btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink2); flex:0 0 auto; padding:0 15px}
+  .btn.star.on{color:var(--gold); border-color:#f0dfae; background:#fdf8ea}
+  .setup{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; box-shadow:var(--shadow)}
+  .setup h3{font-size:15px; margin-bottom:10px}
+  .setup .row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+  .setup .big{width:100%; min-height:56px; border-radius:14px; background:var(--navy); color:#fff; font-weight:800; font-size:16.5px; margin-top:6px}
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .mode{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:11px 12px; text-align:left; font-size:14px; font-weight:700; color:var(--ink2); min-height:48px}
+  .mode.on{border-color:var(--navy); background:var(--blue-soft); color:var(--navy)}
+  .result{background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px 16px; text-align:center; box-shadow:var(--shadow)}
+  .result .big{font-size:34px; font-weight:900; color:var(--navy); letter-spacing:-.03em}
+  .result .lbl{color:var(--muted); font-size:13.5px; margin-top:2px}
+  .result .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+  .result .box{background:#f7f9fc; border-radius:12px; padding:12px}
+  .result .box b{display:block; font-size:20px; font-weight:800}
+  .result .box span{font-size:12px; color:var(--muted)}
+
+  /* list */
+  .listhead{display:flex; align-items:center; justify-content:space-between; margin:2px 0 10px}
+  .listhead h2{font-size:16.5px}
+  .listhead .mini{font-size:12.5px; color:var(--muted)}
+  .item{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px; margin-bottom:9px; box-shadow:var(--shadow)}
+  .item .top2{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--muted); margin-bottom:6px}
+  .item .top2 .tag{background:#eef2f9; color:var(--ink2); border-radius:6px; padding:2px 7px; font-weight:700}
+  .item .q{font-size:15px; font-weight:700; line-height:1.55}
+  .item .e{font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.55}
+  .item .acts{display:flex; gap:7px; margin-top:9px}
+  .item .acts button{font-size:12.5px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; color:var(--ink2); background:#fff}
+  .pill{font-size:11.5px; font-weight:800; border-radius:6px; padding:2px 7px}
+  .pill.o{background:var(--o-soft); color:var(--o)} .pill.x{background:var(--x-soft); color:var(--x)}
+  .tabs2{display:flex; gap:6px; margin-bottom:12px}
+  .tabs2 button{flex:1; min-height:44px; border-radius:11px; border:1px solid var(--line); background:#fff; font-weight:800; font-size:14px; color:var(--ink2)}
+  .tabs2 button.on{background:var(--navy); border-color:var(--navy); color:#fff}
+  .note{font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:10px}
+
+  @media (min-width:820px){
+    body{font-size:16.5px}
+    .qtext{font-size:19px}
+    .chgroup > h2{font-size:19px}
+    .card h3{font-size:16px}
+    .card li{font-size:15px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark">⚖️</span><span>경찰헌법 요약·OX</span></div>
+    <div class="sub">네친구 강성민 경찰헌법 · 제1장 기본권 총론 ~ 제6장 청구권적 기본권</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-view="sum">📖 핵심 요약</button>
+      <button class="tab" data-view="quiz">✏️ OX 퀴즈</button>
+      <button class="tab" data-view="wrong">📌 오답·체크</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 요약 -->
+  <section class="view on" id="view-sum">
+    <div class="tools">
+      <div class="search"><span>🔍</span><input id="q-search" type="search" placeholder="키워드 검색 (예: 포괄위임, 명확성, 집회)"></div>
+      <div class="chips" id="chips"></div>
+      <div class="switches">
+        <button class="sw" id="sw-imp"><span class="dot"></span>중요(★★)만 보기</button>
+        <button class="sw" id="sw-blur"><span class="dot"></span>암기 가리기</button>
+      </div>
+    </div>
+    <div id="sum-body"></div>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section class="view" id="view-quiz">
+    <div id="quiz-setup">
+      <div class="setup">
+        <h3>범위</h3>
+        <div class="chips" id="quiz-chips"></div>
+        <h3 style="margin-top:14px">풀이 방식</h3>
+        <div class="modes" id="modes">
+          <button class="mode on" data-mode="all">전체 랜덤</button>
+          <button class="mode" data-mode="order">순서대로</button>
+          <button class="mode" data-mode="new">미풀이만</button>
+          <button class="mode" data-mode="wrong">오답만 다시</button>
+        </div>
+        <button class="big" id="start-quiz">퀴즈 시작</button>
+        <div class="note" id="pool-note"></div>
+      </div>
+    </div>
+
+    <div id="quiz-play" style="display:none">
+      <div class="qbar">
+        <div class="left" id="q-prog">1 / 10</div>
+        <div class="right" id="q-score">정답 0 · 오답 0</div>
+      </div>
+      <div class="bar"><i id="q-bar"></i></div>
+      <div class="qcard">
+        <div class="qmeta"><span class="sec" id="q-sec">구분</span><span id="q-page">p.</span></div>
+        <div class="qtext" id="q-text"></div>
+        <div class="oxrow">
+          <button class="ox o" id="btn-o" data-a="O">O</button>
+          <button class="ox x" id="btn-x" data-a="X">X</button>
+        </div>
+        <div class="fb" id="fb">
+          <div class="head"><span id="fb-head">정답입니다</span><span class="ans" id="fb-ans"></span></div>
+          <p id="fb-exp"></p>
+        </div>
+        <div class="qacts">
+          <button class="btn ghost star" id="btn-star">★</button>
+          <button class="btn primary" id="btn-next">다음 문제 →</button>
+        </div>
+      </div>
+      <div class="qacts" style="margin-top:12px">
+        <button class="btn ghost" id="btn-quit" style="flex:1">그만 풀기</button>
+      </div>
+    </div>
+
+    <div id="quiz-done" style="display:none">
+      <div class="result">
+        <div class="big" id="rs-score">0%</div>
+        <div class="lbl">이번 세트 정답률</div>
+        <div class="grid">
+          <div class="box"><b id="rs-ok" style="color:var(--o)">0</b><span>맞힌 문제</span></div>
+          <div class="box"><b id="rs-no" style="color:var(--x)">0</b><span>틀린 문제</span></div>
+        </div>
+        <button class="btn primary" id="btn-again" style="margin-top:16px">다시 풀기</button>
+        <button class="btn ghost" id="btn-gowrong" style="margin-top:8px; flex:1; width:100%">오답노트 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오답·체크 -->
+  <section class="view" id="view-wrong">
+    <div class="tabs2">
+      <button class="on" data-lt="wrong">오답노트 <span id="cnt-wrong">0</span></button>
+      <button data-lt="star">★ 북마크 <span id="cnt-star">0</span></button>
+    </div>
+    <div id="wrong-body"></div>
+  </section>
+</main>
+
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script>
+(function(){
+  var LS = 'pcx_v1_';
+  function load(k, def){ try{ var v = localStorage.getItem(LS+k); return v? JSON.parse(v): def; }catch(e){ return def; } }
+  function save(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
+  var WRONG = load('wrong', {});      // id -> {n:틀린횟수, my:'O'|'X'}
+  var STAR  = load('star', {});       // id -> 1
+  var SEEN  = load('seen', {});       // id -> 1
+
+  // ===== 병합: g 로 묶기 =====
+  var CHAPTERS = [];
+  (function(){
+    var map = {};
+    (window.CH||[]).forEach(function(ch){
+      var g = ch.g || ch.id;
+      if(!map[g]){ map[g] = { id:g, title:ch.title, secs:[] }; CHAPTERS.push(map[g]); }
+      ch.secs.forEach(function(s){ map[g].secs.push(s); });
+    });
+  })();
+
+  // ===== 문제 평탄화 (id 부여) =====
+  var QS = [];
+  var SECMAP = {};
+  CHAPTERS.forEach(function(ch){
+    ch.secs.forEach(function(sec, si){
+      SECMAP[sec.id] = { ch:ch, sec:sec, title:ch.title + ' · ' + sec.title };
+      (sec.qs||[]).forEach(function(q, qi){
+        q.id = sec.id + '_' + qi;
+        q.chId = ch.id; q.secId = sec.id; q.secTitle = sec.title;
+        q.chTitle = ch.title;
+        QS.push(q);
+      });
+      sec.cardCount = (sec.cards||[]).length;
+    });
+  });
+  var TOTAL = QS.length;
+
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function stars(n){ var s=''; for(var i=0;i<n;i++) s+='★'; return s; }
+
+  // ===== 탭 =====
+  var VIEWS = ['sum','quiz','wrong'];
+  function showView(v){
+    VIEWS.forEach(function(x){ $('#view-'+x).classList.toggle('on', x===v); });
+    $$('#tabs .tab').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+    if(v==='wrong') renderWrongList();
+    if(v==='sum') renderSummary();
+    window.scrollTo(0,0);
+  }
+  $$('#tabs .tab').forEach(function(b){ b.onclick = function(){ showView(b.dataset.view); }; });
+
+  // ===== 요약 =====
+  var sumCh = 'all', sumImp = false, sumBlur = false, sumQ = '';
+
+  function renderChips(){
+    var html = '<button class="chip on" data-c="all">전체 <span class="n">'+TOTAL+'</span></button>';
+    CHAPTERS.forEach(function(ch){
+      var n = 0; ch.secs.forEach(function(s){ n += (s.qs||[]).length; });
+      html += '<button class="chip" data-c="'+ch.id+'">'+esc(ch.title.replace('제',''))+' <span class="n">'+n+'</span></button>';
+    });
+    $('#chips').innerHTML = html;
+    $$('#chips .chip').forEach(function(b){
+      b.onclick = function(){
+        sumCh = b.dataset.c;
+        $$('#chips .chip').forEach(function(x){ x.classList.toggle('on', x===b); });
+        renderSummary();
+      };
+    });
+  }
+
+  function renderSummary(){
+    var kw = sumQ.trim().toLowerCase();
+    var out = '';
+    CHAPTERS.forEach(function(ch){
+      if(sumCh!=='all' && ch.id!==sumCh) return;
+      var chHtml = '';
+      ch.secs.forEach(function(sec){
+        var cards = (sec.cards||[]).filter(function(c){
+          if(sumImp && (c.imp||1) < 2) return false;
+          if(!kw) return true;
+          var hay = (c.h+' '+c.b.join(' ')+' '+sec.title).toLowerCase();
+          return hay.indexOf(kw) >= 0;
+        });
+        if(!cards.length) return;
+        var inner = '';
+        cards.forEach(function(c){
+          var body = c.b.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('');
+          inner += '<div class="card"><h3>'+esc(c.h)
+            + ' <span class="imp">'+(c.imp>=3?stars(3):c.imp>=2?stars(2):'')+'</span>'
+            + ' <span class="pg">p.'+esc(c.p)+'</span></h3><ul>'+body+'</ul></div>';
+        });
+        chHtml += '<div class="sechead" data-sec="'+sec.id+'"><span class="ar">▼</span><span class="t">'+esc(sec.title)+'</span><span class="cnt">'+cards.length+'</span></div>'
+                + '<div class="secbody" data-body="'+sec.id+'">'+inner+'</div>';
+      });
+      if(chHtml) out += '<div class="chgroup"><h2>'+esc(ch.title)+'</h2>'+chHtml+'</div>';
+    });
+    if(!out) out = '<div class="empty">조건에 맞는 요약이 없습니다.</div>';
+    $('#sum-body').innerHTML = out;
+    $('#sum-body').classList.toggle('blur', sumBlur);
+    $$('#sum-body .sechead').forEach(function(h){
+      h.onclick = function(){
+        var body = document.querySelector('[data-body="'+h.dataset.sec+'"]');
+        body.classList.toggle('hide');
+        h.querySelector('.ar').textContent = body.classList.contains('hide') ? '▶' : '▼';
+      };
+    });
+  }
+
+  $('#q-search').addEventListener('input', function(e){ sumQ = e.target.value; renderSummary(); });
+  $('#sw-imp').onclick = function(){ sumImp = !sumImp; this.classList.toggle('on', sumImp); renderSummary(); };
+  $('#sw-blur').onclick = function(){ sumBlur = !sumBlur; this.classList.toggle('on', sumBlur); renderSummary(); };
+
+  // ===== 퀴즈 =====
+  var quizCh = 'all', quizMode = 'all';
+  var pool = [], idx = 0, okN = 0, noN = 0, cur = null, answered = false;
+
+  function renderQuizChips(){
+    var html = '<button class="chip on" data-c="all">전체</button>';
+    CHAPTERS.forEach(function(ch){
+      html += '<button class="chip" data-c="'+ch.id+'">'+esc(ch.title)+'</button>';
+    });
+    $('#quiz-chips').innerHTML = html;
+    $$('#quiz-chips .chip').forEach(function(b){
+      b.onclick = function(){
+        quizCh = b.dataset.c;
+        $$('#quiz-chips .chip').forEach(function(x){ x.classList.toggle('on', x===b); });
+        updatePoolNote();
+      };
+    });
+  }
+  function scopeQs(){
+    return QS.filter(function(q){ return quizCh==='all' || q.chId===quizCh; });
+  }
+  function buildPool(){
+    var base = scopeQs();
+    if(quizMode==='wrong') base = base.filter(function(q){ return WRONG[q.id]; });
+    if(quizMode==='new') base = base.filter(function(q){ return !SEEN[q.id]; });
+    if(quizMode==='all') base = base.slice().sort(function(){ return Math.random()-0.5; });
+    return base;
+  }
+  function updatePoolNote(){
+    var n = buildPool().length;
+    $('#pool-note').textContent = '이 범위 · 방식으로 풀 문제 ' + n + '개';
+    if(n===0) $('#pool-note').textContent = '해당하는 문제가 없습니다. 다른 범위나 방식을 선택하세요.';
+  }
+  $$('#modes .mode').forEach(function(b){
+    b.onclick = function(){
+      quizMode = b.dataset.mode;
+      $$('#modes .mode').forEach(function(x){ x.classList.toggle('on', x===b); });
+      updatePoolNote();
+    };
+  });
+
+  $('#start-quiz').onclick = function(){
+    pool = buildPool();
+    if(!pool.length){ alert('풀 문제가 없습니다. 범위나 방식을 바꿔 주세요.'); return; }
+    idx = 0; okN = 0; noN = 0;
+    $('#quiz-setup').style.display='none';
+    $('#quiz-done').style.display='none';
+    $('#quiz-play').style.display='block';
+    showQ();
+  };
+
+  function showQ(){
+    cur = pool[idx]; answered = false;
+    $('#q-prog').textContent = (idx+1) + ' / ' + pool.length;
+    $('#q-score').textContent = '정답 ' + okN + ' · 오답 ' + noN;
+    $('#q-bar').style.width = ((idx)/pool.length*100) + '%';
+    $('#q-sec').textContent = cur.secTitle;
+    $('#q-page').textContent = 'p.' + cur.p;
+    $('#q-text').textContent = cur.q;
+    var bo = $('#btn-o'), bx = $('#btn-x');
+    bo.disabled = false; bx.disabled = false;
+    bo.className = 'ox o'; bx.className = 'ox x';
+    $('#fb').className = 'fb';
+    $('#btn-next').textContent = (idx === pool.length-1) ? '결과 보기 →' : '다음 문제 →';
+    $('#btn-star').classList.toggle('on', !!STAR[cur.id]);
+    $('#btn-star').textContent = STAR[cur.id] ? '★' : '☆';
+  }
+
+  function answer(a){
+    if(answered) return;
+    answered = true;
+    var ok = (a === cur.a);
+    if(ok) okN++; else { noN++; WRONG[cur.id] = { n:((WRONG[cur.id]&&WRONG[cur.id].n)||0)+1, my:a }; save('wrong', WRONG); }
+    SEEN[cur.id] = 1; save('seen', SEEN);
+    var bo = $('#btn-o'), bx = $('#btn-x');
+    bo.disabled = true; bx.disabled = true;
+    if(a==='O') bo.classList.add(ok?'correct':'wrong'); else bx.classList.add(ok?'correct':'wrong');
+    if(!ok){ if(cur.a==='O') bo.classList.add('correct'); else bx.classList.add('correct'); }
+    $('#q-score').textContent = '정답 ' + okN + ' · 오답 ' + noN;
+    $('#q-bar').style.width = ((idx+1)/pool.length*100) + '%';
+    var fb = $('#fb');
+    fb.className = 'fb on ' + (ok?'ok':'no');
+    $('#fb-head').textContent = ok ? '정답입니다' : '아쉽게 틀렸습니다';
+    $('#fb-ans').textContent = '정답 ' + cur.a + ' · p.' + cur.p;
+    $('#fb-exp').textContent = cur.e;
+  }
+  $('#btn-o').onclick = function(){ answer('O'); };
+  $('#btn-x').onclick = function(){ answer('X'); };
+
+  $('#btn-next').onclick = function(){
+    if(!answered){ alert('먼저 O 또는 X를 선택하세요.'); return; }
+    if(idx === pool.length-1){ finish(); return; }
+    idx++; showQ();
+    window.scrollTo(0,0);
+  };
+  $('#btn-star').onclick = function(){
+    if(STAR[cur.id]){ delete STAR[cur.id]; } else { STAR[cur.id] = 1; }
+    save('star', STAR);
+    this.classList.toggle('on', !!STAR[cur.id]);
+    this.textContent = STAR[cur.id] ? '★' : '☆';
+    updateCounts();
+  };
+  $('#btn-quit').onclick = function(){ if(noN+okN>0) finish(); else backToSetup(); };
+  $('#btn-again').onclick = function(){ $('#start-quiz').click(); };
+  $('#btn-gowrong').onclick = function(){ showView('wrong'); };
+
+  function backToSetup(){
+    $('#quiz-play').style.display='none';
+    $('#quiz-done').style.display='none';
+    $('#quiz-setup').style.display='block';
+    updatePoolNote();
+  }
+  function finish(){
+    var tot = okN + noN;
+    $('#quiz-play').style.display='none';
+    $('#quiz-done').style.display='block';
+    $('#rs-score').textContent = tot ? Math.round(okN/tot*100) + '%' : '0%';
+    $('#rs-ok').textContent = okN;
+    $('#rs-no').textContent = noN;
+    updateCounts();
+    window.scrollTo(0,0);
+  }
+
+  // ===== 오답·체크 =====
+  var listTab = 'wrong';
+  $$('.tabs2 button').forEach(function(b){
+    b.onclick = function(){
+      listTab = b.dataset.lt;
+      $$('.tabs2 button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      renderWrongList();
+    };
+  });
+
+  function itemHtml(q, showStar){
+    var w = WRONG[q.id];
+    var my = w && w.my ? '<span class="pill '+(w.my==='O'?'o':'x')+'">내 답 '+w.my+'</span>' : '';
+    var cnt = w && w.n>1 ? '<span class="tag">'+w.n+'회 틀림</span>' : '';
+    return '<div class="item">'
+      + '<div class="top2"><span class="tag">'+esc(q.chTitle)+' · '+esc(q.secTitle)+'</span>'+cnt
+      + '<span style="margin-left:auto">p.'+esc(q.p)+'</span></div>'
+      + '<div class="q">'+esc(q.q)+'</div>'
+      + '<div class="e"><b>정답 ' + q.a + '</b> · ' + esc(q.e) + '</div>'
+      + '<div class="acts">' + my
+      + (showStar ? '<button data-unstar="'+q.id+'">★ 해제</button>' : '<button data-rm="'+q.id+'">오답노트에서 빼기</button>')
+      + '<button data-star="'+q.id+'">'+(STAR[q.id]?'★ 북마크됨':'☆ 북마크')+'</button>'
+      + '</div></div>';
+  }
+
+  function renderWrongList(){
+    var list, html = '';
+    if(listTab==='wrong'){
+      list = QS.filter(function(q){ return !!WRONG[q.id]; });
+      html = '<div class="listhead"><h2>틀린 문제 '+list.length+'개</h2><span class="mini">맞히면 자동으로 남아 있어요</span></div>';
+      if(!list.length) html += '<div class="empty">아직 틀린 문제가 없습니다.<br>OX 퀴즈를 풀면 여기에 쌓입니다.</div>';
+      else html += list.map(function(q){ return itemHtml(q, false); }).join('');
+    } else {
+      list = QS.filter(function(q){ return !!STAR[q.id]; });
+      html = '<div class="listhead"><h2>북마크 '+list.length+'개</h2><span class="mini">★ 버튼으로 담은 문제</span></div>';
+      if(!list.length) html += '<div class="empty">북마크한 문제가 없습니다.<br>퀴즈 화면에서 ☆ 버튼을 눌러 담아 보세요.</div>';
+      else html += list.map(function(q){ return itemHtml(q, true); }).join('');
+    }
+    $('#wrong-body').innerHTML = html;
+    $$('[data-rm]').forEach(function(b){ b.onclick = function(){ delete WRONG[b.dataset.rm]; save('wrong',WRONG); renderWrongList(); updateCounts(); }; });
+    $$('[data-unstar]').forEach(function(b){ b.onclick = function(){ delete STAR[b.dataset.unstar]; save('star',STAR); renderWrongList(); updateCounts(); }; });
+    $$('[data-star]').forEach(function(b){ b.onclick = function(){
+      var id = b.dataset.star;
+      if(STAR[id]) delete STAR[id]; else STAR[id]=1;
+      save('star',STAR); renderWrongList(); updateCounts();
+    }; });
+  }
+
+  function updateCounts(){
+    $('#cnt-wrong').textContent = Object.keys(WRONG).length;
+    $('#cnt-star').textContent = Object.keys(STAR).length;
+  }
+
+  // 초기화
+  renderChips();
+  renderSummary();
+  renderQuizChips();
+  updatePoolNote();
+  updateCounts();
+})();
+</script>
+</body>
+</html>
