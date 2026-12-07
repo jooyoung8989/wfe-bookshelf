@@ -55,6 +55,11 @@
   .sw .gl{font-size:15.5px; font-weight:800; line-height:1}
   .sw .pl{font-size:11px; font-weight:800; color:var(--muted); margin-left:-2px; align-self:flex-start; margin-top:-1px}
   .sw.on .pl{color:var(--blue)}
+  #sw-big{gap:1px; padding:8px 12px}
+  @media (max-width:420px){
+    .switches{gap:7px}
+    .sw{flex:1 1 calc(50% - 4px); justify-content:center; padding:9px 10px; font-size:13px}
+  }
 
   /* ===== summary ===== */
   #sum-body{--bfs:15px}
