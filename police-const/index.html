@@ -147,7 +147,7 @@
 <header class="top">
   <div class="wrap">
     <div class="brand"><span class="mark">⚖️</span><span>경찰헌법 요약·OX</span></div>
-    <div class="sub">네친구 강성민 경찰헌법 · 제1장 기본권 총론 ~ 제6장 청구권적 기본권</div>
+    <div class="sub">네친구 강성민 경찰헌법 · 기본권(1~8장) + 제2편 헌법총설 · 2~252쪽</div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-view="sum">📖 핵심 요약</button>
       <button class="tab" data-view="quiz">✏️ OX 퀴즈</button>
@@ -244,6 +244,13 @@
 <script src="data3.js"></script>
 <script src="data4.js"></script>
 <script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="data7.js"></script>
+<script src="data8.js"></script>
+<script src="data9.js"></script>
+<script src="data10.js"></script>
+<script src="data11.js"></script>
+<script src="data12.js"></script>
 <script>
 (function(){
   var LS = 'pcx_v1_';
@@ -263,6 +270,13 @@
       ch.secs.forEach(function(s){ map[g].secs.push(s); });
     });
   })();
+
+  // '총정리' 성격의 장은 맨 뒤로
+  CHAPTERS.sort(function(a,b){
+    var A = a.title.indexOf('총정리') >= 0 ? 1 : 0;
+    var B = b.title.indexOf('총정리') >= 0 ? 1 : 0;
+    return A - B;
+  });
 
   // ===== 문제 평탄화 (id 부여) =====
   var QS = [];
