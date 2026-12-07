@@ -510,7 +510,7 @@
     var list, html = '';
     if(listTab==='wrong'){
       list = QS.filter(function(q){ return !!WRONG[q.id]; });
-      html = '<div class="listhead"><h2>틀린 문제 '+list.length+'개</h2><span class="mini">맞히면 자동으로 남아 있어요</span></div>';
+      html = '<div class="listhead"><h2>틀린 문제 '+list.length+'개</h2><span class="mini">빼기 전까지 계속 쌓입니다</span></div>';
       if(!list.length) html += '<div class="empty">아직 틀린 문제가 없습니다.<br>OX 퀴즈를 풀면 여기에 쌓입니다.</div>';
       else html += list.map(function(q){ return itemHtml(q, false); }).join('');
     } else {
