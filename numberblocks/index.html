@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e6">
+<title>넘버블럭스 학습 보드 · 해율이</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 400px at 20% -10%, #fff3d6 0%, rgba(255,243,214,0) 70%),
+      radial-gradient(900px 400px at 90% 0%, #e8f3ff 0%, rgba(232,243,255,0) 70%),
+      #fffaf0;
+    color:#22201d;
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  [hidden]{display:none !important}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:30;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background:rgba(255,250,240,.94);
+    backdrop-filter:saturate(150%) blur(10px);
+    -webkit-backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid #f0e3cc;
+  }
+  .hrow{display:flex;align-items:center;gap:10px;max-width:1400px;margin:0 auto}
+  h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:800}
+  h1 span{font-size:13px;font-weight:600;color:#8a7f6c;display:block;margin-top:3px;letter-spacing:0}
+  .nextup{
+    margin-left:auto;flex:0 0 auto;
+    border:0;border-radius:999px;background:#22201d;color:#fff;
+    font-size:15px;font-weight:800;padding:11px 16px;min-height:46px;
+    box-shadow:0 6px 14px rgba(0,0,0,.16);cursor:pointer;
+  }
+  .nextup:active{transform:scale(.97)}
+  .progwrap{display:flex;align-items:center;gap:10px;max-width:1400px;margin:8px auto 0}
+  .pbar{flex:1;height:12px;border-radius:999px;background:#efe4cf;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#e8402f,#f5821f,#f0b400,#2fae46,#2f7de1);
+    transition:width .35s ease}
+  #ptext{font-size:13px;font-weight:800;color:#6d6353;white-space:nowrap}
+
+  /* ---------- filters ---------- */
+  #filters{padding:12px 14px 4px}
+  .tabs,.chips{display:flex;gap:8px;overflow-x:auto;max-width:1400px;margin:0 auto;
+    padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .chips{margin-top:6px}
+  .tab{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:999px;padding:10px 15px;font-size:15px;font-weight:800;
+    min-height:48px;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;
+  }
+  .tab small{font-size:12px;font-weight:800;opacity:.72}
+  .tab .dot{width:11px;height:11px;border-radius:50%;background:#ccc}
+  .tab.on{color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+  .tab.on small{opacity:.9}
+  .chip{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:999px;padding:9px 15px;font-size:15px;font-weight:800;min-height:46px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .chip.on{background:#2f2a24;border-color:#2f2a24;color:#fff}
+
+  /* ---------- grid ---------- */
+  main{max-width:1400px;margin:10px auto 0;padding:0 14px}
+  .grid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:620px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+  @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1400px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+  .card{
+    background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 4px 16px rgba(94,75,42,.10);
+    border:1px solid #f1e7d5;
+    display:flex;flex-direction:column;
+  }
+  .card.watched{background:#fbfaf6}
+  .card.watched .thumb img{opacity:.72}
+  .thumb{
+    position:relative;display:block;width:100%;padding:0;border:0;background:#111;
+    aspect-ratio:16/9;overflow:hidden;cursor:pointer;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(0,0,0,.30) 100%)}
+  .badge{position:absolute;left:10px;top:10px;z-index:2;
+    font-size:12.5px;font-weight:900;color:#fff;padding:5px 10px;border-radius:999px;
+    background:var(--lv,#666);letter-spacing:-.01em}
+  .num{position:absolute;right:10px;top:10px;z-index:2;font-size:12.5px;font-weight:900;
+    color:#3a332a;background:#fff;border-radius:999px;padding:5px 10px}
+  .chk{position:absolute;right:10px;bottom:10px;z-index:2;font-size:22px;display:none;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .card.watched .chk{display:block}
+  .dur{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;font-weight:800;
+    color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:3px 7px}
+
+  .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .body h3{margin:0;font-size:19px;line-height:1.25;font-weight:900;letter-spacing:-.02em}
+  .en{margin:0;font-size:12.5px;font-weight:700;color:#a89d8b;letter-spacing:.01em}
+  .desc{margin:2px 0 0;font-size:15px;line-height:1.45;color:#4f4a42;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .tag{font-size:12px;font-weight:900;padding:5px 9px;border-radius:8px;
+    background:#fff3da;color:#8a6413;border:1px solid #f4e3bd}
+  .tag.div,.tag.frac{background:#e9f1ff;color:#255ea8;border-color:#d3e2fb}
+  .tag.mul{background:#eaf7ec;color:#22703a;border-color:#cfe9d5}
+  .tag.add{background:#fff0e5;color:#a4530f;border-color:#f8dcc4}
+
+  .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+  .acts button{
+    border:0;border-radius:14px;font-size:17px;font-weight:900;min-height:54px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .acts .play{flex:1.35;background:#22201d;color:#fff}
+  .acts .done{flex:1;background:#f3ece0;color:#5c5346;border:2px solid #e7dccb}
+  .card.watched .acts .done{background:#e7f7ea;color:#1f7a3a;border-color:#bfe6c8}
+  .acts button:active{transform:scale(.98)}
+
+  .empty{padding:40px 20px;text-align:center;font-size:17px;font-weight:700;color:#8a7f6c}
+
+  /* ---------- 몰아보기 ---------- */
+  .pick{max-width:1400px;margin:14px auto 0;padding:0 14px}
+  .pick h2{font-size:15px;margin:0 0 9px;font-weight:900;color:#5c5346;letter-spacing:-.01em}
+  .pick h2 small{font-weight:700;color:#9a9081;font-size:12px;margin-left:6px;letter-spacing:0}
+  .pickrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pickrow::-webkit-scrollbar{display:none}
+  .pk{flex:0 0 auto;width:236px;border:0;border-radius:16px;padding:13px 15px;text-align:left;
+    cursor:pointer;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:112px;
+    box-shadow:0 6px 16px rgba(0,0,0,.13)}
+  .pk b{font-size:16px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  .pk span{font-size:11.5px;font-weight:700;opacity:.88;line-height:1.3}
+  .pk em{font-style:normal;margin-top:auto;font-size:13.5px;font-weight:900;padding-top:6px}
+  .pk:active{transform:scale(.98)}
+
+  footer{max-width:1400px;margin:26px auto 0;padding:0 18px;
+    font-size:12.5px;line-height:1.7;color:#9a9081;font-weight:600}
+  footer b{color:#7a7163}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(20,16,10,.82);
+    display:flex;align-items:center;justify-content:center;padding:10px;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .sheet{width:100%;max-width:1000px;max-height:100%;display:flex;flex-direction:column;
+    background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .mhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fffaf0;
+    border-bottom:1px solid #f0e3cc}
+  .mtitle{font-size:15px;font-weight:900;line-height:1.3;letter-spacing:-.02em;flex:1;min-width:0}
+  .mtitle small{display:block;font-size:12px;font-weight:800;color:#9a9081;margin-top:2px}
+  .mclose{border:0;background:#efe4cf;color:#3a332a;width:44px;height:44px;border-radius:12px;
+    font-size:19px;font-weight:900;cursor:pointer;flex:0 0 auto}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .mfoot{display:flex;gap:8px;padding:10px 12px 6px;background:#fff}
+  .mfoot button{border:0;border-radius:12px;font-size:15px;font-weight:900;min-height:50px;
+    cursor:pointer;flex:1}
+  .mnav{background:#f3ece0;color:#4a443b;border:2px solid #e7dccb !important;flex:.85 !important}
+  .mdone{background:#22201d;color:#fff;flex:1.5 !important}
+  .yt{display:block;text-align:center;font-size:12.5px;font-weight:800;color:#8b8377;
+    padding:6px 12px 12px;text-decoration:none;background:#fff}
+  body.lock{overflow:hidden}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>🔢 넘버블럭스 학습 보드<span>공식 유튜브 순서 그대로 · 수감 → 곱셈 → 나눗셈 → 분수</span></h1>
+    <button id="nextUp" class="nextup">이어서 보기 ▶</button>
+  </div>
+  <div class="progwrap">
+    <div class="pbar"><i id="pfill"></i></div>
+    <span id="ptext">봤어요 0 / 0</span>
+  </div>
+</header>
+
+<div id="filters">
+  <nav class="tabs" id="tabs"></nav>
+  <div class="chips" id="chips"></div>
+</div>
+
+<section class="pick" id="pick">
+  <h2>⚡ 몰아보기<small>짧게 볼 땐 아래 카드, 길게 볼 땐 여기!</small></h2>
+  <div class="pickrow" id="pickrow"></div>
+</section>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>이 조합에는 아직 편이 없어요. 다른 탭을 눌러 봐요!</div>
+</main>
+
+<footer>
+  <b>넘버블럭스 공식 유튜브 채널(@Numberblocks)</b>에서 순서대로 모았어요. 카드를 누르면 유튜브로 나가지 않고 이 화면에서 바로 재생돼요.<br>
+  <b>✅ 봤어요</b> 체크는 지금 쓰는 기기에만 저장돼요(아이패드·폰은 따로). 분수 편은 시즌8에서 가져왔어요.
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="넘버블럭스 재생">
+    <div class="mhead">
+      <div class="mtitle" id="mtitle"></div>
+      <button class="mclose" id="mclose" aria-label="닫기">✕</button>
+    </div>
+    <div class="frame">
+      <iframe id="player" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="넘버블럭스 영상"></iframe>
+    </div>
+    <div class="mfoot">
+      <button class="mnav" id="mprev">◀ 이전</button>
+      <button class="mdone" id="mdone">✅ 봤어요 · 다음 ▶</button>
+      <button class="mnav" id="mnext">다음 ▶</button>
+    </div>
+    <a class="yt" id="myt" href="#" target="_blank" rel="noopener">화면이 안 나오면 · 유튜브 앱에서 열기 ↗</a>
+  </div>
+</div>
+
+<script>
+const EPS = [{"i":"jVeYnCehEFE","o":1,"s":1,"e":1,"lv":1,"ko":"1이 태어났어요","en":"One","d":"1이라는 수를 만나고 '하나'를 세는 법을 배워요","t":["sense"],"dur":305},{"i":"bz2oWyDjgbc","o":2,"s":1,"e":2,"lv":1,"ko":"하나만 더 오면","en":"Another One","d":"1에 1을 더하면 2! 덧셈의 첫걸음이에요","t":["sense","add"],"dur":305},{"i":"aJzaNIpbUZo","o":3,"s":1,"e":3,"lv":1,"ko":"2의 등장","en":"Two","d":"2가 친구를 만나 '둘'을 세는 법을 알아요","t":["sense"],"dur":305},{"i":"6-duQqX5ECs","o":4,"s":1,"e":4,"lv":1,"ko":"3의 등장","en":"Three","d":"3이 어떻게 만들어지는지 살펴봐요","t":["sense"],"dur":305},{"i":"IqkSbJqplpg","o":5,"s":1,"e":5,"lv":1,"ko":"하나 둘 셋","en":"One, Two, Three","d":"1, 2, 3을 순서대로 세어 봐요","t":["sense"],"dur":305},{"i":"Wafr8h4EsXg","o":6,"s":1,"e":6,"lv":1,"ko":"4의 등장","en":"Four","d":"4를 2+2, 1+3으로 만들어 봐요","t":["sense","add"],"dur":305},{"i":"-U1wQ0gu0Es","o":7,"s":1,"e":7,"lv":1,"ko":"5의 등장","en":"Five","d":"손가락 다섯 개, 5를 세는 법을 배워요","t":["sense"],"dur":305},{"i":"yKAttOvgWJc","o":8,"s":1,"e":8,"lv":1,"ko":"아기돼지 삼형제","en":"Three Little Pigs","d":"동화 속에서 1·2·3을 세고 더해요","t":["sense","add"],"dur":305},{"i":"37E3wokWzlU","o":9,"s":1,"e":9,"lv":1,"ko":"출발!","en":"Off We Go","d":"수만큼 로켓에 태우고 세어요","t":["sense"],"dur":305},{"i":"Ap5kgJ-bpEQ","o":10,"s":1,"e":10,"lv":1,"ko":"세는 방법","en":"How to Count","d":"하나씩 가리키며 똑같이 세는 법을 배워요","t":["sense"],"dur":305},{"i":"M2u_jRHYUh0","o":11,"s":1,"e":11,"lv":1,"ko":"발도장 수","en":"Stampolines","d":"발도장으로 수 모양을 찍어요","t":["sense"],"dur":305},{"i":"fJ6k7vkV99o","o":12,"s":1,"e":12,"lv":1,"ko":"나의 전체","en":"The Whole of Me","d":"5는 1+4, 2+3 — 부분과 전체를 배워요","t":["sense","add"],"dur":305},{"i":"Vyx-oZpnPhY","o":13,"s":1,"e":13,"lv":1,"ko":"말썽꾸러기 2","en":"The Terrible Twos","d":"2개씩 짝지어 세요 — 두 배의 시작이에요","t":["sense"],"dur":305},{"i":"Kv_j6gpD5Jo","o":14,"s":1,"e":14,"lv":1,"ko":"구멍이 났어요","en":"Holes","d":"구멍에 빠진 수만큼 빼기, 뺄셈의 시작이에요","t":["add"],"dur":305},{"i":"q4RTnmfOSNI","o":15,"s":1,"e":15,"lv":1,"ko":"숨바꼭질","en":"Hide and Seek","d":"1~5가 숨었어요. 찾으면서 세어요","t":["sense"],"dur":305},{"i":"X5Q18PkuLtM","o":16,"s":2,"e":1,"lv":2,"ko":"6의 등장","en":"Six","d":"6이 두 줄로 서요 — 6은 3+3","t":["sense"],"dur":305},{"i":"NVJ7uXC1tYU","o":17,"s":2,"e":2,"lv":2,"ko":"7의 등장","en":"Seven","d":"7이 어떻게 만들어지는지 알아봐요","t":["sense"],"dur":305},{"i":"4DBmy4sOFis","o":18,"s":2,"e":3,"lv":2,"ko":"8의 등장","en":"Eight","d":"8은 2+2+2+2, 네모 두 개예요","t":["sense"],"dur":305},{"i":"5hGh6rqH4U4","o":19,"s":2,"e":4,"lv":2,"ko":"9의 등장","en":"Nine","d":"9는 3×3 정사각형이에요","t":["sense","mul"],"dur":305},{"i":"ZNNUo-uQYwQ","o":20,"s":2,"e":5,"lv":2,"ko":"10의 등장","en":"Ten","d":"10은 두 손가락, 십의 시작이에요","t":["sense"],"dur":305},{"i":"S7CYJ9US2fk","o":21,"s":2,"e":6,"lv":2,"ko":"하나만 더","en":"Just Add One","d":"1을 더하면 바로 다음 수가 돼요","t":["sense","add"],"dur":305},{"i":"O7VKyV43SBE","o":22,"s":2,"e":7,"lv":2,"ko":"발사!","en":"Blast Off","d":"10에서 하나씩 빼며 0까지 내려가요","t":["add"],"dur":305},{"i":"BO_pxx340iU","o":23,"s":2,"e":8,"lv":2,"ko":"양 세기","en":"Counting Sheep","d":"잠이 안 올 땐 하나씩 세어 봐요","t":["sense"],"dur":305},{"i":"CD4oKyOuINc","o":24,"s":2,"e":9,"lv":2,"ko":"두 배의 소동","en":"Double Trouble","d":"같은 수를 두 배로 만들면 얼마일까요","t":["mul"],"dur":305},{"i":"QR1_9b4H_Y0","o":25,"s":2,"e":10,"lv":2,"ko":"3이 셋","en":"The Three Threes","d":"3+3+3=9, 3씩 묶어 세요","t":["mul"],"dur":305},{"i":"UdmHrpyZfQc","o":26,"s":2,"e":11,"lv":2,"ko":"홀수와 짝수","en":"Odds and Evens","d":"짝이 맞으면 짝수, 남으면 홀수예요","t":["sense"],"dur":305},{"i":"3pbyveE9C-4","o":27,"s":2,"e":12,"lv":2,"ko":"플러피 세기","en":"Fluffies","d":"복슬복슬 플러피를 세어 봐요","t":["sense"],"dur":305},{"i":"SkuHXMiJwFw","o":28,"s":2,"e":13,"lv":2,"ko":"2의 나무","en":"The Two Tree","d":"2씩 자라는 나무, 2의 배수를 배워요","t":["mul"],"dur":305},{"i":"cxGC0G273KI","o":29,"s":2,"e":14,"lv":2,"ko":"넘버블록 성","en":"Numberblock Castle","d":"1~10이 모두 모여 성을 쌓아요","t":["sense","add"],"dur":305},{"i":"ynTb9shdZLY","o":30,"s":2,"e":15,"lv":2,"ko":"열 병의 노래","en":"Ten Green Bottles","d":"10, 9, 8… 하나씩 줄어드는 노래예요","t":["add"],"dur":305},{"i":"xnHUf9zqU_U","o":31,"s":3,"e":1,"lv":3,"ko":"옛날 옛적에","en":"Once Upon a Time","d":"동화 속에서 1~10을 세고 더해요","t":["sense","add"],"dur":276},{"i":"Ii3E4zLEAuU","o":32,"s":3,"e":2,"lv":3,"ko":"블록질라","en":"Blockzilla","d":"더 큰 수와 더 작은 수를 비교해요","t":["sense"],"dur":275},{"i":"9UxTopiIUvM","o":33,"s":3,"e":3,"lv":3,"ko":"넘버블록 기차","en":"The Numberblocks Express","d":"기차에 타고 내리며 더하고 빼요","t":["add"],"dur":276},{"i":"NtQplzWz-uQ","o":34,"s":3,"e":4,"lv":3,"ko":"과일 샐러드","en":"Fruit Salad","d":"과일을 세어서 더하고 빼요","t":["add"],"dur":275},{"i":"LtmpIjNnqsI","o":35,"s":3,"e":5,"lv":3,"ko":"0의 등장","en":"Zero!","d":"아무것도 없는 수, 0을 처음 만나요","t":["sense"],"dur":275},{"i":"uAuf7o4AkeA","o":36,"s":3,"e":6,"lv":3,"ko":"6부터 10까지","en":"Now We are Six to Ten!","d":"6~10을 다시 만나요","t":["sense"],"dur":null},{"i":"fng05gvXr9c","o":37,"s":3,"e":7,"lv":3,"ko":"넘버블롭","en":"Numberblobs","d":"작은 넘버블롭을 세어 봐요","t":["sense"],"dur":275},{"i":"iFvpDuT6d9I","o":38,"s":3,"e":8,"lv":3,"ko":"블록 쌓기","en":"Building Blocks","d":"블록을 쌓아 큰 수를 만들어요","t":["sense","add"],"dur":275},{"i":"AAvZQsppeLE","o":39,"s":3,"e":9,"lv":3,"ko":"까꿍!","en":"Peekaboo!","d":"숨은 수를 찾아서 세어요","t":["sense"],"dur":null},{"i":"yk4NteouHdI","o":40,"s":3,"e":10,"lv":3,"ko":"딸꾹질","en":"Hiccups!","d":"딸꾹질할 때마다 수가 바뀌어요","t":["sense"],"dur":275},{"i":"s62mQ0oh9Lc","o":41,"s":3,"e":11,"lv":3,"ko":"얼마나 다를까?","en":"What's the Difference?","d":"두 수의 차이를 구해요","t":["add"],"dur":275},{"i":"rB9Xs0DR864","o":42,"s":3,"e":12,"lv":3,"ko":"넘버블록 레이스","en":"Numberblock Rally!","d":"더하고 빼며 결승선까지 달려요","t":["add"],"dur":275},{"i":"gUnU4hUqeR0","o":43,"s":3,"e":13,"lv":3,"ko":"5와 친구들","en":"Five and Friends","d":"5에 무엇을 더하면 좋을까요","t":["add"],"dur":275},{"i":"FRGaDEmb4tI","o":44,"s":3,"e":14,"lv":3,"ko":"옥토블록 출동","en":"Octoblock to the Rescue","d":"8이 여덟 팔로 친구를 구해요","t":["sense"],"dur":275},{"i":"xd4KfYY_fCs","o":45,"s":3,"e":15,"lv":3,"ko":"다시 10","en":"Ten Again","d":"10을 만들면 자리가 하나 올라가요","t":["sense","add"],"dur":275},{"i":"YA9sJ1RIdu0","o":46,"s":3,"e":16,"lv":3,"ko":"평평한 나라","en":"Flatland","d":"수로 만든 모양, 평면도형을 배워요","t":["sense"],"dur":275},{"i":"Ev0TbEfkMCU","o":47,"s":3,"e":17,"lv":3,"ko":"패턴 궁전","en":"Pattern Palace","d":"반복되는 규칙을 찾아요","t":["sense"],"dur":275},{"i":"07TDOl3Won8","o":48,"s":3,"e":18,"lv":3,"ko":"빅텀의 전설","en":"The Legend of Big Tum","d":"구멍에 넣고 빼며 덧셈·뺄셈을 해요","t":["add"],"dur":275},{"i":"D-w6zSAAlkk","o":49,"s":3,"e":19,"lv":3,"ko":"거울아 거울아","en":"Mirror, Mirror","d":"거울에 비친 모양, 대칭을 배워요","t":["sense"],"dur":275},{"i":"V13dlKqRL1E","o":50,"s":3,"e":20,"lv":3,"ko":"잘못된 수","en":"The Wrong Number","d":"수 미로를 풀어 진짜 수를 찾아요","t":["sense"],"dur":275},{"i":"TozH7t_cymc","o":51,"s":3,"e":21,"lv":3,"ko":"11","en":"Eleven","d":"11은 10과 1이에요","t":["sense"],"dur":275},{"i":"TnCmfAdbWv8","o":52,"s":3,"e":22,"lv":3,"ko":"12","en":"Twelve","d":"12는 한 묶음, 12개예요","t":["sense"],"dur":275},{"i":"PcCXuqmvfWM","o":53,"s":3,"e":23,"lv":3,"ko":"직사각형의 길","en":"The Way of the Rectangle","d":"직사각형으로 곱셈을 맛봐요","t":["mul"],"dur":275},{"i":"XnMPuxDtrbE","o":54,"s":3,"e":24,"lv":3,"ko":"광선 타기","en":"Ride the Rays","d":"수만큼 광선을 타고 날아요","t":["sense"],"dur":275},{"i":"myDRecuhRgk","o":55,"s":3,"e":25,"lv":3,"ko":"블록 스타","en":"Block Star!","d":"수 감각으로 겨루는 퀴즈예요","t":["sense"],"dur":275},{"i":"oaKd5Q9HLIQ","o":56,"s":3,"e":26,"lv":3,"ko":"13","en":"Thirteen","d":"13은 10과 3이에요","t":["sense"],"dur":275},{"i":"2lrGQZlhWQ8","o":57,"s":3,"e":27,"lv":3,"ko":"14","en":"Fourteen","d":"14는 10과 4예요","t":["sense"],"dur":275},{"i":"mkm2CYsmKLA","o":58,"s":3,"e":28,"lv":3,"ko":"15","en":"Fifteen!","d":"15는 10과 5예요","t":["sense"],"dur":275},{"i":"D-s8jUTJEQM","o":59,"s":3,"e":29,"lv":3,"ko":"십대 친구들","en":"Tween Scenes","d":"13·14·15를 이어 붙여 봐요","t":["sense"],"dur":275},{"i":"Y4Fx3z5fAWY","o":60,"s":3,"e":30,"lv":3,"ko":"계단 수","en":"Steps Squads","d":"1, 3, 6, 10… 계단처럼 커지는 수예요","t":["sense","add"],"dur":null},{"i":"htIDl0UVTyI","o":61,"s":4,"e":1,"lv":4,"ko":"15의 무대","en":"Fifteen's Minute of Fame","d":"15가 3×5로 변신해요","t":["mul","sense"],"dur":275},{"i":"9VzObS9dKO4","o":62,"s":4,"e":2,"lv":4,"ko":"머리 위에","en":"On Your Head","d":"수를 머리에 이고 세고 더해요","t":["sense"],"dur":275},{"i":"pjdfEsqbPi0","o":63,"s":4,"e":3,"lv":4,"ko":"십의 자리","en":"Ten's Place","d":"10이 모이면 십의 자리로 올라가요","t":["sense"],"dur":275},{"i":"Zk7Z7jCWun8","o":64,"s":4,"e":4,"lv":4,"ko":"균형 다리","en":"Balancing Bridge","d":"양쪽이 똑같아지게 만드는 등식을 배워요","t":["add"],"dur":null},{"i":"01ATSHhxwCc","o":65,"s":4,"e":5,"lv":4,"ko":"16","en":"Sixteen","d":"16은 4×4, 네모 네 개예요","t":["mul","sense"],"dur":275},{"i":"uIxIj_HTWKQ","o":66,"s":4,"e":6,"lv":4,"ko":"정사각형 클럽","en":"Square Club!","d":"1·4·9·16 — 제곱수를 만나요","t":["mul"],"dur":275},{"i":"sCp3G8mfc5k","o":67,"s":4,"e":7,"lv":4,"ko":"17","en":"Seventeen","d":"17은 자기 혼자 서는 수예요","t":["sense"],"dur":275},{"i":"pcjFevMr3ls","o":68,"s":4,"e":8,"lv":4,"ko":"18","en":"Eighteen","d":"18은 2×9, 3×6으로 만들 수 있어요","t":["mul"],"dur":275},{"i":"cNbQohS_Rek","o":69,"s":4,"e":9,"lv":4,"ko":"빙글빙글","en":"Loop the Loop","d":"돌고 돌아 다시 제자리로 와요","t":["sense"],"dur":275},{"i":"uve3OfKdUrk","o":70,"s":4,"e":10,"lv":4,"ko":"19","en":"Nineteen","d":"19는 아무도 못 나누는 수예요","t":["sense"],"dur":275},{"i":"UCg3H-2nWAw","o":71,"s":4,"e":11,"lv":4,"ko":"20","en":"Twenty!","d":"20은 2×10이에요","t":["mul","sense"],"dur":275},{"i":"X3hp_qHntKU","o":72,"s":4,"e":12,"lv":4,"ko":"키 큰 이야기","en":"Tall Stories","d":"수를 길게 늘여서 세어요","t":["sense"],"dur":275},{"i":"PKdQ-lXP1t4","o":73,"s":4,"e":13,"lv":4,"ko":"상상 비행","en":"Flights of Fancy","d":"수를 세며 하늘을 날아요","t":["sense"],"dur":275},{"i":"RGpQcce_fMg","o":74,"s":4,"e":14,"lv":4,"ko":"20까지 세기","en":"I Can Count to Twenty","d":"1부터 20까지 세어 봐요","t":["sense"],"dur":275},{"i":"RrPFbVGmZVc","o":75,"s":4,"e":15,"lv":4,"ko":"도둑 소동","en":"The Heist","d":"수를 세어 물건을 지켜요","t":["sense"],"dur":275},{"i":"THXnPIh0BO0","o":76,"s":4,"e":16,"lv":4,"ko":"곱하기 기호","en":"Sign of the Times","d":"× 기호를 처음 만나요","t":["mul"],"dur":null},{"i":"QwS03fGnC9w","o":77,"s":4,"e":17,"lv":4,"ko":"곱셈 축제","en":"Fun Times Fair!","d":"곱셈 구구를 놀이로 배워요","t":["mul"],"dur":275},{"i":"xC278dXKJzU","o":78,"s":4,"e":18,"lv":4,"ko":"나눔의 동굴","en":"The Lair of Shares!","d":"똑같이 나누기, 나눗셈의 시작이에요","t":["div"],"dur":275},{"i":"ffsavp8dCzg","o":79,"s":4,"e":19,"lv":4,"ko":"말썽꾸러기 화요일","en":"Terrible Twosday!","d":"2가 2씩 늘어나요","t":["mul"],"dur":275},{"i":"P_ud9J7otBQ","o":80,"s":4,"e":20,"lv":4,"ko":"나눠서 달려요","en":"Divide and Drive","d":"나눗셈으로 길을 열어요","t":["div"],"dur":275},{"i":"4oNk81e-C6k","o":81,"s":4,"e":21,"lv":4,"ko":"21","en":"Twenty One and One","d":"20과 1, 21이에요","t":["sense"],"dur":275},{"i":"SSDmEwK9ZOI","o":82,"s":4,"e":22,"lv":4,"ko":"서른의 서커스","en":"Thirty's Big Top","d":"30은 3×10이에요","t":["mul","sense"],"dur":275},{"i":"SvHpxVvFffI","o":83,"s":4,"e":23,"lv":4,"ko":"정사각형 사냥","en":"We're Going on a Square Hunt","d":"제곱수를 찾아 떠나요","t":["mul"],"dur":275},{"i":"0PqBotiDjG8","o":84,"s":4,"e":24,"lv":4,"ko":"거인들의 나라","en":"Land of the Giants","d":"큰 수들의 세상으로 가요","t":["sense"],"dur":275},{"i":"UjdzGWkK9pI","o":85,"s":4,"e":25,"lv":4,"ko":"50","en":"Fifty!","d":"50은 5×10이에요","t":["mul","sense"],"dur":273},{"i":"eHFsbZU2xlg","o":86,"s":4,"e":26,"lv":4,"ko":"100","en":"One Hundred","d":"100은 10×10이에요","t":["mul","sense"],"dur":275},{"i":"geJRaOulcqU","o":87,"s":4,"e":27,"lv":4,"ko":"더 알아봐요","en":"More to Explore!","d":"큰 수와 자리를 탐험해요","t":["sense"],"dur":275},{"i":"5fbwPTt_f4g","o":88,"s":4,"e":28,"lv":4,"ko":"큰 1","en":"The Big One","d":"1000처럼 아주 큰 수를 만나요","t":["sense"],"dur":275},{"i":"GQ6B7hwlJio","o":89,"s":4,"e":29,"lv":4,"ko":"1001","en":"One Thousand and One","d":"1000과 1, 1001이에요","t":["sense"],"dur":275},{"i":"unPI3HruIWE","o":90,"s":4,"e":30,"lv":4,"ko":"60의 최고 점수","en":"Sixty's High Score","d":"60은 6×10이에요","t":["mul","sense"],"dur":275},{"i":"hnMkf3ZtFfU","o":91,"s":5,"e":1,"lv":5,"ko":"네 차례야","en":"Your Turn (Differences)","d":"두 수의 차이를 맞혀요","t":["add"],"dur":274},{"i":"OWgRsFw0iU0","o":92,"s":5,"e":2,"lv":5,"ko":"보이지?","en":"Now You See Us","d":"수 만드는 마술을 보여 줘요","t":["sense"],"dur":275},{"i":"gVdjzgkBrXg","o":93,"s":5,"e":3,"lv":5,"ko":"10의 톱10","en":"Ten's Top Ten!","d":"10으로 만드는 수들을 모아요","t":["sense"],"dur":274},{"i":"rM7u9b_nPX0","o":94,"s":5,"e":4,"lv":5,"ko":"내 수는?","en":"What's My Number?","d":"힌트를 듣고 수를 맞혀요","t":["sense"],"dur":274},{"i":"0wrG2g2RnLQ","o":95,"s":5,"e":5,"lv":5,"ko":"1단 구구","en":"Fun Times One Times Table","d":"1×1부터 1×10까지예요","t":["mul"],"dur":275},{"i":"V9ZNvN7PedY","o":96,"s":5,"e":6,"lv":5,"ko":"20의 친구들","en":"The Many Friends of Twenty","d":"20을 만드는 여러 짝을 찾아요","t":["mul","add"],"dur":275},{"i":"ZORpBQ5CSTo","o":97,"s":5,"e":7,"lv":5,"ko":"10 보관소","en":"Ten Vaulting","d":"10을 금고에 모아요","t":["sense"],"dur":274},{"i":"AXU_r2WM59Q","o":98,"s":5,"e":8,"lv":5,"ko":"2의 나라","en":"Twoland","d":"2씩 커지는 나라로 가요","t":["mul"],"dur":null},{"i":"MYVeEh4ncuE","o":99,"s":5,"e":9,"lv":5,"ko":"2단 신발 가게","en":"Two Times Shoe Shop","d":"신발을 두 짝씩, 2단 구구예요","t":["mul"],"dur":274},{"i":"Bcu8k_8LTxY","o":100,"s":5,"e":10,"lv":5,"ko":"홀수 이야기","en":"Odd Side Story","d":"홀수와 짝수를 노래로 배워요","t":["sense"],"dur":274},{"i":"WYDFwDlopOY","o":101,"s":5,"e":11,"lv":5,"ko":"얼마나 네모나게!","en":"How Rectangly!","d":"직사각형을 만들며 인수를 찾아요","t":["mul","div"],"dur":275},{"i":"NjlYk5262IA","o":102,"s":5,"e":12,"lv":5,"ko":"직사각형 레이서","en":"Rectangle Racers","d":"직사각형으로 곱셈 경주를 해요","t":["mul"],"dur":275},{"i":"b8qe06QXi1Q","o":103,"s":5,"e":13,"lv":5,"ko":"인수 팀","en":"The Team Factor","d":"수를 나누는 인수 팀을 만들어요","t":["mul","div"],"dur":275},{"i":"3XsXG6ynq00","o":104,"s":5,"e":14,"lv":5,"ko":"숨은 재능","en":"Hidden Talents","d":"수마다 다른 재능을 찾아요","t":["sense"],"dur":275},{"i":"r7emwN5bszA","o":105,"s":5,"e":15,"lv":5,"ko":"무늬 만들기","en":"Making Patterns","d":"규칙적인 무늬를 만들어요","t":["sense"],"dur":275},{"i":"lfAd7eFFbsI","o":106,"s":5,"e":16,"lv":5,"ko":"입체로!","en":"Now In 3D","d":"평면에서 입체로 넘어가요","t":["sense"],"dur":275},{"i":"-KFdq63cVVo","o":107,"s":5,"e":17,"lv":5,"ko":"클럽 소풍","en":"Club Picnic","d":"클럽 친구들과 수로 소풍을 가요","t":["sense"],"dur":274},{"i":"O7ksWrvSn5k","o":108,"s":5,"e":18,"lv":5,"ko":"3의 서커스","en":"Circus of Threes","d":"3단 구구를 서커스로 배워요","t":["mul"],"dur":275},{"i":"YMkghWylWkY","o":109,"s":5,"e":19,"lv":5,"ko":"3이 너무 많아","en":"Too Many Threes","d":"3의 배수가 가득해요","t":["mul"],"dur":273},{"i":"CqNt4_hnLmg","o":110,"s":5,"e":20,"lv":5,"ko":"알아내 봐","en":"Figure It Out","d":"수 퍼즐을 풀어 봐요","t":["sense"],"dur":274},{"i":"BdS2nD95PbM","o":111,"s":5,"e":21,"lv":5,"ko":"눈 오는 날 두 배","en":"Snow Day Doubles","d":"두 배 만들기를 연습해요","t":["mul"],"dur":null},{"i":"Z-0G5xP_aR4","o":112,"s":5,"e":22,"lv":5,"ko":"계단 vs 정사각형","en":"Steps Versus Squares","d":"계단 수와 제곱수를 견줘요","t":["sense","mul"],"dur":274},{"i":"pgDEUlQ4J2Q","o":113,"s":5,"e":23,"lv":5,"ko":"퍼즐 정사각형","en":"Puzzle Square","d":"정사각형 퍼즐을 맞춰요","t":["sense"],"dur":null},{"i":"L8pXlMXbLBo","o":114,"s":5,"e":24,"lv":5,"ko":"4단 댄스","en":"Four On The Floor","d":"4단 구구를 춤추며 배워요","t":["mul"],"dur":273},{"i":"jEC-xeM4gio","o":115,"s":5,"e":25,"lv":5,"ko":"5단 하늘","en":"Sky High Fives","d":"5단 구구를 하늘로 올라가며 배워요","t":["mul"],"dur":274},{"i":"ZoSlJaVaeDI","o":116,"s":5,"e":26,"lv":5,"ko":"계단 부대","en":"One Giant Step Squad","d":"1씩 커지는 계단 수를 만들어요","t":["sense","add"],"dur":274},{"i":"DFXx5nVIz_w","o":117,"s":5,"e":27,"lv":5,"ko":"달 위의 정사각형","en":"Square on the Moon","d":"달에서도 제곱수를 찾아요","t":["mul"],"dur":274},{"i":"mtcTEOWcPTA","o":118,"s":5,"e":28,"lv":5,"ko":"0의 영웅들","en":"Heroes with Zeroes","d":"0이 붙으면 10배가 돼요","t":["sense"],"dur":275},{"i":"jrw0JCYLC_Q","o":119,"s":5,"e":29,"lv":5,"ko":"만약에?","en":"What If?","d":"질문을 던지며 수를 탐험해요","t":["sense"],"dur":275},{"i":"qZwzZiX8K4s","o":120,"s":5,"e":30,"lv":5,"ko":"100가지 방법","en":"100 Ways to Leave the Planet","d":"100까지 세며 행성을 떠나요","t":["sense"],"dur":275},{"i":"UY_ao-mrSRw","o":121,"s":8,"e":23,"lv":5,"ko":"분수 섬의 비밀","en":"The Mystery of Fraction Island","d":"반, 1/3, 1/4 — 분수를 처음 만나요","t":["frac"],"dur":285},{"i":"wsnJtCloGf0","o":122,"s":8,"e":24,"lv":5,"ko":"분수는 케이크","en":"Fractions Are a Piece of Cake","d":"케이크를 똑같이 나눠 분수로 나타내요","t":["frac","div"],"dur":285},{"i":"JC-YYFXol1k","o":123,"s":8,"e":25,"lv":5,"ko":"분수 기계","en":"Octonaughty and the Fractionator","d":"분수 기계로 수를 조각조각 나눠요","t":["frac"],"dur":284}];
+const LV = {
+  1:{n:"Lv.1 (1~5)",c:"#e8402f"},
+  2:{n:"Lv.2 (6~10)",c:"#f5821f"},
+  3:{n:"Lv.3 (덧셈·뺄셈)",c:"#f0b400"},
+  4:{n:"Lv.4 (11~20·곱셈)",c:"#2fae46"},
+  5:{n:"Lv.5 (큰수·나눗셈·분수)",c:"#2f7de1"}
+};
+const TAGN = {sense:"수감", add:"덧셈·뺄셈", mul:"곱셈", div:"나눗셈", frac:"분수"};
+const BONUS = [
+  {i:"qZ2R1tbUZaw", ko:"나눗셈 40분 몰아보기", en:"Learn Division | 40 Minutes of Division!", dur:2418, t:"div"},
+  {i:"QC5qAkg5zMo", ko:"나눗셈 게임 어드벤처", en:"Learn Division | Fun Game Adventures", dur:1144, t:"div"},
+  {i:"znL9An29uis", ko:"처음 배우는 분수", en:"My First Fractions", dur:1426, t:"frac"},
+  {i:"I4-m-mtNeuw", ko:"분수 안내서 (58분)", en:"A Guide to Fractions", dur:3499, t:"frac"}
+];
+const PICKC = {div:"linear-gradient(135deg,#2f7de1,#1d5cb5)", frac:"linear-gradient(135deg,#8a5fd6,#6a3fb5)"};
+const KEY = "nb_watched_v1";
+
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch(e) { watched = new Set(); }
+let curLv = 0, curTag = "all", list = [], mIdx = -1, mList = [];
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), tabsEl = $("#tabs"), chipsEl = $("#chips");
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify([...watched])); } catch(e){} }
+function fmtDur(s){ if(!s) return ""; const m = Math.round(s/60); return m + "분"; }
+
+function filtered(){
+  return EPS.filter(e => (curLv === 0 || e.lv === curLv) && (curTag === "all" || e.t.indexOf(curTag) >= 0));
+}
+
+function countFor(lv){
+  const arr = EPS.filter(e => lv === 0 || e.lv === lv);
+  const w = arr.filter(e => watched.has(e.i)).length;
+  return lv === 0 ? (w + "/" + arr.length) : (w + "/" + arr.length);
+}
+
+function renderTabs(){
+  let h = "";
+  const all = `<button class="tab ${curLv===0?"on":""}" data-lv="0" ${curLv===0?'style="background:#22201d"':""}>
+      <span class="dot" style="background:#22201d"></span>전체 순서 <small>${countFor(0)}</small></button>`;
+  h += all;
+  for (const k of [1,2,3,4,5]){
+    const on = curLv === k;
+    h += `<button class="tab ${on?"on":""}" data-lv="${k}" ${on?`style="background:${LV[k].c}"`:""}>
+      <span class="dot" style="background:${LV[k].c}"></span>${LV[k].n} <small>${countFor(k)}</small></button>`;
+  }
+  tabsEl.innerHTML = h;
+  let c = `<button class="chip ${curTag==="all"?"on":""}" data-tag="all">전체</button>`;
+  for (const t of ["sense","add","mul","div","frac"]){
+    c += `<button class="chip ${curTag===t?"on":""}" data-tag="${t}">${TAGN[t]}</button>`;
+  }
+  chipsEl.innerHTML = c;
+}
+
+function cardHTML(e){
+  const lv = LV[e.lv];
+  const w = watched.has(e.i);
+  const tags = e.t.map(t => `<span class="tag ${t}">${TAGN[t]}</span>`).join("");
+  const d = fmtDur(e.dur);
+  return `<article class="card ${w?"watched":""}" data-id="${e.i}" style="--lv:${lv.c}">
+    <button class="thumb" data-act="play" aria-label="${e.ko} 바로 보기">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${e.i}/hqdefault.jpg" alt="">
+      <span class="badge">Lv.${e.lv} · S${e.s} E${e.e}</span>
+      <span class="num">${e.o}번</span>
+      ${d?`<span class="dur">${d}</span>`:""}
+      <span class="chk">✅</span>
+    </button>
+    <div class="body">
+      <h3>${e.ko}</h3>
+      <p class="en">${e.en}</p>
+      <p class="desc">${e.d}</p>
+      <div class="tags">${tags}</div>
+      <div class="acts">
+        <button class="play" data-act="play">▶ 바로 보기</button>
+        <button class="done" data-act="done">${w?"✅ 봤어요":"✅ 봤어요"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderPick(){
+  document.getElementById("pickrow").innerHTML = BONUS.map((b, k) =>
+    `<button class="pk" data-pk="${k}" style="background:${PICKC[b.t]}">
+      <b>${b.ko}</b>
+      <span>${b.en}</span>
+      <em>▶ ${Math.round(b.dur/60)}분 바로 보기</em>
+    </button>`).join("");
+}
+
+document.getElementById("pickrow").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-pk]"); if (!b) return;
+  const k = parseInt(b.dataset.pk, 10);
+  openAt(k, BONUS.map(x => ({i:x.i, o:0, s:0, e:0, lv:5, ko:x.ko, en:x.en, d:"", t:[x.t], dur:x.dur})), true);
+});
+
+function render(){
+  list = filtered();
+  renderPick();
+  grid.innerHTML = list.map(cardHTML).join("");
+  $("#empty").hidden = list.length > 0;
+  renderTabs();
+  const total = EPS.length, w = EPS.filter(e => watched.has(e.i)).length;
+  $("#pfill").style.width = (total ? (w/total*100) : 0) + "%";
+  $("#ptext").textContent = `봤어요 ${w} / ${total}`;
+}
+
+function toggle(id){
+  if (watched.has(id)) watched.delete(id); else watched.add(id);
+  save();
+  const card = grid.querySelector(`.card[data-id="${id}"]`);
+  if (card) card.classList.toggle("watched", watched.has(id));
+  renderTabs();
+  const total = EPS.length, w = EPS.filter(e => watched.has(e.i)).length;
+  $("#pfill").style.width = (total ? (w/total*100) : 0) + "%";
+  $("#ptext").textContent = `봤어요 ${w} / ${total}`;
+}
+
+/* ---- modal ---- */
+const modal = $("#modal"), player = $("#player"), mtitle = $("#mtitle"), myt = $("#myt");
+
+function openAt(idx, arr, isBonus){
+  const src = arr || list;
+  if (!src.length) return;
+  mList = src;
+  mIdx = Math.max(0, Math.min(src.length - 1, idx));
+  const e = mList[mIdx];
+  player.src = `https://www.youtube.com/embed/${e.i}?rel=0&playsinline=1&autoplay=1`;
+  const meta = isBonus ? e.en : `${e.o}번 · Lv.${e.lv} · S${e.s} E${e.e} · ${e.en}`;
+  mtitle.innerHTML = `${e.ko}<small>${meta}</small>`;
+  myt.href = `https://www.youtube.com/watch?v=${e.i}`;
+  $("#mprev").style.opacity = mIdx > 0 ? 1 : .45;
+  $("#mnext").style.opacity = mIdx < mList.length - 1 ? 1 : .45;
+  modal.hidden = false;
+  document.body.classList.add("lock");
+}
+function closeModal(){
+  player.src = "";
+  modal.hidden = true;
+  document.body.classList.remove("lock");
+  mIdx = -1;
+}
+
+grid.addEventListener("click", ev => {
+  const btn = ev.target.closest("[data-act]");
+  if (!btn) return;
+  const card = btn.closest(".card");
+  const id = card.dataset.id;
+  if (btn.dataset.act === "done") { toggle(id); return; }
+  const idx = list.findIndex(e => e.i === id);
+  openAt(idx);
+});
+
+tabsEl.addEventListener("click", ev => {
+  const b = ev.target.closest(".tab"); if (!b) return;
+  curLv = parseInt(b.dataset.lv, 10);
+  render();
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+chipsEl.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  curTag = b.dataset.tag;
+  render();
+});
+
+$("#mclose").addEventListener("click", closeModal);
+modal.addEventListener("click", ev => { if (ev.target === modal) closeModal(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !modal.hidden) closeModal(); });
+$("#mprev").addEventListener("click", () => { if (mIdx > 0) openAt(mIdx - 1, mList); });
+$("#mnext").addEventListener("click", () => { if (mIdx < mList.length - 1) openAt(mIdx + 1, mList); });
+$("#mdone").addEventListener("click", () => {
+  if (mIdx < 0) return;
+  const id = mList[mIdx].i;
+  if (!watched.has(id)) { watched.add(id); save(); }
+  if (mIdx < mList.length - 1) { openAt(mIdx + 1, mList); } else { closeModal(); render(); }
+});
+
+$("#nextUp").addEventListener("click", () => {
+  list = filtered();
+  if (!list.length) list = EPS.slice();
+  let idx = list.findIndex(e => !watched.has(e.i));
+  if (idx < 0) idx = 0;
+  openAt(idx);
+});
+
+render();
+</script>
+</body>
+</html>
