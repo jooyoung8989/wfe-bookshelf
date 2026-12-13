@@ -68,6 +68,10 @@
     cursor:pointer;white-space:nowrap;
   }
   .chip.on{background:#2f2a24;border-color:#2f2a24;color:#fff}
+  .hint{display:flex;align-items:center;gap:10px;max-width:1400px;margin:6px auto 0;padding:4px 2px}
+  .hint span{font-size:13px;font-weight:800;color:#8a7f6c}
+  .hint button{border:0;border-radius:999px;background:#fff3da;color:#8a6413;
+    font-size:13px;font-weight:900;padding:9px 14px;min-height:40px;cursor:pointer}
 
   /* ---------- grid ---------- */
   main{max-width:1400px;margin:10px auto 0;padding:0 14px}
@@ -157,6 +161,20 @@
     font-size:19px;font-weight:900;cursor:pointer;flex:0 0 auto}
   .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
   .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-height:620px){
+    .sheet{max-width:min(94vw, calc((100vh - 170px) * 16 / 9))}
+    .mhead{padding:6px 10px}
+    .mtitle{font-size:13.5px}
+    .mclose{width:38px;height:38px;font-size:16px}
+    .mfoot{padding:6px 10px 4px}
+    .mfoot button{min-height:42px;font-size:14px}
+    .yt{padding:4px 10px 8px;font-size:11.5px}
+  }
+  @media (max-width:430px){
+    h1{font-size:17px}
+    h1 span{font-size:11.5px}
+    .nextup{font-size:13.5px;padding:9px 12px;min-height:42px}
+  }
   .mfoot{display:flex;gap:8px;padding:10px 12px 6px;background:#fff}
   .mfoot button{border:0;border-radius:12px;font-size:15px;font-weight:900;min-height:50px;
     cursor:pointer;flex:1}
@@ -183,6 +201,7 @@
 <div id="filters">
   <nav class="tabs" id="tabs"></nav>
   <div class="chips" id="chips"></div>
+  <div class="hint" id="hint" hidden><span id="hintText"></span><button id="hintAll" hidden>전체 레벨에서 보기</button></div>
 </div>
 
 <section class="pick" id="pick">
@@ -319,6 +338,15 @@ document.getElementById("pickrow").addEventListener("click", ev => {
 function render(){
   list = filtered();
   renderPick();
+  const hint = $("#hint");
+  if (curTag !== "all") {
+    const tagTotal = EPS.filter(e => e.t.indexOf(curTag) >= 0).length;
+    $("#hintText").textContent = curLv !== 0 ? `${TAGN[curTag]} ${tagTotal}편 중 이 레벨에 ${list.length}편` : `${TAGN[curTag]} ${tagTotal}편`;
+    $("#hintAll").hidden = !(curLv !== 0 && list.length < tagTotal);
+    hint.hidden = false;
+  } else {
+    hint.hidden = true;
+  }
   grid.innerHTML = list.map(cardHTML).join("");
   $("#empty").hidden = list.length > 0;
   renderTabs();
@@ -404,6 +432,8 @@ $("#nextUp").addEventListener("click", () => {
   if (idx < 0) idx = 0;
   openAt(idx);
 });
+
+$("#hintAll").addEventListener("click", () => { curLv = 0; render(); });
 
 render();
 </script>
