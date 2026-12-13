@@ -314,7 +314,7 @@ function cardHTML(e){
       <div class="tags">${tags}</div>
       <div class="acts">
         <button class="play" data-act="play">▶ 바로 보기</button>
-        <button class="done" data-act="done">${w?"✅ 봤어요":"✅ 봤어요"}</button>
+        <button class="done" data-act="done">${w ? "✅ 봤어요!" : "✅ 봤어요"}</button>
       </div>
     </div>
   </article>`;
@@ -389,6 +389,7 @@ function closeModal(){
   modal.hidden = true;
   document.body.classList.remove("lock");
   mIdx = -1;
+  render();
 }
 
 grid.addEventListener("click", ev => {
