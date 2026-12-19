@@ -597,8 +597,11 @@ function ageOf(p){
   var y = parseYMD(p.takenAt);
   return y ? ageYears(y) : null;
 }
-/* 만 나이 칸은 최소 만 7세까지는 늘 보여 준다 (지금 만 6세여도 다음 칸을 미리) */
-function maxAgeSlot(){ return Math.max(7, ageYears(todayYMD())); }
+/* 만 나이 칸은 최소 만 12세까지는 늘 보여 준다 (초등학교 마지막 학년까지 미리) */
+var MIN_AGE_SLOT = 12;
+var MIN_YEAR_SLOT = 2032;
+function maxAgeSlot(){ return Math.max(MIN_AGE_SLOT, ageYears(todayYMD())); }
+function maxYearSlot(){ return Math.max(MIN_YEAR_SLOT, todayYMD().y); }
 function fmtDate(iso){
   var y = parseYMD(iso);
   if(!y) return '날짜 없음';
@@ -969,7 +972,7 @@ function renderTabs(){
   var ok = okList();
   var warn = warnList();
   var maxAge = maxAgeSlot();
-  var curYear = todayYMD().y;
+  var curYear = maxYearSlot();
   var html = '';
 
   html += tabHTML('all', '전체', '모든 사진', ok.length, repThumb(ok), '');
