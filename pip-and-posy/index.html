@@ -1994,6 +1994,7 @@ function renderReview(){
 }
 function renderReviewBox(){
   const r = rec(cur.ep.id);
+  els.btnReviewDone.hidden = true;
   els.reviewDoneBox.hidden = false;
   if(isDone(cur.ep.id)){
     els.bigStar.style.display = 'block';
