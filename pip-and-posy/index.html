@@ -124,6 +124,35 @@ button{font-family:inherit; color:inherit}
 }
 .foot-note b{color:var(--coral); font-weight:400}
 
+/* ── 🔁 복습 덱 배너 (홈) ── */
+.review-deck{
+  display:flex; align-items:center; gap:12px; width:100%; margin:0 0 16px; padding:12px 16px;
+  min-height:72px; border-radius:24px; border:3px solid #9DE2C3; cursor:pointer; text-align:left;
+  background:linear-gradient(135deg,#FFFFFF 0%, #E9FBF3 55%, #FFF6DF 100%);
+  box-shadow:0 8px 20px rgba(46,184,134,.14); transition:transform .12s, box-shadow .12s;
+}
+.review-deck:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(46,184,134,.2)}
+.review-deck:active{transform:scale(.985)}
+.review-deck.has-missed{border-color:#FFC98A; background:linear-gradient(135deg,#FFFFFF 0%, #FFF3E0 55%, #FFE9E0 100%); box-shadow:0 8px 20px rgba(255,122,89,.16)}
+.rd-ic{font-size:32px; line-height:1; width:52px; height:52px; border-radius:50%; background:#fff; border:2px solid #FFE1C7; display:flex; align-items:center; justify-content:center; flex:0 0 52px}
+.rd-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.rd-body strong{font-weight:400; font-size:clamp(19px,2.2vw,24px); line-height:1.15; overflow-wrap:anywhere}
+.rd-body small{font-size:14px; color:#5C6C7C; line-height:1.25}
+.rd-right{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:0 0 auto}
+.rd-go{background:var(--coral); color:#fff; border-radius:999px; padding:8px 14px; font-size:16px; white-space:nowrap}
+.review-deck.has-missed .rd-go{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%)}
+.rd-rev{font-size:12.5px; color:#178A5C; background:#E3F8EE; border:1.5px solid #9DE2C3; border-radius:999px; padding:2px 8px; white-space:nowrap}
+.missbadge{position:absolute; right:6px; bottom:6px; background:#fff; border:2px solid #FFC98A; color:#C9532F; border-radius:999px; padding:1px 8px; font-size:13px; line-height:1.25; box-shadow:0 2px 6px rgba(0,0,0,.16)}
+@media(max-width:600px){
+  .review-deck{padding:10px 12px; gap:10px; border-radius:20px; min-height:64px}
+  .rd-ic{display:none}
+  .rd-body strong{font-size:17px}
+  .rd-body small{font-size:12.5px}
+  .rd-go{font-size:14px; padding:7px 10px}
+  .rd-rev{font-size:11px; padding:2px 6px}
+  .missbadge{font-size:11.5px; padding:1px 6px; right:4px; bottom:4px}
+}
+
 /* ── Modal ── */
 .modal{position:fixed; inset:0; z-index:50; display:none}
 .modal.open{display:block}
@@ -202,10 +231,27 @@ button{font-family:inherit; color:inherit}
 .chip .ck{font-size:15px; margin-left:2px}
 @media(max-width:600px){ .chip{font-size:15.5px; min-height:48px; border-radius:14px} }
 
-.cards-view{display:flex; flex-direction:column; align-items:center; gap:10px; flex:1}
-.card-meta{display:flex; width:100%; max-width:620px; align-items:center; justify-content:space-between; gap:8px}
-.card-count{font-size:19px; color:var(--coral); background:#fff; border:2px solid #FFE1C7; border-radius:999px; padding:3px 14px}
-.card-note{font-size:13px; color:#8A98A6; text-align:right}
+.cards-view{display:flex; flex-direction:column; align-items:center; gap:8px; flex:1}
+.card-meta{display:flex; width:100%; max-width:620px; align-items:center; gap:8px; flex-wrap:wrap}
+.card-count{font-size:19px; color:var(--coral); background:#fff; border:2px solid #FFE1C7; border-radius:999px; padding:3px 14px; white-space:nowrap}
+.card-note{font-size:13px; color:#8A98A6; text-align:right; margin-left:auto}
+.retry-badge{font-size:16px; color:#fff; background:linear-gradient(180deg,#FFB05C 0%, #FF7A59 100%); border-radius:999px; padding:4px 12px; white-space:nowrap; box-shadow:0 3px 0 #D9502F; animation:retryPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes retryPop{from{transform:scale(.5); opacity:0} to{transform:scale(1); opacity:1}}
+.mastery{display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid #FFE1C7; border-radius:999px; padding:3px 11px; white-space:nowrap}
+.dots{display:inline-flex; gap:3px}
+.dot{display:inline-block; width:13px; height:13px; border-radius:50%; background:#E6ECF2; border:2px solid #D3DEE8}
+.dot.on{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; box-shadow:0 0 0 1px rgba(232,162,0,.25)}
+.mastery-t{font-size:13.5px; color:#7A6A55}
+.mastery.full{border-color:#FFD86B; background:#FFF8E1}
+.mastery.bump{animation:bumpPop .35s ease}
+@keyframes bumpPop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@media(max-width:600px){
+  .card-note{display:none}
+  .mastery{padding:2px 9px; gap:5px}
+  .mastery-t{font-size:12.5px}
+  .dot{width:12px; height:12px}
+  .retry-badge{font-size:14.5px; padding:3px 10px}
+}
 .timer{display:flex; align-items:center; gap:10px; width:100%; max-width:620px}
 .timer-num{
   width:46px; height:46px; flex:0 0 46px; border-radius:50%; background:#fff; border:3px solid var(--sun);
@@ -216,7 +262,7 @@ button{font-family:inherit; color:inherit}
 .timer-fill.done{background:linear-gradient(90deg,#6EE0B2 0%, #2EB886 100%)}
 
 .flip{
-  width:100%; max-width:620px; height:clamp(220px, 35vh, 330px); perspective:1300px;
+  width:100%; max-width:620px; height:clamp(200px, 27vh, 300px); perspective:1300px;
   cursor:pointer; flex:0 0 auto; user-select:none; -webkit-user-select:none;
 }
 .flip-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.8,.2,1)}
@@ -241,23 +287,49 @@ button{font-family:inherit; color:inherit}
 .ansWrap{display:flex; flex-direction:column; gap:4px; background:#fff; border:2px dashed #9DE2C3; border-radius:16px; padding:8px 14px; max-width:100%}
 .ansLabel{font-size:13px; color:#178A5C}
 .ansText{margin:0; font-size:clamp(17px,2.2vw,21px); color:var(--navy)}
-.controls{display:flex; gap:10px; width:100%; max-width:620px; flex:0 0 auto}
+.controls{display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:620px; flex:0 0 auto}
 .btn{
-  flex:1; min-height:62px; border-radius:20px; border:3px solid #FFE1C7; background:#fff; cursor:pointer;
-  font-size:clamp(18px,2.3vw,22px); display:flex; align-items:center; justify-content:center; gap:6px;
-  padding:8px 8px; line-height:1.15; transition:transform .08s;
+  flex:1 1 calc(50% - 4px); min-width:0; min-height:56px; border-radius:20px; border:3px solid #FFE1C7; background:#fff; cursor:pointer;
+  font-size:clamp(17px,2.2vw,21px); display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 6px; line-height:1.15; transition:transform .08s; white-space:nowrap;
 }
 .btn:active{transform:translateY(2px)}
 .btn.listen{background:#EAF6FF; border-color:#B9E0FF}
 .btn.reveal{background:#FFF6DC; border-color:#FFDD8A}
 .btn.got{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); border-color:#1E9E72; color:#fff; box-shadow:0 5px 0 #1C8A60}
 .btn.again{background:#fff; border-color:#FFC2A8; color:#C9532F}
+.btn.soft{background:#F4F9FF; border-color:#CFE6FA; color:#2C6E9B; font-size:clamp(15px,1.9vw,18px); min-height:54px}
+.btn.soft.on{background:#D9F3FF; border-color:#63B9F5; color:#14567E; box-shadow:inset 0 -3px 0 #BFE3FB}
 
-.done-view{justify-content:center; gap:14px; text-align:center; padding:10px 0}
-.done-emoji{font-size:72px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.done-view{justify-content:center; gap:10px; text-align:center; padding:6px 0}
+.done-emoji{font-size:64px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.3); opacity:0} to{transform:scale(1); opacity:1}}
-.done-view h3{margin:0; font-weight:400; font-size:clamp(24px,3vw,32px)}
-.done-view p{margin:0; font-size:18px; color:#5C6C7C}
+.done-view h3{margin:0; font-weight:400; font-size:clamp(23px,2.9vw,31px)}
+.done-view p{margin:0; font-size:17.5px; color:#5C6C7C}
+.done-mastery{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; font-size:14px; color:#7A6A55}
+.done-mastery .dm-label{font-size:13.5px; color:#8A7A66}
+.done-mastery .dm-pill{display:inline-flex; align-items:center; gap:4px; background:#fff; border:2px solid #FFE6CF; border-radius:999px; padding:4px 9px}
+.repeat-box{display:flex; flex-direction:column; gap:8px; width:100%; max-width:620px; margin-top:2px; padding-top:10px; border-top:2px dashed #FFE1C7}
+.repeat-label{font-size:14.5px; color:#8A6A4E}
+.rep-btn{
+  width:100%; min-height:54px; border-radius:18px; border:2.5px solid #B9E0FF; background:#F2F9FF; color:#14567E;
+  font-size:clamp(17px,2.1vw,20px); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 10px; line-height:1.15; transition:transform .08s;
+}
+.rep-btn:active{transform:scale(.98)}
+.rep-btn.target{border-color:#FFDD8A; background:#FFF8E1; color:#7A4A00}
+.rep-btn.rev{border-color:#9DE2C3; background:#EAFBF3; color:#178A5C}
+.rep-btn.rev.on{border-color:#63B9F5; background:#E9F5FF; color:#14567E}
+
+/* ── 복습 덱 방향 토글 ── */
+.deck-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; max-width:620px; margin:0 auto; flex:0 0 auto}
+.deck-bar-t{font-size:14.5px; color:#6B7A89}
+.deck-dir{display:flex; gap:6px}
+.deck-dir-btn{min-height:48px; padding:0 16px; border-radius:14px; border:2px solid #FFE1C7; background:#fff; font-size:16.5px; cursor:pointer; color:#6B7A89}
+.deck-dir-btn.on{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; color:#5A3B00; box-shadow:0 3px 0 #C88400}
+.modal.deck .step-tabs{display:none}
+.modal.deck .sheet{max-width:760px}
+.opt.long{font-size:clamp(16px,2vw,20px)}
 
 /* review */
 .review-done{display:flex; flex-direction:column; align-items:center; gap:12px}
@@ -289,6 +361,11 @@ button{font-family:inherit; color:inherit}
 .cards-view:not([data-answer="card"]) .flip-tip{display:none}
 .cards-view:not([data-answer="card"]) .face{padding:10px 14px; gap:6px}
 .cards-view[data-answer="tap"] .flip, .cards-view[data-answer="mic"] .flip{height:clamp(110px, 16vh, 210px)}
+@media(max-width:600px){
+  .flip{height:clamp(180px, 25vh, 300px)}
+  .btn{min-height:54px}
+  .controls{gap:7px}
+}
 .timer.paused .timer-num{color:#8496A8; border-color:#D7E1EA; background:#F5F8FB}
 .timer.paused .timer-fill{opacity:.4}
 .timer.answered .timer-num{color:#178A5C; border-color:#7FDDBA}
@@ -379,13 +456,26 @@ button{font-family:inherit; color:inherit}
     <button class="tab" data-filter="done">완료한 편 <span class="n" id="cntDone">0</span></button>
   </nav>
 
+  <button class="review-deck" id="reviewDeckBanner" type="button">
+    <span class="rd-ic" aria-hidden="true">🔁</span>
+    <span class="rd-body">
+      <strong id="deckBannerTitle">🎲 랜덤 복습 5개</strong>
+      <small id="deckBannerSub">단어·문장을 골고루 다시 들어 봐요!</small>
+    </span>
+    <span class="rd-right">
+      <span class="rd-go">열기 →</span>
+      <span class="rd-rev" id="revCountBadge" hidden>복습 완료 ⭐ 0번</span>
+    </span>
+  </button>
+
   <main class="grid" id="grid"></main>
 
   <p class="foot-note">
     🎬 영상은 <b>Pip and Posy – Official Channel</b>의 공개 Full Episode만 모았고, 보드 안에서만 재생돼요(유튜브로 나가지 않아요!).<br>
     🃏 카드의 영어 표현은 대본을 그대로 옮긴 것이 아니라, 각 에피소드 <b>제목·주제에 맞춰 초1 눈높이로 새로 만든 “에피소드 주제 연계 표현”</b>이에요.<br>
     🃏 <b>② 카드 놀이</b>는 <b>🃏 5초 카드</b>(5초 뒤 자동으로 뒤집기) · <b>👆 눌러서 맞추기</b>(보기 3개 중 고르기) · <b>🎤 말해서 맞추기</b>(마이크로 영어로 말하기) 중 원하는 방법으로 답할 수 있어요.<br>
-    ⭐ 세 단계(① 시청 · ② 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.
+    ⭐ 세 단계(① 시청 · ② 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.<br>
+    🔁 <b>반복 학습</b>: 틀리거나 <b>다시 볼래요</b>를 누른 카드·문장은 라운드 끝에 <b>🔁 복습!</b> 카드로 한 번 더 나와요(카드당 최대 2번). 카드의 <b>마스터 도트</b>(●○○ → ●●●)가 채워질수록 표현이 튼튼해져요. 홈의 <b>복습 덱</b>에서 헷갈린 단어·문장을 모아 다시 풀 수 있어요(영→한 · 한→영).
   </p>
 </div>
 
@@ -421,11 +511,20 @@ button{font-family:inherit; color:inherit}
     <!-- ② cards -->
     <section class="step-body" id="stepCards">
       <div class="chips" id="modeChips"></div>
+      <div class="deck-bar" id="deckBar" hidden>
+        <span class="deck-bar-t">🔁 복습 방향</span>
+        <div class="deck-dir" role="tablist" aria-label="복습 방향">
+          <button class="deck-dir-btn on" type="button" role="tab" data-dir="en2ko" aria-selected="true">영→한</button>
+          <button class="deck-dir-btn" type="button" role="tab" data-dir="ko2en" aria-selected="false">한→영</button>
+        </div>
+      </div>
 
       <div class="cards-view" id="cardPlay">
         <div class="card-meta">
           <span class="card-count" id="cardCount">1 / 3</span>
-          <span class="card-note">에피소드 주제 연계 표현</span>
+          <span class="retry-badge" id="retryBadge" hidden>🔁 복습!</span>
+          <span class="mastery" id="masteryDots" aria-label="반복 학습 0/3"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="mastery-t" id="masteryText">반복 0/3</span></span>
+          <span class="card-note" id="cardNote">에피소드 주제 연계 표현</span>
         </div>
         <div class="timer" id="timer">
           <span class="timer-num" id="timerNum">5</span>
@@ -476,14 +575,25 @@ button{font-family:inherit; color:inherit}
           <button class="btn got" id="btnGot" hidden>👍 Got it! 알아요</button>
           <button class="btn again" id="btnAgain" hidden>🔁 다시 볼래요</button>
         </div>
+        <div class="controls soft-controls" id="softControls">
+          <button class="btn soft" id="btnSlow" type="button" aria-pressed="false">🐢 천천히</button>
+          <button class="btn soft" id="btnTwice" type="button">🔁 2번 연속 듣기</button>
+        </div>
       </div>
 
       <div class="cards-view done-view" id="cardDone" hidden>
         <div class="done-emoji" id="doneEmoji">🎉</div>
         <h3 id="doneTitle">단어 3장 완벽해요!</h3>
         <p id="doneSub">다음 카드에 도전해 볼까요?</p>
+        <div class="done-mastery" id="doneMastery" hidden></div>
         <button class="cta" id="btnNextMode">다음: 문장 도전 →</button>
         <button class="cta mint" id="btnGoReview">③ 다시 보기로 가기 →</button>
+        <div class="repeat-box" id="repeatBox" hidden>
+          <div class="repeat-label">🔁 반복해서 더 튼튼하게!</div>
+          <button class="rep-btn" id="btnRepeatAgain" type="button">🔁 한 번 더 반복하기</button>
+          <button class="rep-btn target" id="btnRetryMissed" type="button" hidden>🎯 헷갈린 카드만 다시</button>
+          <button class="rep-btn rev" id="btnReverseRound" type="button">🔄 뜻 보고 영어 맞추기</button>
+        </div>
       </div>
     </section>
 
@@ -1742,6 +1852,20 @@ function buildMeaningChoices(card, mode){
   }
   return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
 }
+function buildEnglishChoices(card, mode){
+  const correct = String(card.en);
+  const seen = {}; seen[correct] = 1;
+  const pool = [];
+  EPISODES.forEach(function(e){
+    e[mode].forEach(function(c){ if(c.en && !seen[c.en]) pool.push(String(c.en)); });
+  });
+  shuffle(pool);
+  const wrong = [];
+  for(let i = 0; i < pool.length && wrong.length < 2; i++){
+    if(!seen[pool[i]]){ seen[pool[i]] = 1; wrong.push(pool[i]); }
+  }
+  return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
+}
 function buildAnswerChoices(epIndex, qIdx){
   const card = EPISODES[epIndex].questions[qIdx];
   const c = splitAnswer(card.answer);
@@ -1770,8 +1894,16 @@ function buildAnswerChoices(epIndex, qIdx){
 const KEY = 'pip_posy_theater_v1';
 let state = loadState();
 function loadState(){
-  try{ const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if(!s || typeof s !== 'object') return {eps:{}}; if(!s.eps) s.eps = {}; return s; }
-  catch(e){ return {eps:{}}; }
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if(!s || typeof s !== 'object') return {eps:{}, mastery:{}, missed:{}, revCount:0};
+    if(!s.eps) s.eps = {};
+    if(!s.mastery || typeof s.mastery !== 'object') s.mastery = {};
+    if(!s.missed || typeof s.missed !== 'object') s.missed = {};
+    if(typeof s.revCount !== 'number') s.revCount = 0;
+    return s;
+  }
+  catch(e){ return {eps:{}, mastery:{}, missed:{}, revCount:0}; }
 }
 function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 function rec(id){
@@ -1783,11 +1915,45 @@ function rec(id){
 function isDone(id){ const r = state.eps[id]; return !!(r && r.w && r.c && r.r); }
 function allModes(id){ const m = (state.eps[id] || {}).modes || {}; return MODE_KEYS.every(k => !!m[k]); }
 
+/* ───── mastery & missed (반복 학습 기록) ───── */
+function kkey(it){ return EPISODES[it.epIndex].id + ':' + it.mode + ':' + it.idx; }
+function masteryOf(key){
+  const m = state.mastery ? state.mastery[key] : 0;
+  return (typeof m === 'number' && m > 0) ? Math.min(3, Math.floor(m)) : 0;
+}
+function bumpMastery(key, delta){
+  if(!state.mastery) state.mastery = {};
+  const v = Math.max(0, Math.min(3, masteryOf(key) + delta));
+  state.mastery[key] = v;
+  saveState();
+  return v;
+}
+function markMissedKey(key){ if(!state.missed) state.missed = {}; state.missed[key] = 1; saveState(); }
+function clearMissedKey(key){ if(state.missed && state.missed[key]){ delete state.missed[key]; saveState(); } }
+function cardsFromKeys(keys){
+  const out = [];
+  (keys || []).forEach(function(k){
+    const p = String(k).split(':');
+    if(p.length !== 3) return;
+    const mode = p[1], idx = parseInt(p[2], 10);
+    if(mode !== 'words' && mode !== 'sentences') return;
+    const ei = EPISODES.findIndex(function(e){ return e.id === p[0]; });
+    if(ei < 0 || !EPISODES[ei][mode] || !EPISODES[ei][mode][idx]) return;
+    out.push({epIndex: ei, mode: mode, idx: idx});
+  });
+  return out;
+}
+function missedCards(){ return cardsFromKeys(Object.keys(state.missed || {})); }
+
 /* ───── dom ───── */
 const $ = id => document.getElementById(id);
 const els = {
   doneCount:$('doneCount'), totalCount:$('totalCount'), starCount:$('starCount'), bar:$('bar'), barLabel:$('barLabel'),
   cntAll:$('cntAll'), cntTodo:$('cntTodo'), cntDone:$('cntDone'), grid:$('grid'),
+  reviewDeckBanner:$('reviewDeckBanner'), deckBannerTitle:$('deckBannerTitle'), deckBannerSub:$('deckBannerSub'), revCountBadge:$('revCountBadge'),
+  deckBar:$('deckBar'), retryBadge:$('retryBadge'), masteryDots:$('masteryDots'), masteryText:$('masteryText'), cardNote:$('cardNote'),
+  btnSlow:$('btnSlow'), btnTwice:$('btnTwice'), softControls:$('softControls'), doneMastery:$('doneMastery'), repeatBox:$('repeatBox'),
+  btnRepeatAgain:$('btnRepeatAgain'), btnRetryMissed:$('btnRetryMissed'), btnReverseRound:$('btnReverseRound'),
   modal:$('modal'), backdrop:$('backdrop'), mClose:$('mClose'), mEp:$('mEp'), mTitle:$('mTitle'), mSub:$('mSub'),
   stepVideo:$('stepVideo'), stepCards:$('stepCards'), stepReview:$('stepReview'),
   vFrame:$('vFrame'), rFrame:$('rFrame'), vLead:$('vLead'), btnWatched:$('btnWatched'), watchedNote:$('watchedNote'),
@@ -1857,15 +2023,32 @@ function pickVoice(){
   for(const re of prefers){ const v = list.find(v => re.test(v.name || '') || re.test(v.lang || '')); if(v) return v; }
   return list[0] || null;
 }
-function speak(text){
-  if(!speechOK || !text) return;
+let slowMode = !!state.slow;
+function speakRate(){ return slowMode ? 0.72 : 0.95; }
+function makeUtterance(text, rate){
+  const u = new window.SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate; u.pitch = 1.05; u.volume = 1;
+  const v = pickVoice(); if(v) u.voice = v;
+  return u;
+}
+function speakQueued(list){
+  if(!speechOK) return;
   try{
     window.speechSynthesis.cancel();
-    const u = new window.SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.82; u.pitch = 1.05; u.volume = 1;
-    const v = pickVoice(); if(v) u.voice = v;
-    window.speechSynthesis.speak(u);
+    list.forEach(function(it){
+      if(!it || !it.text) return;
+      window.speechSynthesis.speak(makeUtterance(it.text, it.rate));
+    });
   }catch(e){}
+}
+function speak(text, rate){
+  if(!speechOK || !text) return;
+  speakQueued([{text: text, rate: (typeof rate === 'number') ? rate : speakRate()}]);
+}
+function speakTwice(text){
+  if(!speechOK || !text) return;
+  const r = speakRate();
+  speakQueued([{text: text, rate: r}, {text: text, rate: r}]);
 }
 function stopSpeech(){ try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){} }
 
@@ -1908,6 +2091,11 @@ function updateHeader(){
 }
 
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function epMissedCount(epId){
+  let n = 0;
+  Object.keys(state.missed || {}).forEach(function(k){ if(k.indexOf(epId + ':') === 0) n++; });
+  return n;
+}
 
 function renderGrid(){
   const html = [];
@@ -1922,6 +2110,7 @@ function renderGrid(){
           '<img src="https://i.ytimg.com/vi/' + ep.id + '/hq720.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg\'">' +
           '<span class="epnum">▶ EP ' + pad2(i+1) + '</span>' +
           '<span class="starbadge">⭐</span>' +
+          (epMissedCount(ep.id) ? '<span class="missbadge" title="복습할 카드">🔁 ' + epMissedCount(ep.id) + '</span>' : '') +
         '</div>' +
         '<div class="titles">' +
           '<div class="en">' + escapeHtml(ep.en) + '</div>' +
@@ -1984,7 +2173,12 @@ function clearFrame(f){
 }
 
 function openEpisode(i){
-  cur = { ep: EPISODES[i], index: i, epIndex: i, step: null, mode: null, idx: 0, flipped: false, answered: false, answer: prefAnswer(), starGiven: false };
+  cur = { kind: 'ep', ep: EPISODES[i], index: i, epIndex: i, step: null, mode: null, idx: 0, flipped: false, answered: false, answer: prefAnswer(), dir: 'en2ko',
+         items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false, starGiven: false };
+  els.modal.classList.remove('deck');
+  els.deckBar.hidden = true;
+  els.modeChips.style.display = '';
+  els.cardNote.textContent = '에피소드 주제 연계 표현';
   els.mEp.textContent = 'EP ' + pad2(i + 1);
   els.mTitle.textContent = cur.ep.en;
   els.mSub.textContent = cur.ep.ko;
@@ -2001,17 +2195,20 @@ function openEpisode(i){
 function closeModal(){
   clearTimer(); stopSpeech(); stopRecognition(true);
   clearFrame(els.vFrame); clearFrame(els.rFrame);
-  els.modal.classList.remove('open');
+  els.modal.classList.remove('open', 'deck');
   els.modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('locked');
+  els.deckBar.hidden = true;
+  els.modeChips.style.display = '';
   cur = null;
+  updateDeckBanner();
 }
 els.mClose.addEventListener('click', closeModal);
 els.backdrop.addEventListener('click', closeModal);
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && cur) closeModal(); });
 
 function updateStepTabs(){
-  if(!cur) return;
+  if(!cur || cur.kind === 'deck' || !cur.ep) return;
   const r = state.eps[cur.ep.id] || {};
   stepTabs.forEach(function(t){
     const s = t.getAttribute('data-step');
@@ -2059,6 +2256,9 @@ els.btnWatched.addEventListener('click', function(){
 
 /* ───── ② cards ───── */
 function enterCards(){
+  els.deckBar.hidden = true;
+  els.modeChips.style.display = '';
+  els.cardNote.textContent = '에피소드 주제 연계 표현';
   renderChips();
   let m = cur.mode;
   if(!m){
@@ -2080,20 +2280,29 @@ function renderChips(){
 }
 els.modeChips.addEventListener('click', function(e){
   const c = e.target.closest ? e.target.closest('.chip') : null;
-  if(!c || !cur) return;
+  if(!c || !cur || cur.kind === 'deck') return;
   selectMode(c.getAttribute('data-mode'));
 });
 
 function selectMode(key){
   if(!cur) return;
   stopRecognition(true);
-  cur.mode = key; cur.idx = 0; cur.flipped = false; cur.answered = false;
+  cur.mode = key;
   renderChips();
-  els.cardDone.hidden = true;
-  els.cardPlay.style.display = 'flex';
-  showCard();
+  startModeRound(key, {shuffle: false, dir: 'en2ko'});
 }
 
+/* ── 라운드 큐(자동 다시 풀기 · 반복 라운드) ── */
+function curItem(){ return (cur && cur.items) ? (cur.items[cur.pos] || null) : null; }
+function currentCard(){
+  const it = curItem();
+  return it ? EPISODES[it.epIndex][it.mode][it.idx] : null;
+}
+function currentModeMeta(){
+  const it = curItem();
+  const k = it ? it.mode : (cur ? cur.mode : 'words');
+  return MODES.find(function(m){ return m.key === k; }) || MODES[0];
+}
 function sizeClass(text){
   const len = (text || '').length;
   if(len > 44) return 'xs';
@@ -2102,16 +2311,52 @@ function sizeClass(text){
 }
 function koSizeClass(text){ return (text || '').length > 14 ? 'long' : ''; }
 
-function currentCard(){
-  return cur.ep[cur.mode][cur.idx];
+function startModeRound(modeKey, opts){
+  opts = opts || {};
+  const full = cur.ep[modeKey].map(function(_, i){ return {epIndex: cur.epIndex, mode: modeKey, idx: i}; });
+  const cards = (opts.subset && opts.subset.length) ? opts.subset : full;
+  cur.mode = modeKey;
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || 'en2ko'});
 }
-function currentModeMeta(){
-  return MODES.find(function(m){ return m.key === cur.mode; });
+function startDeckRound(cards, opts){
+  opts = opts || {};
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || cur.dir || 'en2ko'});
+}
+function startRound(cards, opts){
+  if(!cur) return;
+  opts = opts || {};
+  const list = cards.slice();
+  if(opts.shuffle) shuffle(list);
+  cur.dir = (opts.dir === 'ko2en') ? 'ko2en' : 'en2ko';
+  cur.roundCards = list.slice();
+  cur.items = list.map(function(c){ return {epIndex: c.epIndex, mode: c.mode, idx: c.idx, retry: false}; });
+  cur.baseTotal = cur.items.length;
+  cur.pos = 0;
+  cur.retryAdded = {};
+  cur.missedRound = {};
+  cur.firstTry = true;
+  cur.succeeded = false;
+  els.cardDone.hidden = true;
+  els.cardPlay.style.display = 'flex';
+  renderDeckBar();
+  showItem();
+}
+function showItem(){
+  const it = curItem();
+  if(!it) return;
+  cur.idx = it.idx;
+  cur.epIndex = it.epIndex;
+  cur.mode = it.mode;
+  cur.firstTry = true;
+  cur.succeeded = false;
+  showCard();
 }
 
 /* ── answer method: 🃏 5초 카드 · 👆 눌러서 맞추기 · 🎤 말해서 맞추기 ── */
 function renderAnswerSwitch(){
   if(!cur) return;
+  const it = curItem();
+  const ko2en = cur.dir === 'ko2en' && it && it.mode !== 'questions';
   answerBtns.forEach(function(b){
     const on = b.getAttribute('data-am') === cur.answer;
     b.classList.toggle('on', on);
@@ -2120,19 +2365,26 @@ function renderAnswerSwitch(){
   els.quizPanel.hidden = cur.answer !== 'tap';
   els.micPanel.hidden = cur.answer !== 'mic';
   els.cardPlay.setAttribute('data-answer', cur.answer);
-  els.flipTip.textContent = cur.answer === 'card' ? '5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!'
-    : cur.answer === 'tap' ? '아래에서 맞는 답을 골라 봐요!' : '🎤를 누르고 영어로 말해 봐요!';
+  els.flipTip.textContent = cur.answer === 'card'
+    ? (ko2en ? '5초 뒤 영어가 보여요 · 탭해도 돼요!' : '5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!')
+    : cur.answer === 'tap' ? (ko2en ? '아래에서 맞는 영어를 골라 봐요!' : '아래에서 맞는 답을 골라 봐요!')
+    : '🎤를 누르고 영어로 말해 봐요!';
   els.flip.setAttribute('aria-label', cur.answer === 'card' ? '카드를 눌러 정답 보기' : '카드 앞면');
 }
 
 function renderControls(){
   if(!cur) return;
+  const it = curItem();
   const classic = cur.answer === 'card';
   const back = classic && cur.flipped;
+  const trackable = !!it && it.mode !== 'questions';
   els.btnListen.hidden = back;
   els.btnReveal.hidden = !classic || back;
   els.btnGot.hidden = !back;
   els.btnAgain.hidden = !back;
+  els.btnSlow.hidden = !trackable;
+  els.btnTwice.hidden = !trackable;
+  if(els.softControls) els.softControls.hidden = !trackable;
 }
 
 function setAnswerMode(m){
@@ -2155,28 +2407,73 @@ function pauseTimerForAnswer(){
   els.timer.classList.remove('answered');
 }
 
+function dotsHtml(n){
+  let s = '';
+  for(let i = 0; i < 3; i++) s += '<i class="dot' + (i < n ? ' on' : '') + '"></i>';
+  return s;
+}
+function renderCardCount(){
+  const it = curItem(); if(!it) return;
+  if(it.retry){
+    els.cardCount.textContent = (cur.pos + 1) + ' / ' + cur.items.length;
+  } else {
+    let basePos = 0;
+    for(let k = 0; k <= cur.pos; k++) if(!cur.items[k].retry) basePos++;
+    els.cardCount.textContent = basePos + ' / ' + cur.baseTotal;
+  }
+}
+function renderRetryBadge(){
+  const it = curItem();
+  const on = !!(it && it.retry);
+  els.retryBadge.hidden = !on;
+  els.retryBadge.classList.remove('retry-anim');
+  if(on){ void els.retryBadge.offsetWidth; els.retryBadge.classList.add('retry-anim'); }
+}
+function renderMastery(){
+  const it = curItem();
+  if(!it || it.mode === 'questions'){
+    els.masteryDots.hidden = true;
+    els.masteryDots.removeAttribute('data-mastery');
+    return;
+  }
+  els.masteryDots.hidden = false;
+  const n = masteryOf(kkey(it));
+  const dotWrap = els.masteryDots.querySelector('.dots');
+  if(dotWrap) dotWrap.innerHTML = dotsHtml(n);
+  els.masteryText.textContent = '반복 ' + n + '/3';
+  els.masteryDots.setAttribute('aria-label', '반복 학습 ' + n + '/3');
+  els.masteryDots.setAttribute('data-mastery', String(n));
+  els.masteryDots.classList.toggle('full', n >= 3);
+  els.masteryDots.classList.remove('bump');
+  if(n > 0){ void els.masteryDots.offsetWidth; els.masteryDots.classList.add('bump'); }
+}
+
 function showCard(){
   const meta = currentModeMeta();
   const card = currentCard();
-  if(!card) return;
+  const it = curItem();
+  if(!card || !it) return;
   stopRecognition(true);
   cur.flipped = false;
   cur.answered = false;
+  const ko2en = cur.dir === 'ko2en' && it.mode !== 'questions';
   els.flip.classList.remove('flipped');
-  els.kickerFront.textContent = meta.label;
-  els.frontWord.textContent = card.en;
-  els.frontWord.className = 'word ' + sizeClass(card.en);
-  els.kickerBack.textContent = meta.back;
-  els.backMain.textContent = card.ko;
-  els.backMain.className = 'backMain ' + koSizeClass(card.ko);
-  if(cur.mode === 'questions'){
+  els.kickerFront.textContent = ko2en ? '뜻' : meta.label;
+  els.frontWord.textContent = ko2en ? card.ko : card.en;
+  els.frontWord.className = 'word ' + sizeClass(ko2en ? card.ko : card.en);
+  els.kickerBack.textContent = ko2en ? '영어' : meta.back;
+  els.backMain.textContent = ko2en ? card.en : card.ko;
+  els.backMain.className = 'backMain ' + (ko2en ? ((card.en || '').length > 18 ? 'long' : '') : koSizeClass(card.ko));
+  if(it.mode === 'questions'){
     els.backHint.hidden = true; els.backHint.textContent = '';
     els.ansWrap.hidden = false; els.ansText.textContent = card.answer || '';
   } else {
     els.backHint.hidden = false; els.backHint.textContent = card.hint || '';
     els.ansWrap.hidden = true; els.ansText.textContent = '';
   }
-  els.cardCount.textContent = (cur.idx + 1) + ' / ' + cur.ep[cur.mode].length;
+  renderCardCount();
+  renderRetryBadge();
+  renderMastery();
   els.timerFill.classList.remove('done');
   els.timer.classList.remove('paused', 'answered');
   renderAnswerSwitch();
@@ -2190,7 +2487,7 @@ function showCard(){
     startTimer();
   }
   renderControls();
-  speak(card.en);
+  if(!ko2en) speak(card.en);
 }
 
 function startTimer(){
@@ -2221,6 +2518,8 @@ function flipCard(){
   els.timer.classList.remove('paused', 'answered');
   renderControls();
   SFX.flip();
+  const it = curItem();
+  if(it && it.mode !== 'questions' && cur.dir === 'ko2en') speak(currentCard().en);
 }
 
 function markAnswered(){
@@ -2240,29 +2539,40 @@ function markAnswered(){
 /* ── 👆 눌러서 맞추기 (3지선다) ── */
 function renderQuiz(){
   const card = currentCard();
+  const it = curItem(); if(!card || !it) return;
+  const ko2en = cur.dir === 'ko2en' && it.mode !== 'questions';
   els.quizMsg.className = 'quiz-msg';
-  els.quizMsg.textContent = cur.mode === 'questions' ? '맞는 대답을 골라 봐요!' : '맞는 뜻을 골라 봐요!';
+  els.quizMsg.textContent = it.mode === 'questions' ? '맞는 대답을 골라 봐요!'
+    : ko2en ? '맞는 영어를 골라 봐요!' : '맞는 뜻을 골라 봐요!';
   els.btnQuizNext.hidden = true;
-  if(cur.mode === 'questions'){
-    const opts = buildAnswerChoices(cur.epIndex, cur.idx);
+  if(it.mode === 'questions'){
+    const opts = buildAnswerChoices(it.epIndex, it.idx);
     els.quizOpts.innerHTML = opts.map(function(o, i){
       return '<button class="opt" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' +
         '<span class="opt-en">' + escapeHtml(o.en) + '</span>' +
         (o.ko ? '<small>' + escapeHtml(o.ko) + '</small>' : '') + '</button>';
     }).join('');
-  } else {
-    const opts = buildMeaningChoices(card, cur.mode);
+  } else if(ko2en){
+    const opts = buildEnglishChoices(card, it.mode);
     els.quizOpts.innerHTML = opts.map(function(o, i){
-      return '<button class="opt" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+      const lg = o.text.length > 22 ? ' long' : '';
+      return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+    }).join('');
+  } else {
+    const opts = buildMeaningChoices(card, it.mode);
+    els.quizOpts.innerHTML = opts.map(function(o, i){
+      const lg = o.text.length > 22 ? ' long' : '';
+      return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
     }).join('');
   }
 }
 
 function nextStepLabel(){
-  const list = cur.ep[cur.mode];
-  if(cur.idx < list.length - 1) return '다음 카드 →';
-  if(cur.mode === 'words') return '다음: 문장 도전 →';
-  if(cur.mode === 'sentences') return '다음: 질문 도전 →';
+  const it = curItem(); if(!it) return '다음 카드 →';
+  if(cur.pos < cur.items.length - 1) return '다음 카드 →';
+  if(cur.kind === 'deck') return '복습 완료! 🎉';
+  if(it.mode === 'words') return '다음: 문장 도전 →';
+  if(it.mode === 'sentences') return '다음: 질문 도전 →';
   return '카드 완료! 🎉';
 }
 function scrollIntoViewSoft(el){
@@ -2271,9 +2581,47 @@ function scrollIntoViewSoft(el){
 
 function nextCardAfterAnswer(){
   if(!cur) return;
-  const list = cur.ep[cur.mode];
-  if(cur.idx < list.length - 1){ cur.idx++; showCard(); }
+  if(cur.pos < cur.items.length - 1){ cur.pos++; showItem(); }
   else finishMode();
+}
+
+/* ── 🔁 자동 다시 풀기(requeue) + 마스터리 ── */
+function requeueCurrent(){
+  const it = curItem();
+  if(!cur || !it || it.mode === 'questions') return false;
+  const key = kkey(it);
+  const used = cur.retryAdded[key] || 0;
+  if(used >= 2) return false;             // 카드당 최대 2번까지 추가 복습
+  cur.retryAdded[key] = used + 1;
+  cur.items.push({epIndex: it.epIndex, mode: it.mode, idx: it.idx, retry: true});
+  return true;
+}
+function noteMiss(){
+  if(!cur) return;
+  const it = curItem(); if(!it || it.mode === 'questions') return;
+  const key = kkey(it);
+  cur.missedRound[key] = true;
+  if(cur.firstTry){
+    cur.firstTry = false;
+    bumpMastery(key, -1);
+    markMissedKey(key);
+    requeueCurrent();
+    renderMastery();
+    updateDeckBanner();
+  }
+}
+function cardSuccess(){
+  if(!cur || cur.succeeded) return;
+  const it = curItem(); if(!it) return;
+  cur.succeeded = true;
+  if(it.mode === 'questions') return;
+  const key = kkey(it);
+  if(cur.firstTry){
+    bumpMastery(key, 1);
+    clearMissedKey(key);
+  }
+  renderMastery();
+  updateDeckBanner();
 }
 
 els.quizOpts.addEventListener('click', function(e){
@@ -2287,6 +2635,8 @@ els.quizOpts.addEventListener('click', function(e){
     els.quizMsg.textContent = '정답이에요! 🎉';
     SFX.good(); confetti(40);
     markAnswered();
+    cardSuccess();
+    if(cur.dir === 'ko2en') speak(currentCard().en);
     els.btnQuizNext.textContent = nextStepLabel();
     els.btnQuizNext.hidden = false;
     scrollIntoViewSoft(els.btnQuizNext);
@@ -2299,6 +2649,7 @@ els.quizOpts.addEventListener('click', function(e){
     els.quizMsg.className = 'quiz-msg bad';
     els.quizMsg.textContent = '아쉬워요! 다시 골라 볼까요?';
     SFX.oops();
+    noteMiss();
   }
 });
 els.quizOpts.addEventListener('animationend', function(e){
@@ -2328,11 +2679,13 @@ function renderMic(){
   els.btnMicNext.hidden = true;
   els.btnMic.classList.remove('listening');
   els.btnMic.setAttribute('aria-pressed', 'false');
+  const it = curItem();
+  const ko2en = cur.dir === 'ko2en' && it && it.mode !== 'questions';
   if(SR){
     els.btnMic.disabled = false;
     els.micBtnText.textContent = '누르고 말해 보세요';
     els.micFallback.hidden = true;
-    els.micMsg.textContent = '🎤를 누르고 이 카드의 영어를 말해 봐요!';
+    els.micMsg.textContent = ko2en ? '🎤를 누르고 이 뜻의 영어를 말해 봐요!' : '🎤를 누르고 이 카드의 영어를 말해 봐요!';
   } else {
     els.btnMic.disabled = true;
     els.micBtnText.textContent = '마이크를 쓸 수 없어요';
@@ -2388,7 +2741,8 @@ function handleMicError(code){
 function evaluateSpeech(alts){
   if(!cur) return;
   const card = currentCard();
-  const mode = cur.mode;
+  const it = curItem(); if(!it) return;
+  const mode = it.mode;
   let ok = false, keyHit = false;
   if(mode === 'words') ok = wordSpeechMatch(card, alts);
   else if(mode === 'sentences') ok = sentenceSpeechMatch(card, alts);
@@ -2400,6 +2754,8 @@ function evaluateSpeech(alts){
     setMicMsg('ok', praise);
     SFX.good(); confetti(40);
     markAnswered();
+    cardSuccess();
+    if(cur.dir === 'ko2en') speak(card.en);
     els.btnMic.disabled = true;
     els.micBtnText.textContent = '잘했어요! 👏';
     els.btnMicNext.textContent = nextStepLabel();
@@ -2408,6 +2764,7 @@ function evaluateSpeech(alts){
   } else {
     setMicMsg('bad', '거의 다 왔어요! 🔊 다시 듣고 말해 볼까요?');
     SFX.oops();
+    noteMiss();
   }
 }
 
@@ -2503,34 +2860,107 @@ els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key 
 els.btnReveal.addEventListener('click', function(){ if(cur && cur.answer === 'card') flipCard(); });
 els.btnListen.addEventListener('click', function(){ if(cur){ stopRecognition(true); speak(currentCard().en); } });
 
+/* ── 🐢 천천히 토글 · 🔁 2번 연속 듣기 ── */
+function renderSlowBtn(){
+  els.btnSlow.classList.toggle('on', slowMode);
+  els.btnSlow.setAttribute('aria-pressed', slowMode ? 'true' : 'false');
+  els.btnSlow.textContent = slowMode ? '🐢 천천히 ✓' : '🐢 천천히';
+}
+els.btnSlow.addEventListener('click', function(){
+  if(!cur) return;
+  slowMode = !slowMode;
+  state.slow = !!slowMode; saveState();
+  renderSlowBtn();
+  stopRecognition(true);
+  if(slowMode) speak(currentCard().en, 0.72);
+});
+els.btnTwice.addEventListener('click', function(){
+  if(!cur) return;
+  stopRecognition(true);
+  speakTwice(currentCard().en);
+});
+
 els.btnGot.addEventListener('click', function(){
   if(!cur) return;
   SFX.good();
+  cardSuccess();
   nextCardAfterAnswer();
 });
 els.btnAgain.addEventListener('click', function(){
   if(!cur) return;
+  noteMiss();   // 다시 볼래요 → 이번 라운드 끝에 🔁 복습! 카드로 한 번 더 나와요
   showCard();   // back to front, timer + voice restart
 });
 
+function renderDoneMastery(){
+  const it = curItem();
+  if(!it || it.mode === 'questions'){ els.doneMastery.hidden = true; els.doneMastery.innerHTML = ''; return; }
+  const items = cur.items.filter(function(x){ return !x.retry; });
+  let total = 0;
+  const pills = items.map(function(x){
+    const v = masteryOf(kkey(x));
+    total += v;
+    return '<span class="dm-pill"><span class="dots">' + dotsHtml(v) + '</span></span>';
+  }).join('');
+  els.doneMastery.hidden = false;
+  els.doneMastery.innerHTML = '<span class="dm-label">반복 학습</span>' + pills + '<span class="dm-label">' + total + '/' + (items.length * 3) + '</span>';
+}
+
 function finishMode(){
   clearTimer(); stopSpeech(); stopRecognition(true);
-  const r = rec(cur.ep.id);
-  r.modes[cur.mode] = true;
-  renderChips();
-  const doneAll = allModes(cur.ep.id);
-  let newCardStage = false;
-  if(doneAll && !r.c){ r.c = true; newCardStage = true; }
-  saveState();
-  updateAll();
-
+  if(!cur) return;
+  const it = curItem(); if(!it) return;
+  const modeKey = it.mode;
+  const isDeck = cur.kind === 'deck';
   const meta = currentModeMeta();
-  const n = cur.ep[cur.mode].length;
+  const n = cur.baseTotal;
+  let doneAll = false;
+
+  if(isDeck){
+    state.revCount = (state.revCount || 0) + 1;
+    saveState();
+    updateAll();
+    updateDeckBanner();
+  } else {
+    const r = rec(cur.ep.id);
+    const fullSet = n === cur.ep[modeKey].length;
+    if(fullSet) r.modes[modeKey] = true;
+    renderChips();
+    doneAll = allModes(cur.ep.id);
+    if(doneAll && !r.c) r.c = true;
+    saveState();
+    updateAll();
+  }
+
   els.cardPlay.style.display = 'none';
   els.cardDone.hidden = false;
   els.btnNextMode.hidden = true; els.btnGoReview.hidden = true;
+  els.btnGoReview.textContent = '③ 다시 보기로 가기 →';
 
-  if(doneAll){
+  const canRepeat = modeKey !== 'questions';
+  const missedKeys = Object.keys(cur.missedRound || {});
+  els.repeatBox.hidden = !canRepeat;
+  if(canRepeat){
+    els.btnRepeatAgain.textContent = isDeck ? '🔁 한 번 더 복습하기' : '🔁 한 번 더 반복하기';
+    els.btnRetryMissed.hidden = missedKeys.length === 0;
+    els.btnRetryMissed.textContent = '🎯 헷갈린 카드만 다시 (' + missedKeys.length + '장)';
+    els.btnReverseRound.textContent = cur.dir === 'ko2en' ? '↩️ 영어 보고 뜻 맞추기' : '🔄 뜻 보고 영어 맞추기';
+    els.btnReverseRound.classList.toggle('on', cur.dir === 'ko2en');
+    renderDoneMastery();
+  } else {
+    els.doneMastery.hidden = true;
+    els.doneMastery.innerHTML = '';
+  }
+
+  if(isDeck){
+    els.doneEmoji.textContent = '⭐';
+    els.doneTitle.textContent = '복습 완료! ⭐';
+    els.doneSub.textContent = '복습 ' + state.revCount + '번째 완료! 단어·문장이 더 튼튼해졌어요.';
+    els.btnGoReview.textContent = '홈으로 돌아가기 →';
+    els.btnGoReview.hidden = false;
+    SFX.fanfare(); confetti(60);
+    updateStepTabs();
+  } else if(doneAll){
     els.doneEmoji.textContent = '🏆';
     els.doneTitle.textContent = '카드 완료! 모든 카드를 알아요!';
     els.doneSub.textContent = '이제 ③ 다시 보기로 가서 한 번 더 들어 봐요!';
@@ -2538,9 +2968,9 @@ function finishMode(){
     SFX.fanfare(); confetti(70);
     updateStepTabs();
   } else {
-    const next = MODES[MODE_KEYS.indexOf(cur.mode) + 1] || MODES[0];
+    const next = MODES[MODE_KEYS.indexOf(modeKey) + 1] || MODES[0];
     els.doneEmoji.textContent = '🎉';
-    els.doneTitle.textContent = meta.label + ' ' + n + '장 완벽해요!';
+    els.doneTitle.textContent = (cur.dir === 'ko2en' ? '뜻 보고 영어 ' + n + '장 완벽해요!' : meta.label + ' ' + n + '장 완벽해요!');
     els.doneSub.textContent = '다음은 ' + next.label + '에 도전해 볼까요?';
     els.btnNextMode.textContent = '다음: ' + next.label + ' 도전 →';
     els.btnNextMode.hidden = false;
@@ -2554,8 +2984,112 @@ els.btnNextMode.addEventListener('click', function(){
 });
 els.btnGoReview.addEventListener('click', function(){
   if(!cur) return;
+  if(cur.kind === 'deck'){ closeModal(); return; }
   if(!allModes(cur.ep.id)) selectMode(cur.mode);
   else setStep('review');
+});
+els.btnRepeatAgain.addEventListener('click', function(){
+  if(!cur) return;
+  if(cur.kind === 'deck') startDeckRound(cur.roundCards, {shuffle: true, dir: cur.dir});
+  else startModeRound(cur.mode, {subset: cur.roundCards, shuffle: true, dir: cur.dir});
+});
+els.btnRetryMissed.addEventListener('click', function(){
+  if(!cur) return;
+  const cards = cardsFromKeys(Object.keys(cur.missedRound || {}));
+  if(!cards.length) return;
+  if(cur.kind === 'deck') startDeckRound(cards, {shuffle: true, dir: cur.dir});
+  else startModeRound(cur.mode, {subset: cards, shuffle: true, dir: cur.dir});
+});
+els.btnReverseRound.addEventListener('click', function(){
+  if(!cur) return;
+  const nd = cur.dir === 'ko2en' ? 'en2ko' : 'ko2en';
+  if(cur.kind === 'deck') startDeckRound(cur.roundCards, {shuffle: true, dir: nd});
+  else startModeRound(cur.mode, {subset: cur.roundCards, shuffle: true, dir: nd});
+});
+
+/* ───── 🔁 복습 덱 (홈) ───── */
+function pickRandomReviewCards(n){
+  const touched = EPISODES.filter(function(e){
+    const r = state.eps[e.id];
+    return r && (r.w || r.c || r.r || (r.modes && Object.keys(r.modes).length));
+  });
+  const src = touched.length ? touched : EPISODES.slice(0, 3);
+  const pool = [];
+  src.forEach(function(e){
+    const ei = EPISODES.indexOf(e);
+    ['words', 'sentences'].forEach(function(mode){
+      e[mode].forEach(function(_, idx){ pool.push({epIndex: ei, mode: mode, idx: idx}); });
+    });
+  });
+  shuffle(pool);
+  return pool.slice(0, Math.min(n || 5, pool.length));
+}
+function updateDeckBanner(){
+  if(!els.reviewDeckBanner) return;
+  const miss = missedCards();
+  const has = miss.length > 0;
+  els.reviewDeckBanner.classList.toggle('has-missed', has);
+  els.deckBannerTitle.textContent = has ? ('🔁 복습할 단어·문장 ' + miss.length + '개') : '🎲 랜덤 복습 5개';
+  els.deckBannerSub.textContent = has ? '헷갈린 카드를 다시 풀어 봐요!' : '단어·문장을 골고루 다시 들어 봐요!';
+  const rc = state.revCount || 0;
+  els.revCountBadge.hidden = rc <= 0;
+  els.revCountBadge.textContent = '복습 완료 ⭐ ' + rc + '번';
+  els.reviewDeckBanner.setAttribute('data-missed', String(miss.length));
+  els.reviewDeckBanner.setAttribute('aria-label', els.deckBannerTitle.textContent + ' · ' + els.deckBannerSub.textContent);
+}
+function renderDeckBar(){
+  if(!cur) return;
+  const isDeck = cur.kind === 'deck';
+  els.deckBar.hidden = !isDeck;
+  if(!isDeck) return;
+  Array.prototype.forEach.call(els.deckBar.querySelectorAll('.deck-dir-btn'), function(b){
+    const on = b.getAttribute('data-dir') === cur.dir;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function openDeck(){
+  if(cur) return;
+  const miss = missedCards();
+  let cards, title, sub;
+  if(miss.length){
+    cards = shuffle(miss.slice());
+    title = '헷갈린 카드 ' + cards.length + '장';
+    sub = '다시 한 번 꼭 풀어 봐요!';
+  } else {
+    cards = pickRandomReviewCards(5);
+    title = '랜덤 복습 ' + cards.length + '장';
+    sub = '단어·문장을 골고루 다시 들어 봐요!';
+  }
+  if(!cards.length) return;
+  cur = { kind: 'deck', step: 'cards', dir: 'en2ko', answer: prefAnswer(), mode: null,
+          items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false };
+  els.modal.classList.add('open', 'deck');
+  els.modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  els.mEp.textContent = '🔁 복습 덱';
+  els.mTitle.textContent = title;
+  els.mSub.textContent = sub;
+  els.stepVideo.classList.remove('active');
+  els.stepReview.classList.remove('active');
+  els.stepCards.classList.add('active');
+  clearFrame(els.vFrame); clearFrame(els.rFrame);
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  els.deckBar.hidden = false;
+  els.modeChips.style.display = 'none';
+  els.modeChips.innerHTML = '';
+  els.cardNote.textContent = '🔁 복습 덱';
+  updateStepTabs();
+  startDeckRound(cards, {shuffle: false, dir: 'en2ko'});
+}
+els.reviewDeckBanner.addEventListener('click', openDeck);
+els.deckBar.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('.deck-dir-btn') : null;
+  if(!b || !cur || cur.kind !== 'deck') return;
+  const dir = b.getAttribute('data-dir');
+  if(cur.dir === dir) return;
+  stopRecognition(true); stopSpeech(); clearTimer();
+  startDeckRound(cur.roundCards, {shuffle: false, dir: dir});
 });
 
 /* ───── ③ review ───── */
@@ -2627,9 +3161,11 @@ function updateAll(){
   updateHeader();
   renderGrid();
   updateStepTabs();
+  updateDeckBanner();
 }
 
 /* ───── init ───── */
+renderSlowBtn();
 updateAll();
 })();
 </script>
