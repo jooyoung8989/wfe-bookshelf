@@ -266,6 +266,85 @@ button{font-family:inherit; color:inherit}
 .rd-text{font-size:clamp(20px,2.4vw,26px); text-align:center}
 .rd-sub{font-size:16px; color:#5C6C7C; text-align:center; margin:0}
 
+/* answer switch · quiz · mic */
+.answer-switch{display:flex; gap:8px; width:100%; max-width:620px; flex:0 0 auto}
+.am{
+  flex:1; min-width:0; min-height:58px; border-radius:18px; border:2px solid #FFE1C7; background:#fff;
+  font-size:clamp(15px,1.9vw,19px); color:#6B7A89; cursor:pointer; padding:5px 4px;
+  display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; line-height:1.1;
+  transition:transform .08s, background .2s, box-shadow .2s;
+}
+.am .am-e{font-size:21px; line-height:1}
+.am:active{transform:scale(.97)}
+.am.on{font-size:clamp(16px,2vw,20px)}
+.am.on[data-am="card"]{background:#EAF6FF; border-color:#93CFF7; color:#14567E; box-shadow:0 4px 0 #BFE3FB}
+.am.on[data-am="tap"]{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; color:#5A3B00; box-shadow:0 4px 0 #C88400}
+.am.on[data-am="mic"]{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+@media(max-width:600px){
+  .am{flex-direction:column; gap:1px; min-height:62px; font-size:13.5px; padding:5px 2px; border-radius:15px}
+  .am .am-e{font-size:20px}
+  .am.on{font-size:14px}
+}
+.cards-view:not([data-answer="card"]) .flip{cursor:default}
+.cards-view:not([data-answer="card"]) .flip-tip{display:none}
+.cards-view:not([data-answer="card"]) .face{padding:10px 14px; gap:6px}
+.cards-view[data-answer="tap"] .flip, .cards-view[data-answer="mic"] .flip{height:clamp(110px, 16vh, 210px)}
+.timer.paused .timer-num{color:#8496A8; border-color:#D7E1EA; background:#F5F8FB}
+.timer.paused .timer-fill{opacity:.4}
+.timer.answered .timer-num{color:#178A5C; border-color:#7FDDBA}
+.quiz, .mic{width:100%; max-width:620px; display:flex; flex-direction:column; gap:10px; flex:0 0 auto}
+.quiz-msg, .mic-msg{
+  min-height:42px; text-align:center; font-size:clamp(17px,2.1vw,21px); color:#4E6173;
+  background:#fff; border:2px dashed #FFE1C7; border-radius:14px; padding:6px 12px; line-height:1.25;
+  display:flex; align-items:center; justify-content:center;
+}
+.quiz-msg.ok, .mic-msg.ok{color:#178A5C; border-color:#7FDDBA; border-style:solid; background:#E6FAF1}
+.quiz-msg.bad, .mic-msg.bad{color:#C24A2B; border-color:#FFC2A8; border-style:solid; background:#FFF1EC}
+.quiz-opts{display:flex; flex-direction:column; gap:10px}
+.opt{
+  width:100%; min-height:64px; border-radius:20px; border:3px solid #B9E0FF; background:#fff;
+  font-size:clamp(20px,2.4vw,24px); line-height:1.18; padding:10px 14px; cursor:pointer; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  box-shadow:0 4px 0 #D6ECFF; overflow-wrap:anywhere;
+  transition:transform .08s, background .2s, border-color .2s;
+}
+.opt small{font-size:.72em; color:#6B7A89; display:block; line-height:1.2}
+.opt .opt-en{display:block}
+.opt:active{transform:translateY(2px); box-shadow:0 2px 0 #D6ECFF}
+.opt.ok{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+.opt.ok small{color:#E3FFF5}
+.opt.bad{background:#FFF1EC; border-color:#FFB39A; color:#B8442A; opacity:.72}
+.opt.bad small{color:#C97B66}
+.opt:disabled{cursor:default}
+.opt.shake{animation:shakeX .42s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}36%{transform:translateX(7px)}54%{transform:translateX(-5px)}72%{transform:translateX(3px)}}
+.cta.next-card{min-height:64px; font-size:clamp(20px,2.4vw,25px)}
+.mic-btn{
+  position:relative; width:100%; min-height:76px; border-radius:24px; border:none; cursor:pointer;
+  background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); color:#fff; font-size:clamp(19px,2.4vw,24px);
+  box-shadow:0 7px 0 #1D8A63; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:8px 12px; line-height:1.15; transition:transform .08s, box-shadow .08s;
+}
+.mic-btn .mic-ic{font-size:30px; line-height:1; flex:0 0 auto}
+.mic-btn:active{transform:translateY(3px); box-shadow:0 4px 0 #1D8A63}
+.mic-btn[disabled]{background:linear-gradient(180deg,#C9D5DF 0%, #AEBDCA 100%); box-shadow:0 4px 0 #8FA2B2; opacity:.8; cursor:default}
+.mic-btn.listening{background:linear-gradient(180deg,#FF9C6E 0%, #FF6F4B 100%); box-shadow:0 7px 0 #D9502F}
+.mic-btn.listening .mic-ic{animation:micWiggle .6s ease-in-out infinite}
+@keyframes micWiggle{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
+.mic-btn.listening::after{
+  content:''; position:absolute; inset:-7px; border-radius:30px; border:4px solid rgba(255,111,75,.6);
+  animation:micPulse 1.15s ease-out infinite; pointer-events:none;
+}
+@keyframes micPulse{0%{transform:scale(.985); opacity:.95}100%{transform:scale(1.07); opacity:0}}
+.mic-bubble{
+  align-self:center; max-width:100%; background:#fff; border:3px solid #B9E0FF; border-radius:22px 22px 22px 6px;
+  padding:8px 16px; font-size:clamp(17px,2.2vw,21px); color:#14567E; text-align:center; overflow-wrap:anywhere; line-height:1.25;
+}
+.mic-bubble .mb-k{color:#5E83A0}
+.mic-bubble b{font-weight:400; color:#0F4466}
+.mic-fallback{min-height:56px; border-radius:18px; border:2px solid #FFE1C7; background:#fff; font-size:18px; color:#6B7A89; cursor:pointer}
+.mic-fallback:active{transform:scale(.98)}
+
 /* confetti */
 .confetti-piece{position:fixed; top:-20px; z-index:99; pointer-events:none; will-change:transform}
 @keyframes confFall{
@@ -305,6 +384,7 @@ button{font-family:inherit; color:inherit}
   <p class="foot-note">
     🎬 영상은 <b>Pip and Posy – Official Channel</b>의 공개 Full Episode만 모았고, 보드 안에서만 재생돼요(유튜브로 나가지 않아요!).<br>
     🃏 카드의 영어 표현은 대본을 그대로 옮긴 것이 아니라, 각 에피소드 <b>제목·주제에 맞춰 초1 눈높이로 새로 만든 “에피소드 주제 연계 표현”</b>이에요.<br>
+    🃏 <b>② 카드 놀이</b>는 <b>🃏 5초 카드</b>(5초 뒤 자동으로 뒤집기) · <b>👆 눌러서 맞추기</b>(보기 3개 중 고르기) · <b>🎤 말해서 맞추기</b>(마이크로 영어로 말하기) 중 원하는 방법으로 답할 수 있어요.<br>
     ⭐ 세 단계(① 시청 · ② 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.
   </p>
 </div>
@@ -347,7 +427,7 @@ button{font-family:inherit; color:inherit}
           <span class="card-count" id="cardCount">1 / 3</span>
           <span class="card-note">에피소드 주제 연계 표현</span>
         </div>
-        <div class="timer">
+        <div class="timer" id="timer">
           <span class="timer-num" id="timerNum">5</span>
           <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
         </div>
@@ -356,7 +436,7 @@ button{font-family:inherit; color:inherit}
             <div class="face front">
               <span class="kicker" id="kickerFront">단어</span>
               <strong class="word" id="frontWord">—</strong>
-              <span class="flip-tip">5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!</span>
+              <span class="flip-tip" id="flipTip">5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!</span>
             </div>
             <div class="face back">
               <span class="kicker mint" id="kickerBack">뜻</span>
@@ -369,6 +449,27 @@ button{font-family:inherit; color:inherit}
             </div>
           </div>
         </div>
+
+        <div class="answer-switch" id="answerSwitch" role="tablist" aria-label="답하는 방법">
+          <button class="am" type="button" role="tab" data-am="card" aria-selected="true"><span class="am-e" aria-hidden="true">🃏</span><span class="am-t">5초 카드</span></button>
+          <button class="am" type="button" role="tab" data-am="tap" aria-selected="false"><span class="am-e" aria-hidden="true">👆</span><span class="am-t">눌러서 맞추기</span></button>
+          <button class="am" type="button" role="tab" data-am="mic" aria-selected="false"><span class="am-e" aria-hidden="true">🎤</span><span class="am-t">말해서 맞추기</span></button>
+        </div>
+
+        <div class="quiz" id="quizPanel" hidden>
+          <div class="quiz-msg" id="quizMsg" role="status" aria-live="polite">맞는 뜻을 골라 봐요!</div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <button class="cta mint next-card" type="button" id="btnQuizNext" hidden>다음 카드 →</button>
+        </div>
+
+        <div class="mic" id="micPanel" hidden>
+          <button class="mic-btn" type="button" id="btnMic" aria-pressed="false"><span class="mic-ic" aria-hidden="true">🎤</span><span class="mic-t" id="micBtnText">누르고 말해 보세요</span></button>
+          <div class="mic-bubble" id="micBubble" hidden>들렸어요: <b id="micHeard"></b></div>
+          <div class="mic-msg" id="micMsg" role="status" aria-live="polite"></div>
+          <button type="button" class="mic-fallback" id="micFallback" hidden>👆 눌러서 맞추기로 바꾸기</button>
+          <button class="cta mint next-card" type="button" id="btnMicNext" hidden>다음 카드 →</button>
+        </div>
+
         <div class="controls">
           <button class="btn listen" id="btnListen">🔊 다시 듣기</button>
           <button class="btn reveal" id="btnReveal">👀 정답 보기</button>
@@ -1522,6 +1623,149 @@ const MODES = [
 ];
 const MODE_KEYS = ['words','sentences','questions'];
 
+/* ───── speech / answer helpers ───── */
+const STOP_WORDS = {};
+('a an the is are am was were be been being it its this that these those i you he she we they me my your his her our their ' +
+ 'do does did what where who whom whose how when why which yes no not and or but so to in on at of for with from by ' +
+ 'up down out off over under again very too can could will would should have has had there here oh um uh maybe just really').split(' ').forEach(function(w){ STOP_WORDS[w] = 1; });
+
+function tokens(s){
+  return String(s || '').toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/'s\b/g, 's')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/).filter(Boolean);
+}
+function normText(s){ return tokens(s).join(' '); }
+function contentWords(s){ return tokens(s).filter(function(w){ return w.length > 1 && !STOP_WORDS[w]; }); }
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for(let j = 0; j <= n; j++) prev[j] = j;
+  for(let i = 1; i <= m; i++){
+    cur[0] = i;
+    for(let j = 1; j <= n; j++){
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function sim(a, b){
+  if(!a && !b) return 1;
+  if(!a || !b) return 0;
+  return 1 - lev(a, b) / Math.max(a.length, b.length);
+}
+function shuffle(arr){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function splitAnswer(ans){
+  const s = String(ans || '').trim();
+  const m = s.search(/[\uAC00-\uD7A3]/);
+  if(m < 0) return {en: s, ko: ''};
+  return {en: s.slice(0, m).trim(), ko: s.slice(m).trim()};
+}
+function wordSpeechMatch(card, alts){
+  const target = normText(card.en);
+  if(!target) return false;
+  for(let i = 0; i < alts.length; i++){
+    const t = normText(alts[i]);
+    if(!t) continue;
+    if(t === target) return true;
+    if(target.length >= 4 && t.indexOf(target) >= 0) return true;
+    if((' ' + t + ' ').indexOf(' ' + target + ' ') >= 0) return true;
+    if(target.length >= 4 && t.length >= 3 && target.indexOf(t) >= 0) return true;
+    if(sim(t, target) >= 0.65) return true;
+    if(target.length >= 4){
+      const toks = t.split(' ');
+      for(let k = 0; k < toks.length; k++){
+        if(toks[k].length >= 3 && toks[k] !== target && sim(toks[k], target) >= 0.72) return true;
+      }
+    }
+  }
+  return false;
+}
+function sentenceSpeechMatch(card, alts){
+  const target = normText(card.en);
+  const cw = contentWords(card.en);
+  for(let i = 0; i < alts.length; i++){
+    const t = normText(alts[i]);
+    if(!t) continue;
+    if(sim(t, target) >= 0.7) return true;
+    if(!cw.length) continue;
+    const toks = t.split(' ');
+    let hit = 0;
+    cw.forEach(function(w){
+      const found = toks.some(function(x){
+        return x === w || (w.length >= 4 && x.length >= 3 && sim(x, w) >= 0.7);
+      });
+      if(found) hit++;
+    });
+    if(hit / cw.length >= 0.55) return true;
+  }
+  return false;
+}
+function questionSpeechMatch(card, alts){
+  const ansEn = splitAnswer(card.answer).en;
+  const kw = contentWords(ansEn);
+  let anyEnglish = false;
+  for(let i = 0; i < alts.length; i++){
+    const t = normText(alts[i]);
+    if(!t) continue;
+    if(/[a-z]{2,}/.test(t)) anyEnglish = true;
+    const toks = t.split(' ');
+    const keyHit = kw.some(function(w){
+      return toks.some(function(x){ return x === w || (w.length >= 4 && x.length >= 3 && sim(x, w) >= 0.72); });
+    });
+    if(keyHit) return {ok: true, key: true};
+  }
+  if(anyEnglish) return {ok: true, key: false};
+  return {ok: false, key: false};
+}
+function buildMeaningChoices(card, mode){
+  const correct = String(card.ko);
+  const seen = {}; seen[correct] = 1;
+  const pool = [];
+  EPISODES.forEach(function(e){
+    e[mode].forEach(function(c){ if(c.ko && !seen[c.ko]) pool.push(String(c.ko)); });
+  });
+  shuffle(pool);
+  const wrong = [];
+  for(let i = 0; i < pool.length && wrong.length < 2; i++){
+    if(!seen[pool[i]]){ seen[pool[i]] = 1; wrong.push(pool[i]); }
+  }
+  return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
+}
+function buildAnswerChoices(epIndex, qIdx){
+  const card = EPISODES[epIndex].questions[qIdx];
+  const c = splitAnswer(card.answer);
+  const blocked = {};
+  contentWords(c.en).concat(contentWords(card.en)).forEach(function(w){ blocked[w] = 1; });
+  const strictPool = [], loosePool = [];
+  EPISODES.forEach(function(e, ei){
+    e.questions.forEach(function(q, qi){
+      if(ei === epIndex && qi === qIdx) return;
+      const a = splitAnswer(q.answer);
+      if(!a.en) return;
+      const item = {en: a.en, ko: a.ko};
+      loosePool.push(item);
+      if(!contentWords(a.en).some(function(w){ return blocked[w]; })) strictPool.push(item);
+    });
+  });
+  const seen = {}; seen[c.en] = 1;
+  const chosen = [];
+  shuffle(strictPool).concat(shuffle(loosePool)).forEach(function(it){
+    if(chosen.length < 2 && !seen[it.en]){ seen[it.en] = 1; chosen.push(it); }
+  });
+  return shuffle([{ok: true, en: c.en, ko: c.ko}].concat(chosen.map(function(x){ return {ok: false, en: x.en, ko: x.ko}; })));
+}
+
 /* ───── storage ───── */
 const KEY = 'pip_posy_theater_v1';
 let state = loadState();
@@ -1548,9 +1792,12 @@ const els = {
   stepVideo:$('stepVideo'), stepCards:$('stepCards'), stepReview:$('stepReview'),
   vFrame:$('vFrame'), rFrame:$('rFrame'), vLead:$('vLead'), btnWatched:$('btnWatched'), watchedNote:$('watchedNote'),
   modeChips:$('modeChips'), cardPlay:$('cardPlay'), cardDone:$('cardDone'),
-  cardCount:$('cardCount'), timerNum:$('timerNum'), timerFill:$('timerFill'),
-  flip:$('flip'), kickerFront:$('kickerFront'), frontWord:$('frontWord'), kickerBack:$('kickerBack'),
+  cardCount:$('cardCount'), timer:$('timer'), timerNum:$('timerNum'), timerFill:$('timerFill'),
+  flip:$('flip'), flipTip:$('flipTip'), kickerFront:$('kickerFront'), frontWord:$('frontWord'), kickerBack:$('kickerBack'),
   backMain:$('backMain'), backHint:$('backHint'), ansWrap:$('ansWrap'), ansText:$('ansText'),
+  answerSwitch:$('answerSwitch'), quizPanel:$('quizPanel'), quizMsg:$('quizMsg'), quizOpts:$('quizOpts'), btnQuizNext:$('btnQuizNext'),
+  micPanel:$('micPanel'), btnMic:$('btnMic'), micBtnText:$('micBtnText'), micBubble:$('micBubble'), micHeard:$('micHeard'),
+  micMsg:$('micMsg'), micFallback:$('micFallback'), btnMicNext:$('btnMicNext'),
   btnListen:$('btnListen'), btnReveal:$('btnReveal'), btnGot:$('btnGot'), btnAgain:$('btnAgain'),
   doneEmoji:$('doneEmoji'), doneTitle:$('doneTitle'), doneSub:$('doneSub'), btnNextMode:$('btnNextMode'), btnGoReview:$('btnGoReview'),
   btnReviewDone:$('btnReviewDone'), reviewDoneBox:$('reviewDoneBox'), bigStar:$('bigStar'),
@@ -1558,6 +1805,8 @@ const els = {
 };
 const stepTabs = Array.prototype.slice.call(document.querySelectorAll('.step-tab'));
 const filterTabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+const answerBtns = Array.prototype.slice.call(document.querySelectorAll('.am'));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
 /* ───── sound effects (WebAudio, guarded) ───── */
 let ac = null;
@@ -1586,6 +1835,7 @@ function tone(freq, at, dur, type, vol){
 const SFX = {
   flip(){ tone(520, 0, .12, 'triangle', .07); tone(700, .06, .14, 'triangle', .06); },
   good(){ tone(660, 0, .1, 'sine', .09); tone(990, .09, .16, 'sine', .09); },
+  oops(){ tone(300, 0, .16, 'sine', .06); tone(230, .13, .2, 'sine', .05); },
   stamp(){ tone(440, 0, .11, 'sine', .09); tone(660, .1, .2, 'sine', .08); },
   fanfare(){ [523, 659, 784, 1047, 1319].forEach((f,i)=>tone(f, i*.11, .3, 'triangle', .11)); tone(1568, .6, .5, 'triangle', .09); }
 };
@@ -1709,12 +1959,14 @@ filterTabs.forEach(function(t){
 });
 
 /* ───── modal state ───── */
-let cur = null;      // {ep, index, step, mode, idx, flipped}
+let cur = null;      // {ep, epIndex, index, step, mode, idx, flipped, answered, answer}
 let timerId = null;
 let timerStart = 0;
+let recog = null, recActive = false, recTimer = null;
 const TIMER_MS = 5000;
 
 function clearTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function prefAnswer(){ return (state.am === 'tap' || state.am === 'mic') ? state.am : 'card'; }
 
 function frameUrl(id){ return 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1&enablejsapi=1'; }
 function mountFrame(f, id){
@@ -1732,7 +1984,7 @@ function clearFrame(f){
 }
 
 function openEpisode(i){
-  cur = { ep: EPISODES[i], index: i, step: null, mode: null, idx: 0, flipped: false, starGiven: false };
+  cur = { ep: EPISODES[i], index: i, epIndex: i, step: null, mode: null, idx: 0, flipped: false, answered: false, answer: prefAnswer(), starGiven: false };
   els.mEp.textContent = 'EP ' + pad2(i + 1);
   els.mTitle.textContent = cur.ep.en;
   els.mSub.textContent = cur.ep.ko;
@@ -1747,7 +1999,7 @@ function openEpisode(i){
   setStep(step);
 }
 function closeModal(){
-  clearTimer(); stopSpeech();
+  clearTimer(); stopSpeech(); stopRecognition(true);
   clearFrame(els.vFrame); clearFrame(els.rFrame);
   els.modal.classList.remove('open');
   els.modal.setAttribute('aria-hidden', 'true');
@@ -1774,7 +2026,7 @@ stepTabs.forEach(function(t){
 function setStep(step){
   if(!cur) return;
   cur.step = step;
-  clearTimer(); stopSpeech();
+  clearTimer(); stopSpeech(); stopRecognition(true);
   els.stepVideo.classList.toggle('active', step === 'video');
   els.stepCards.classList.toggle('active', step === 'cards');
   els.stepReview.classList.toggle('active', step === 'review');
@@ -1834,11 +2086,12 @@ els.modeChips.addEventListener('click', function(e){
 
 function selectMode(key){
   if(!cur) return;
-  cur.mode = key; cur.idx = 0; cur.flipped = false;
+  stopRecognition(true);
+  cur.mode = key; cur.idx = 0; cur.flipped = false; cur.answered = false;
   renderChips();
   els.cardDone.hidden = true;
   els.cardPlay.style.display = 'flex';
-  showCard(true);
+  showCard();
 }
 
 function sizeClass(text){
@@ -1856,11 +2109,59 @@ function currentModeMeta(){
   return MODES.find(function(m){ return m.key === cur.mode; });
 }
 
+/* ── answer method: 🃏 5초 카드 · 👆 눌러서 맞추기 · 🎤 말해서 맞추기 ── */
+function renderAnswerSwitch(){
+  if(!cur) return;
+  answerBtns.forEach(function(b){
+    const on = b.getAttribute('data-am') === cur.answer;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  els.quizPanel.hidden = cur.answer !== 'tap';
+  els.micPanel.hidden = cur.answer !== 'mic';
+  els.cardPlay.setAttribute('data-answer', cur.answer);
+  els.flipTip.textContent = cur.answer === 'card' ? '5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!'
+    : cur.answer === 'tap' ? '아래에서 맞는 답을 골라 봐요!' : '🎤를 누르고 영어로 말해 봐요!';
+  els.flip.setAttribute('aria-label', cur.answer === 'card' ? '카드를 눌러 정답 보기' : '카드 앞면');
+}
+
+function renderControls(){
+  if(!cur) return;
+  const classic = cur.answer === 'card';
+  const back = classic && cur.flipped;
+  els.btnListen.hidden = back;
+  els.btnReveal.hidden = !classic || back;
+  els.btnGot.hidden = !back;
+  els.btnAgain.hidden = !back;
+}
+
+function setAnswerMode(m){
+  if(!cur) return;
+  if(m !== 'tap' && m !== 'mic') m = 'card';
+  if(cur.answer === m) return;
+  stopRecognition(true);
+  cur.answer = m;
+  state.am = m;
+  saveState();
+  showCard();
+}
+
+function pauseTimerForAnswer(){
+  clearTimer();
+  els.timerNum.textContent = '⏸';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.remove('done');
+  els.timer.classList.add('paused');
+  els.timer.classList.remove('answered');
+}
+
 function showCard(){
   const meta = currentModeMeta();
   const card = currentCard();
   if(!card) return;
+  stopRecognition(true);
   cur.flipped = false;
+  cur.answered = false;
   els.flip.classList.remove('flipped');
   els.kickerFront.textContent = meta.label;
   els.frontWord.textContent = card.en;
@@ -1875,26 +2176,37 @@ function showCard(){
     els.backHint.hidden = false; els.backHint.textContent = card.hint || '';
     els.ansWrap.hidden = true; els.ansText.textContent = '';
   }
-  els.btnListen.hidden = false; els.btnReveal.hidden = false;
-  els.btnGot.hidden = true; els.btnAgain.hidden = true;
   els.cardCount.textContent = (cur.idx + 1) + ' / ' + cur.ep[cur.mode].length;
   els.timerFill.classList.remove('done');
-  startTimer();
+  els.timer.classList.remove('paused', 'answered');
+  renderAnswerSwitch();
+  if(cur.answer === 'tap'){
+    renderQuiz();
+    pauseTimerForAnswer();
+  } else if(cur.answer === 'mic'){
+    renderMic();
+    pauseTimerForAnswer();
+  } else {
+    startTimer();
+  }
+  renderControls();
   speak(card.en);
 }
 
 function startTimer(){
   clearTimer();
-  if(cur.flipped) return;
+  if(!cur || cur.answer !== 'card' || cur.flipped || cur.answered) return;
   timerStart = (window.performance && performance.now) ? performance.now() : Date.now();
   els.timerNum.textContent = '5';
   els.timerFill.style.width = '100%';
+  els.timerFill.classList.remove('done');
+  els.timer.classList.remove('paused', 'answered');
   timerId = setInterval(function(){
     const now = (window.performance && performance.now) ? performance.now() : Date.now();
     const left = Math.max(0, TIMER_MS - (now - timerStart));
     els.timerFill.style.width = (left / TIMER_MS * 100) + '%';
     els.timerNum.textContent = left > 0 ? String(Math.ceil(left / 1000)) : '👀';
-    if(left <= 0){ clearTimer(); if(cur && !cur.flipped) flipCard(); }
+    if(left <= 0){ clearTimer(); if(cur && !cur.flipped && cur.answer === 'card') flipCard(); }
   }, 100);
 }
 
@@ -1906,26 +2218,295 @@ function flipCard(){
   els.timerNum.textContent = '👀';
   els.timerFill.style.width = '100%';
   els.timerFill.classList.add('done');
-  els.btnListen.hidden = true; els.btnReveal.hidden = true;
-  els.btnGot.hidden = false; els.btnAgain.hidden = false;
+  els.timer.classList.remove('paused', 'answered');
+  renderControls();
   SFX.flip();
 }
 
-els.flip.addEventListener('click', function(){ if(cur && !cur.flipped) flipCard(); });
-els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(cur && !cur.flipped) flipCard(); } });
-els.btnReveal.addEventListener('click', function(){ flipCard(); });
-els.btnListen.addEventListener('click', function(){ if(cur) speak(currentCard().en); });
+function markAnswered(){
+  if(!cur) return;
+  clearTimer();
+  cur.answered = true;
+  cur.flipped = true;
+  els.flip.classList.add('flipped');
+  els.timerNum.textContent = '✅';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.add('done');
+  els.timer.classList.remove('paused');
+  els.timer.classList.add('answered');
+  renderControls();
+}
+
+/* ── 👆 눌러서 맞추기 (3지선다) ── */
+function renderQuiz(){
+  const card = currentCard();
+  els.quizMsg.className = 'quiz-msg';
+  els.quizMsg.textContent = cur.mode === 'questions' ? '맞는 대답을 골라 봐요!' : '맞는 뜻을 골라 봐요!';
+  els.btnQuizNext.hidden = true;
+  if(cur.mode === 'questions'){
+    const opts = buildAnswerChoices(cur.epIndex, cur.idx);
+    els.quizOpts.innerHTML = opts.map(function(o, i){
+      return '<button class="opt" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' +
+        '<span class="opt-en">' + escapeHtml(o.en) + '</span>' +
+        (o.ko ? '<small>' + escapeHtml(o.ko) + '</small>' : '') + '</button>';
+    }).join('');
+  } else {
+    const opts = buildMeaningChoices(card, cur.mode);
+    els.quizOpts.innerHTML = opts.map(function(o, i){
+      return '<button class="opt" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+    }).join('');
+  }
+}
+
+function nextStepLabel(){
+  const list = cur.ep[cur.mode];
+  if(cur.idx < list.length - 1) return '다음 카드 →';
+  if(cur.mode === 'words') return '다음: 문장 도전 →';
+  if(cur.mode === 'sentences') return '다음: 질문 도전 →';
+  return '카드 완료! 🎉';
+}
+function scrollIntoViewSoft(el){
+  try{ if(el && el.scrollIntoView) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }catch(e){}
+}
+
+function nextCardAfterAnswer(){
+  if(!cur) return;
+  const list = cur.ep[cur.mode];
+  if(cur.idx < list.length - 1){ cur.idx++; showCard(); }
+  else finishMode();
+}
+
+els.quizOpts.addEventListener('click', function(e){
+  if(!cur || cur.answer !== 'tap' || cur.answered) return;
+  const b = e.target.closest ? e.target.closest('.opt') : null;
+  if(!b || b.disabled) return;
+  if(b.getAttribute('data-ok') === '1'){
+    b.classList.add('ok');
+    Array.prototype.forEach.call(els.quizOpts.querySelectorAll('.opt'), function(x){ x.disabled = true; });
+    els.quizMsg.className = 'quiz-msg ok';
+    els.quizMsg.textContent = '정답이에요! 🎉';
+    SFX.good(); confetti(40);
+    markAnswered();
+    els.btnQuizNext.textContent = nextStepLabel();
+    els.btnQuizNext.hidden = false;
+    scrollIntoViewSoft(els.btnQuizNext);
+  } else {
+    b.classList.add('bad');
+    b.classList.remove('shake');
+    void b.offsetWidth;
+    b.classList.add('shake');
+    b.disabled = true;
+    els.quizMsg.className = 'quiz-msg bad';
+    els.quizMsg.textContent = '아쉬워요! 다시 골라 볼까요?';
+    SFX.oops();
+  }
+});
+els.quizOpts.addEventListener('animationend', function(e){
+  if(e.target && e.target.classList) e.target.classList.remove('shake');
+});
+els.btnQuizNext.addEventListener('click', nextCardAfterAnswer);
+
+/* ── 🎤 말해서 맞추기 (SpeechRecognition) ── */
+function setMicMsg(kind, text){
+  els.micMsg.className = 'mic-msg' + (kind ? ' ' + kind : '');
+  els.micMsg.textContent = text;
+}
+
+function updateMicListeningUI(on){
+  els.btnMic.classList.toggle('listening', !!on);
+  els.btnMic.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if(on) els.micBtnText.textContent = '듣고 있어요… (다시 누르면 멈춤)';
+  else if(cur && cur.answered) els.micBtnText.textContent = '잘했어요! 👏';
+  else els.micBtnText.textContent = '누르고 말해 보세요';
+}
+
+function renderMic(){
+  els.micBubble.hidden = true;
+  els.micHeard.textContent = '';
+  els.micMsg.className = 'mic-msg';
+  els.micMsg.textContent = '';
+  els.btnMicNext.hidden = true;
+  els.btnMic.classList.remove('listening');
+  els.btnMic.setAttribute('aria-pressed', 'false');
+  if(SR){
+    els.btnMic.disabled = false;
+    els.micBtnText.textContent = '누르고 말해 보세요';
+    els.micFallback.hidden = true;
+    els.micMsg.textContent = '🎤를 누르고 이 카드의 영어를 말해 봐요!';
+  } else {
+    els.btnMic.disabled = true;
+    els.micBtnText.textContent = '마이크를 쓸 수 없어요';
+    els.micFallback.hidden = false;
+    els.micMsg.className = 'mic-msg bad';
+    els.micMsg.textContent = '이 브라우저에서는 마이크 인식을 지원하지 않아요. 크롬·사파리를 확인하거나 눌러서 맞춰 보세요!';
+  }
+}
+
+function stopRecognition(abortIt){
+  if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+  const r = recog;
+  if(!r){ recActive = false; return; }
+  if(!abortIt){
+    // 다시 눌러 듣기 멈춤: 마지막 결과는 받아 보고 onend에서 정리
+    recActive = false;
+    try{ r.stop(); }catch(e){}
+    recTimer = setTimeout(function(){
+      if(recog === r) stopRecognition(true);
+    }, 2500);
+    return;
+  }
+  recog = null;
+  recActive = false;
+  r.onstart = null; r.onresult = null; r.onerror = null; r.onend = null;
+  try{ r.abort(); }catch(e){}
+  updateMicListeningUI(false);
+}
+
+function showHeard(text){
+  els.micHeard.textContent = String(text || '').trim();
+  els.micBubble.hidden = false;
+}
+
+function micFriendly(code){
+  if(code === 'not-allowed' || code === 'service-not-allowed'){
+    return '마이크를 쓸 수 없어요. 브라우저 주소창 옆 마이크를 “허용”으로 바꾸거나 👆 눌러서 맞춰 보세요!';
+  }
+  if(code === 'no-speech') return '잘 안 들렸어요. 🎤를 다시 누르고 크게 말해 볼까요?';
+  if(code === 'audio-capture') return '마이크를 찾을 수 없어요. 이 기기에 마이크가 있는지 확인해 주세요.';
+  if(code === 'network') return '인터넷 연결 때문에 마이크 인식을 못 했어요. 잠시 뒤 다시 해 볼까요?';
+  if(code === 'language-not-supported') return '이 브라우저는 영어 마이크 인식을 지원하지 않아요. 👆 눌러서 맞춰 보세요!';
+  return '마이크로 듣는 데 문제가 있었어요. 다시 해 볼까요? 👆 눌러서 맞추기도 좋아요!';
+}
+
+function handleMicError(code){
+  setMicMsg('bad', micFriendly(code));
+  if(code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture' || code === 'language-not-supported' || code === 'start-failed'){
+    els.micFallback.hidden = false;
+  }
+}
+
+function evaluateSpeech(alts){
+  if(!cur) return;
+  const card = currentCard();
+  const mode = cur.mode;
+  let ok = false, keyHit = false;
+  if(mode === 'words') ok = wordSpeechMatch(card, alts);
+  else if(mode === 'sentences') ok = sentenceSpeechMatch(card, alts);
+  else { const r = questionSpeechMatch(card, alts); ok = r.ok; keyHit = r.key; }
+  if(ok){
+    const praise = mode === 'words' ? '우와, 완벽해요! 🌟'
+      : mode === 'sentences' ? '우와, 멋지게 말했어요! 🌟'
+      : (keyHit ? '멋진 대답이에요! 🌟' : '씩씩하게 말했어요! 예시 답변도 읽어 봐요 🌟');
+    setMicMsg('ok', praise);
+    SFX.good(); confetti(40);
+    markAnswered();
+    els.btnMic.disabled = true;
+    els.micBtnText.textContent = '잘했어요! 👏';
+    els.btnMicNext.textContent = nextStepLabel();
+    els.btnMicNext.hidden = false;
+    scrollIntoViewSoft(els.btnMicNext);
+  } else {
+    setMicMsg('bad', '거의 다 왔어요! 🔊 다시 듣고 말해 볼까요?');
+    SFX.oops();
+  }
+}
+
+function toggleListening(){
+  if(!cur || cur.answer !== 'mic' || cur.answered) return;
+  if(recActive){ stopRecognition(false); return; }   // 다시 누르면 듣기 멈춤
+  if(!SR) return;
+  stopSpeech();
+  let r;
+  try{ r = new SR(); }
+  catch(e){
+    setMicMsg('bad', '이 브라우저에서는 마이크 인식을 지원하지 않아요. 크롬·사파리를 확인하거나 눌러서 맞춰 보세요!');
+    els.micFallback.hidden = false;
+    return;
+  }
+  recog = r;
+  recActive = true;
+  let settled = false;
+  try{
+    r.lang = 'en-US';
+    r.interimResults = true;
+    r.maxAlternatives = 3;
+    r.continuous = false;
+  }catch(e){}
+  r.onstart = function(){ if(recog === r) updateMicListeningUI(true); };
+  r.onresult = function(ev){
+    if(recog !== r || !cur) return;
+    const fAlts = [], iAlts = [];
+    try{
+      const results = (ev && ev.results) || [];
+      for(let i = 0; i < results.length; i++){
+        const res = results[i];
+        const n = res && typeof res.length === 'number' ? res.length : 0;
+        for(let j = 0; j < n; j++){
+          const tr = (res[j] && res[j].transcript) ? String(res[j].transcript) : '';
+          if(!tr.trim()) continue;
+          if(res.isFinal) fAlts.push(tr); else iAlts.push(tr);
+        }
+      }
+    }catch(e){}
+    const live = fAlts[0] || iAlts[0] || '';
+    if(live && !cur.answered) showHeard(live);
+    if(fAlts.length && !settled){
+      settled = true;
+      stopRecognition(true);
+      evaluateSpeech(fAlts.concat(iAlts));
+    }
+  };
+  r.onerror = function(ev){
+    if(recog !== r) return;
+    const code = (ev && ev.error) ? String(ev.error) : '';
+    if(code === 'aborted') return;
+    settled = true;
+    stopRecognition(true);
+    handleMicError(code);
+  };
+  r.onend = function(){
+    if(recog !== r) return;
+    recog = null; recActive = false;
+    if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+    updateMicListeningUI(false);
+    if(!settled && cur && cur.answer === 'mic' && !cur.answered){
+      settled = true;
+      setMicMsg('', '잘 안 들렸어요. 🎤를 다시 누르고 크게 말해 볼까요?');
+    }
+  };
+  updateMicListeningUI(true);
+  try{ r.start(); }
+  catch(e){
+    recog = null; recActive = false;
+    updateMicListeningUI(false);
+    handleMicError('start-failed');
+    return;
+  }
+  if(recog === r){
+    recTimer = setTimeout(function(){
+      if(recog === r){ try{ r.stop(); }catch(e){} }
+    }, 9000);
+  }
+}
+
+els.btnMic.addEventListener('click', toggleListening);
+els.btnMicNext.addEventListener('click', nextCardAfterAnswer);
+els.micFallback.addEventListener('click', function(){ setAnswerMode('tap'); });
+els.answerSwitch.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('.am') : null;
+  if(!b || !cur) return;
+  setAnswerMode(b.getAttribute('data-am'));
+});
+
+els.flip.addEventListener('click', function(){ if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); });
+els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); } });
+els.btnReveal.addEventListener('click', function(){ if(cur && cur.answer === 'card') flipCard(); });
+els.btnListen.addEventListener('click', function(){ if(cur){ stopRecognition(true); speak(currentCard().en); } });
 
 els.btnGot.addEventListener('click', function(){
   if(!cur) return;
   SFX.good();
-  const list = cur.ep[cur.mode];
-  if(cur.idx < list.length - 1){
-    cur.idx++;
-    showCard();
-  } else {
-    finishMode();
-  }
+  nextCardAfterAnswer();
 });
 els.btnAgain.addEventListener('click', function(){
   if(!cur) return;
@@ -1933,7 +2514,7 @@ els.btnAgain.addEventListener('click', function(){
 });
 
 function finishMode(){
-  clearTimer(); stopSpeech();
+  clearTimer(); stopSpeech(); stopRecognition(true);
   const r = rec(cur.ep.id);
   r.modes[cur.mode] = true;
   renderChips();
