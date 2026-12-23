@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF9EF">
+<title>🐰 Pip and Posy 영어 극장 · 5초 플래시카드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF9EF; --sky:#E9F5FF; --coral:#FF7A59; --mint:#2EB886; --navy:#1E2D3D;
+  --sun:#FFC94D; --line:#F6E3CC; --muted:#647382;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  color:var(--navy); background:var(--cream);
+  background-image:
+    radial-gradient(circle at 0% 0%, #FFE7D2 0, rgba(255,231,210,0) 34%),
+    radial-gradient(circle at 100% 0%, #D9F0FF 0, rgba(217,240,255,0) 38%),
+    radial-gradient(circle at 50% 100%, #DFF8EC 0, rgba(223,248,236,0) 42%);
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+  letter-spacing:-.01em; font-size:17px; line-height:1.35;
+}
+body.locked{overflow:hidden}
+button{font-family:inherit; color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1180px; margin:0 auto; padding:0 16px 56px}
+
+/* ── Hero ── */
+.hero{
+  margin:18px 0 6px; padding:20px 22px 18px;
+  background:linear-gradient(135deg,#FFFFFF 0%, #EAF6FF 58%, #FFF2DD 100%);
+  border:3px solid #FFE1C7; border-radius:30px;
+  box-shadow:0 10px 30px rgba(255,122,89,.10);
+  position:relative; overflow:hidden;
+}
+.hero::after{content:'🐰'; position:absolute; right:18px; bottom:-14px; font-size:92px; opacity:.14; transform:rotate(-12deg); pointer-events:none}
+.brand h1{margin:0; font-size:clamp(26px,3.3vw,38px); font-weight:400; line-height:1.15}
+.brand h1 .h-sub{font-size:.55em; color:#7C8B9A; margin-left:6px}
+.brand p{margin:6px 0 0; font-size:16px; color:#5C6C7C}
+.hero-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.stats{display:flex; gap:8px; flex-wrap:wrap}
+.stat{
+  background:#fff; border:2px solid #FFE4CC; border-radius:999px;
+  padding:8px 16px; font-size:19px; display:flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.stat b{font-weight:400; color:var(--coral); font-size:22px; line-height:1}
+.stat.stars b{color:#E59A00}
+.bar-wrap{margin-top:14px; position:relative; height:26px; background:#fff; border:2px solid #FFE4CC; border-radius:999px; overflow:hidden}
+.bar{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#FFD24D 0%, #FF9A6B 45%, #FF6F8E 100%); transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar-label{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:14px; color:#7A5B44; text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* ── Tabs ── */
+.tabs{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 14px}
+.tab{
+  min-height:52px; padding:0 22px; border-radius:999px; border:2px solid #FFE1C7;
+  background:#fff; font-size:20px; cursor:pointer; transition:transform .1s, background .2s;
+  display:flex; align-items:center; gap:8px;
+}
+.tab .n{font-size:16px; color:#9AA6B2}
+.tab.on{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 6px 16px rgba(255,122,89,.3)}
+.tab.on .n{color:#FFE4D9}
+.tab:active{transform:scale(.97)}
+
+/* ── Grid ── */
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+@media(min-width:1200px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media(max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} }
+@media(max-width:600px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
+.ep{
+  position:relative; display:flex; flex-direction:column; gap:8px; text-align:left;
+  background:#fff; border:3px solid #FFE6D2; border-radius:24px; padding:10px;
+  box-shadow:0 6px 18px rgba(30,45,61,.06); cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease; min-width:0;
+}
+.ep:hover{transform:translateY(-3px); box-shadow:0 14px 26px rgba(30,45,61,.12)}
+.ep:active{transform:scale(.975)}
+.ep.done{border-color:var(--sun); background:linear-gradient(180deg,#FFFFFF 0%, #FFF8E1 100%)}
+.thumb{position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:var(--sky)}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.epnum{
+  position:absolute; left:8px; top:8px; background:var(--coral); color:#fff;
+  border-radius:999px; padding:4px 10px; font-size:15px; line-height:1.1;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.starbadge{
+  position:absolute; right:6px; top:4px; font-size:28px; line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.28)); display:none;
+  animation:starWiggle 1.6s ease-in-out infinite;
+}
+@keyframes starWiggle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.12)}}
+.ep.done .starbadge{display:block}
+.titles{min-width:0}
+.en{font-size:18px; line-height:1.18; overflow-wrap:anywhere}
+.ko{font-size:14.5px; color:var(--muted); margin-top:2px; line-height:1.2}
+.stamps{display:flex; gap:5px; margin-top:auto}
+.stamp{
+  flex:1; text-align:center; font-size:13px; line-height:1.1; border-radius:10px;
+  padding:6px 1px; background:#F3F6F9; color:#9AA7B3; border:1.5px solid #E6ECF2; white-space:nowrap;
+}
+.stamp.on{background:#E3F8EE; color:#178A5C; border-color:#9DE2C3}
+@media(max-width:600px){
+  .ep{padding:7px; border-radius:19px; gap:6px}
+  .thumb{border-radius:12px}
+  .epnum{font-size:13px; padding:3px 8px; left:5px; top:5px}
+  .stamp .hide-sm{display:none}
+  .en{font-size:15.5px}
+  .ko{font-size:12.5px}
+  .stamp{font-size:10.5px; padding:5px 0; border-radius:8px}
+  .starbadge{font-size:22px}
+}
+.empty{
+  grid-column:1/-1; text-align:center; padding:44px 16px; background:#fff; border:3px dashed #FFD9B8;
+  border-radius:24px; font-size:20px; color:#7C8B9A;
+}
+.foot-note{
+  margin-top:22px; padding:14px 18px; background:rgba(255,255,255,.72); border:2px solid var(--line);
+  border-radius:20px; font-size:14.5px; color:#6B7A89; line-height:1.5;
+}
+.foot-note b{color:var(--coral); font-weight:400}
+
+/* ── Modal ── */
+.modal{position:fixed; inset:0; z-index:50; display:none}
+.modal.open{display:block}
+.backdrop{position:absolute; inset:0; background:rgba(30,45,61,.55); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.sheet{
+  position:absolute; inset:14px; margin:auto; max-width:960px; max-height:calc(100% - 28px);
+  background:var(--cream); border:3px solid #FFE1C7; border-radius:30px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.32); display:flex; flex-direction:column;
+  animation:sheetIn .22s ease-out;
+}
+@keyframes sheetIn{from{transform:translateY(18px) scale(.98); opacity:.6} to{transform:none; opacity:1}}
+.sheet-head{display:flex; align-items:center; gap:10px; padding:10px 14px; background:#fff; border-bottom:2px solid #FFE9D6}
+.m-ep{background:var(--coral); color:#fff; border-radius:12px; padding:5px 11px; font-size:17px; white-space:nowrap}
+.m-titles{flex:1; min-width:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.m-title{font-size:22px; line-height:1.15; overflow-wrap:anywhere}
+.m-sub{font-size:15px; color:var(--muted)}
+.close-btn{
+  width:48px; height:48px; flex:0 0 48px; border-radius:50%; border:2px solid #FFE1C7; background:#FFF6EC;
+  font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.close-btn:active{transform:scale(.94)}
+.step-tabs{display:flex; gap:8px; padding:8px 12px; background:#fff; border-bottom:2px solid #FFE9D6}
+.step-tab{
+  flex:1; min-height:52px; border-radius:16px; border:2px solid #FFE1C7; background:#FFF9F2;
+  font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px;
+  padding:6px 4px; white-space:nowrap;
+}
+.step-tab.on{background:var(--sky); border-color:#93CFF7; color:#14567E; box-shadow:inset 0 -3px 0 #BFE3FB}
+.step-tab .tick{display:none; color:var(--mint); font-size:16px}
+.step-tab.done .tick{display:inline}
+.step-body{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px 18px; display:none}
+.step-body.active{display:flex; flex-direction:column; gap:12px}
+.lead{margin:0; font-size:17px; color:#4E6173; text-align:center}
+.tiny{margin:0; font-size:14px; color:#8A98A6; text-align:center}
+@media(max-width:600px){
+  .hide-sm{display:none}
+  .hero{padding:16px 16px 14px; border-radius:24px}
+  .brand h1{font-size:26px}
+  .brand h1 .h-sub{display:block; font-size:16px; color:#7C8B9A; margin-top:2px}
+  .brand p{font-size:14.5px; margin-top:6px}
+  .stats{gap:6px; flex-wrap:nowrap}
+  .stat{font-size:15px; padding:6px 12px; gap:4px}
+  .stat b{font-size:17px}
+  .bar-wrap{height:22px; margin-top:10px}
+  .bar-label{font-size:12.5px}
+  .tabs{gap:8px; margin:12px 0 12px}
+  .tab{font-size:16px; min-height:46px; padding:0 14px; gap:5px}
+  .tab .n{font-size:13px}
+}
+
+/* video */
+.video-box{position:relative; width:100%; max-width:min(100%, calc(46vh * 16 / 9)); margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:22px; overflow:hidden; border:3px solid #FFE1C7; flex:0 0 auto}
+.video-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.cta{
+  display:flex; width:100%; align-items:center; justify-content:center; gap:8px;
+  min-height:66px; padding:12px 18px; border-radius:22px; border:none; cursor:pointer;
+  background:linear-gradient(180deg,#FF9C6E 0%, #FF6F4B 100%); color:#fff; font-size:clamp(21px,2.6vw,26px);
+  box-shadow:0 7px 0 #D9502F; transition:transform .08s, box-shadow .08s; line-height:1.2; text-align:center;
+}
+.cta:active{transform:translateY(4px); box-shadow:0 3px 0 #D9502F}
+.cta.mint{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); box-shadow:0 7px 0 #1D8A63}
+.cta.mint:active{box-shadow:0 3px 0 #1D8A63}
+.cta.sun{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); color:#5A3B00; box-shadow:0 7px 0 #C88400}
+.cta.sun:active{box-shadow:0 3px 0 #C88400}
+.watched-note{text-align:center; font-size:15px; color:#178A5C}
+
+/* cards */
+.chips{display:flex; gap:8px; flex:0 0 auto}
+.chip{
+  flex:1; min-height:52px; border-radius:16px; border:2px solid #FFE1C7; background:#fff;
+  font-size:18px; cursor:pointer; padding:4px 2px; white-space:nowrap; color:#6B7A89;
+}
+.chip.on{background:var(--mint); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+.chip.done{color:#178A5C; border-color:#9DE2C3; background:#EAFBF3}
+.chip.done.on{background:var(--mint); color:#fff}
+.chip .ck{font-size:15px; margin-left:2px}
+@media(max-width:600px){ .chip{font-size:15.5px; min-height:48px; border-radius:14px} }
+
+.cards-view{display:flex; flex-direction:column; align-items:center; gap:10px; flex:1}
+.card-meta{display:flex; width:100%; max-width:620px; align-items:center; justify-content:space-between; gap:8px}
+.card-count{font-size:19px; color:var(--coral); background:#fff; border:2px solid #FFE1C7; border-radius:999px; padding:3px 14px}
+.card-note{font-size:13px; color:#8A98A6; text-align:right}
+.timer{display:flex; align-items:center; gap:10px; width:100%; max-width:620px}
+.timer-num{
+  width:46px; height:46px; flex:0 0 46px; border-radius:50%; background:#fff; border:3px solid var(--sun);
+  display:flex; align-items:center; justify-content:center; font-size:24px; color:#D98100;
+}
+.timer-bar{flex:1; height:18px; background:#fff; border:2px solid #FFE1C7; border-radius:999px; overflow:hidden}
+.timer-fill{height:100%; width:100%; background:linear-gradient(90deg,#FFD24D 0%, #FF7A59 100%); border-radius:999px}
+.timer-fill.done{background:linear-gradient(90deg,#6EE0B2 0%, #2EB886 100%)}
+
+.flip{
+  width:100%; max-width:620px; height:clamp(220px, 35vh, 330px); perspective:1300px;
+  cursor:pointer; flex:0 0 auto; user-select:none; -webkit-user-select:none;
+}
+.flip-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  border-radius:28px; padding:16px 18px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:10px; overflow:hidden;
+  box-shadow:0 10px 26px rgba(30,45,61,.12); border:4px solid #B9E0FF;
+  background:linear-gradient(160deg,#FFFFFF 0%, #E4F3FF 100%);
+}
+.face.back{transform:rotateY(180deg); border-color:#96E2C1; background:linear-gradient(160deg,#FFFFFF 0%, #E1FAEF 100%)}
+.kicker{font-size:15px; color:#2C7EB3; background:#D6EEFF; border-radius:999px; padding:3px 14px}
+.kicker.mint{color:#178A5C; background:#CFF5E4}
+.word{font-weight:400; font-size:clamp(34px,6.4vw,58px); line-height:1.08; overflow-wrap:anywhere; word-break:keep-all}
+.word.sm{font-size:clamp(24px,3.8vw,38px)}
+.word.xs{font-size:clamp(20px,3vw,30px)}
+.flip-tip{font-size:13.5px; color:#8BA0B4}
+.backMain{font-weight:400; font-size:clamp(30px,5.2vw,46px); line-height:1.15; overflow-wrap:anywhere; word-break:keep-all}
+.backMain.long{font-size:clamp(22px,3.4vw,34px)}
+.backHint{margin:0; font-size:17px; color:#4E6173; line-height:1.4}
+.ansWrap{display:flex; flex-direction:column; gap:4px; background:#fff; border:2px dashed #9DE2C3; border-radius:16px; padding:8px 14px; max-width:100%}
+.ansLabel{font-size:13px; color:#178A5C}
+.ansText{margin:0; font-size:clamp(17px,2.2vw,21px); color:var(--navy)}
+.controls{display:flex; gap:10px; width:100%; max-width:620px; flex:0 0 auto}
+.btn{
+  flex:1; min-height:62px; border-radius:20px; border:3px solid #FFE1C7; background:#fff; cursor:pointer;
+  font-size:clamp(18px,2.3vw,22px); display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 8px; line-height:1.15; transition:transform .08s;
+}
+.btn:active{transform:translateY(2px)}
+.btn.listen{background:#EAF6FF; border-color:#B9E0FF}
+.btn.reveal{background:#FFF6DC; border-color:#FFDD8A}
+.btn.got{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); border-color:#1E9E72; color:#fff; box-shadow:0 5px 0 #1C8A60}
+.btn.again{background:#fff; border-color:#FFC2A8; color:#C9532F}
+
+.done-view{justify-content:center; gap:14px; text-align:center; padding:10px 0}
+.done-emoji{font-size:72px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3); opacity:0} to{transform:scale(1); opacity:1}}
+.done-view h3{margin:0; font-weight:400; font-size:clamp(24px,3vw,32px)}
+.done-view p{margin:0; font-size:18px; color:#5C6C7C}
+
+/* review */
+.review-done{display:flex; flex-direction:column; align-items:center; gap:12px}
+.bigstar{font-size:86px; line-height:1; animation:starPop .7s cubic-bezier(.2,1.7,.4,1); filter:drop-shadow(0 6px 10px rgba(229,154,0,.35))}
+@keyframes starPop{0%{transform:scale(0) rotate(-90deg)} 70%{transform:scale(1.25) rotate(8deg)} 100%{transform:scale(1) rotate(0)}}
+.rd-text{font-size:clamp(20px,2.4vw,26px); text-align:center}
+.rd-sub{font-size:16px; color:#5C6C7C; text-align:center; margin:0}
+
+/* confetti */
+.confetti-piece{position:fixed; top:-20px; z-index:99; pointer-events:none; will-change:transform}
+@keyframes confFall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg); opacity:1}
+  100%{transform:translate3d(var(--dx,0px),108vh,0) rotate(760deg); opacity:.15}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <h1>🐰 Pip and Posy 영어 극장 <span class="h-sub">× 5초 플래시카드</span></h1>
+        <p>영상 1편 → 5초 카드 놀이(단어·문장·질문) → 다시 보기!</p>
+      </div>
+      <div class="stats">
+        <div class="stat">🎬 완료 <b id="doneCount">0</b> / <span id="totalCount">24</span>편</div>
+        <div class="stat stars">⭐ 별 스티커 <b id="starCount">0</b>개</div>
+      </div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar" id="bar"></div>
+      <div class="bar-label" id="barLabel">첫 번째 편을 골라 볼까요? 🐰</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="에피소드 필터">
+    <button class="tab on" data-filter="all">전체 <span class="n" id="cntAll">24</span></button>
+    <button class="tab" data-filter="todo">안 본 편 <span class="n" id="cntTodo">24</span></button>
+    <button class="tab" data-filter="done">완료한 편 <span class="n" id="cntDone">0</span></button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="foot-note">
+    🎬 영상은 <b>Pip and Posy – Official Channel</b>의 공개 Full Episode만 모았고, 보드 안에서만 재생돼요(유튜브로 나가지 않아요!).<br>
+    🃏 카드의 영어 표현은 대본을 그대로 옮긴 것이 아니라, 각 에피소드 <b>제목·주제에 맞춰 초1 눈높이로 새로 만든 “에피소드 주제 연계 표현”</b>이에요.<br>
+    ⭐ 세 단계(① 시청 · ② 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.
+  </p>
+</div>
+
+<!-- ── Episode modal ── -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-head">
+      <span class="m-ep" id="mEp">EP 01</span>
+      <div class="m-titles">
+        <span class="m-title" id="mTitle">—</span>
+        <span class="m-sub" id="mSub">—</span>
+      </div>
+      <button class="close-btn" id="mClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="step-tabs" role="tablist">
+      <button class="step-tab" data-step="video"><span>① 영상 보기</span><span class="tick">✓</span></button>
+      <button class="step-tab" data-step="cards"><span>② 5초 <span class="hide-sm">플래시</span>카드</span><span class="tick">✓</span></button>
+      <button class="step-tab" data-step="review"><span>③ 다시 보기</span><span class="tick">✓</span></button>
+    </div>
+
+    <!-- ① video -->
+    <section class="step-body" id="stepVideo">
+      <div class="video-box">
+        <iframe id="vFrame" title="Pip and Posy 에피소드" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="lead" id="vLead">🎬 공식 채널 Full Episode · 보드 안에서 바로 재생돼요</p>
+      <button class="cta" id="btnWatched">다 봤어요! → 5초 카드 놀이 시작 🃏</button>
+      <p class="watched-note" id="watchedNote" hidden>✅ 이 편의 영상 시청은 이미 완료했어요!</p>
+    </section>
+
+    <!-- ② cards -->
+    <section class="step-body" id="stepCards">
+      <div class="chips" id="modeChips"></div>
+
+      <div class="cards-view" id="cardPlay">
+        <div class="card-meta">
+          <span class="card-count" id="cardCount">1 / 3</span>
+          <span class="card-note">에피소드 주제 연계 표현</span>
+        </div>
+        <div class="timer">
+          <span class="timer-num" id="timerNum">5</span>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        </div>
+        <div class="flip" id="flip" role="button" tabindex="0" aria-label="카드를 눌러 정답 보기">
+          <div class="flip-inner">
+            <div class="face front">
+              <span class="kicker" id="kickerFront">단어</span>
+              <strong class="word" id="frontWord">—</strong>
+              <span class="flip-tip">5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!</span>
+            </div>
+            <div class="face back">
+              <span class="kicker mint" id="kickerBack">뜻</span>
+              <strong class="backMain" id="backMain">—</strong>
+              <p class="backHint" id="backHint"></p>
+              <div class="ansWrap" id="ansWrap" hidden>
+                <span class="ansLabel">예시 답변</span>
+                <p class="ansText" id="ansText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn listen" id="btnListen">🔊 다시 듣기</button>
+          <button class="btn reveal" id="btnReveal">👀 정답 보기</button>
+          <button class="btn got" id="btnGot" hidden>👍 Got it! 알아요</button>
+          <button class="btn again" id="btnAgain" hidden>🔁 다시 볼래요</button>
+        </div>
+      </div>
+
+      <div class="cards-view done-view" id="cardDone" hidden>
+        <div class="done-emoji" id="doneEmoji">🎉</div>
+        <h3 id="doneTitle">단어 3장 완벽해요!</h3>
+        <p id="doneSub">다음 카드에 도전해 볼까요?</p>
+        <button class="cta" id="btnNextMode">다음: 문장 도전 →</button>
+        <button class="cta mint" id="btnGoReview">③ 다시 보기로 가기 →</button>
+      </div>
+    </section>
+
+    <!-- ③ review -->
+    <section class="step-body" id="stepReview">
+      <p class="lead">🔄 카드로 익힌 표현을 떠올리며 다시 들어 봐요!</p>
+      <div class="video-box">
+        <iframe id="rFrame" title="Pip and Posy 다시 보기" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <button class="cta sun" id="btnReviewDone">복습 완료! 별 받기 ⭐</button>
+      <div class="review-done" id="reviewDoneBox" hidden>
+        <div class="bigstar" id="bigStar">⭐</div>
+        <div class="rd-text" id="reviewDoneText">복습 완료!</div>
+        <p class="rd-sub" id="reviewDoneSub"></p>
+        <button class="cta mint" id="btnNextEp">다음 편 보러 가기 →</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───── data ───── */
+const EPISODES = [
+ {
+  "id": "93VQ-O-nKG4",
+  "en": "Dino Egg Hunt",
+  "ko": "공룡 알 찾기",
+  "words": [
+   {
+    "en": "dinosaur",
+    "ko": "공룡",
+    "hint": "I like dinosaurs! 공룡을 좋아해요."
+   },
+   {
+    "en": "egg",
+    "ko": "알",
+    "hint": "A big egg! 큰 알이에요."
+   },
+   {
+    "en": "hunt",
+    "ko": "찾다, 사냥",
+    "hint": "Let's go on an egg hunt! 알 찾으러 가요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Look! I found a dino egg!",
+    "ko": "봐! 공룡 알을 찾았어!",
+    "hint": "찾았을 때는 I found ~ 라고 말해요."
+   },
+   {
+    "en": "This egg is big and green.",
+    "ko": "이 알은 크고 초록색이야.",
+    "hint": "크기와 색을 이어서 말해요: big and green."
+   }
+  ],
+  "questions": [
+   {
+    "en": "What is inside the egg?",
+    "ko": "알 안에 무엇이 있을까?",
+    "answer": "Maybe a baby dinosaur! 아기 공룡일지도 몰라요!"
+   },
+   {
+    "en": "Whose egg is it?",
+    "ko": "이 알은 누구의 알일까?",
+    "answer": "It's a dinosaur's egg! 공룡의 알이에요."
+   }
+  ]
+ },
+ {
+  "id": "YH2zmaHnhAI",
+  "en": "Puddle Twins",
+  "ko": "물웅덩이 쌍둥이",
+  "words": [
+   {
+    "en": "puddle",
+    "ko": "물웅덩이",
+    "hint": "Splash in the puddle! 물웅덩이에서 첨벙!"
+   },
+   {
+    "en": "rain",
+    "ko": "비",
+    "hint": "It's raining. 비가 와요."
+   },
+   {
+    "en": "boots",
+    "ko": "장화",
+    "hint": "Put on your boots. 장화를 신어요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "It's raining today.",
+    "ko": "오늘 비가 와요.",
+    "hint": "날씨는 It's + raining / sunny / snowy 로 말해요."
+   },
+   {
+    "en": "We splash in the puddles!",
+    "ko": "우리 물웅덩이에서 첨벙첨벙 뛰어!",
+    "hint": "splash = 첨벙거리다"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do you wear in the rain?",
+    "ko": "비 오는 날에는 무엇을 신을까?",
+    "answer": "I wear rain boots! 장화를 신어요."
+   },
+   {
+    "en": "Do you like rainy days?",
+    "ko": "비 오는 날 좋아해?",
+    "answer": "Yes, I like puddles! 응, 물웅덩이 좋아!"
+   }
+  ]
+ },
+ {
+  "id": "C-jk0jd2nm4",
+  "en": "Pancake Pals",
+  "ko": "팬케이크 친구들",
+  "words": [
+   {
+    "en": "pancake",
+    "ko": "팬케이크",
+    "hint": "Yummy pancakes! 맛있는 팬케이크!"
+   },
+   {
+    "en": "flip",
+    "ko": "뒤집다",
+    "hint": "Flip the pancake! 팬케이크를 뒤집어!"
+   },
+   {
+    "en": "plate",
+    "ko": "접시",
+    "hint": "Put it on the plate. 접시에 올려요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Let's make pancakes!",
+    "ko": "팬케이크 만들자!",
+    "hint": "같이 하자고 할 때는 Let's + 동사!"
+   },
+   {
+    "en": "My pancake is very big.",
+    "ko": "내 팬케이크는 아주 커.",
+    "hint": "very big = 아주 큰"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do you put on a pancake?",
+    "ko": "팬케이크에 무엇을 올릴까?",
+    "answer": "I put honey on my pancake! 꿀을 올려요."
+   },
+   {
+    "en": "Can you flip a pancake?",
+    "ko": "팬케이크를 뒤집을 수 있어?",
+    "answer": "Yes, I can! Up and flip! 응, 할 수 있어!"
+   }
+  ]
+ },
+ {
+  "id": "7Eqeulrqels",
+  "en": "Snow Thanks",
+  "ko": "눈 고마워",
+  "words": [
+   {
+    "en": "snow",
+    "ko": "눈",
+    "hint": "Look at the snow! 눈을 봐!"
+   },
+   {
+    "en": "snowman",
+    "ko": "눈사람",
+    "hint": "Let's make a snowman. 눈사람 만들자."
+   },
+   {
+    "en": "cold",
+    "ko": "추운",
+    "hint": "Brrr! It's cold. 으아, 추워요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "It's snowing outside!",
+    "ko": "밖에 눈이 와요!",
+    "hint": "snowing = 눈이 오는 중"
+   },
+   {
+    "en": "Thank you, snow!",
+    "ko": "고마워, 눈아!",
+    "hint": "Thank you, ~ ! 고마워, ~아!"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What can you make with snow?",
+    "ko": "눈으로 무엇을 만들 수 있어?",
+    "answer": "I can make a snowman! 눈사람을 만들 수 있어요."
+   },
+   {
+    "en": "How is the weather?",
+    "ko": "날씨가 어때?",
+    "answer": "It's cold and snowy! 춥고 눈이 와요."
+   }
+  ]
+ },
+ {
+  "id": "ai18e_sQlGU",
+  "en": "Bob Balloon",
+  "ko": "밥 풍선",
+  "words": [
+   {
+    "en": "balloon",
+    "ko": "풍선",
+    "hint": "A red balloon! 빨간 풍선!"
+   },
+   {
+    "en": "blow",
+    "ko": "불다, 불어넣다",
+    "hint": "Blow up the balloon. 풍선을 불어."
+   },
+   {
+    "en": "float",
+    "ko": "둥둥 뜨다",
+    "hint": "The balloon floats up. 풍선이 둥둥 떠요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Hold the balloon tight!",
+    "ko": "풍선을 꼭 잡아!",
+    "hint": "tight = 꼭, 단단히"
+   },
+   {
+    "en": "Oh no! The balloon is flying away!",
+    "ko": "이런! 풍선이 날아가요!",
+    "hint": "is flying away = 날아가고 있어"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What color is your balloon?",
+    "ko": "네 풍선은 무슨 색이야?",
+    "answer": "My balloon is blue! 내 풍선은 파란색이에요."
+   },
+   {
+    "en": "What goes up in the sky?",
+    "ko": "하늘로 올라가는 것은 무엇일까?",
+    "answer": "A balloon goes up! 풍선이 올라가요."
+   }
+  ]
+ },
+ {
+  "id": "Y8RRrUNSsBk",
+  "en": "Star Search",
+  "ko": "별 찾기",
+  "words": [
+   {
+    "en": "star",
+    "ko": "별",
+    "hint": "Twinkle, twinkle, star! 반짝반짝 별!"
+   },
+   {
+    "en": "sky",
+    "ko": "하늘",
+    "hint": "Look up at the sky. 하늘을 올려다봐."
+   },
+   {
+    "en": "bright",
+    "ko": "밝은",
+    "hint": "The star is bright! 별이 밝아!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "I see a shiny star.",
+    "ko": "반짝이는 별이 보여.",
+    "hint": "shiny = 반짝이는"
+   },
+   {
+    "en": "Can you find the star?",
+    "ko": "별을 찾을 수 있어?",
+    "hint": "Can you ~ ? ~할 수 있어?"
+   }
+  ],
+  "questions": [
+   {
+    "en": "Where are the stars?",
+    "ko": "별은 어디에 있을까?",
+    "answer": "They are in the night sky! 밤하늘에 있어요."
+   },
+   {
+    "en": "What shines in the sky at night?",
+    "ko": "밤하늘에서 반짝이는 것은?",
+    "answer": "The stars shine! 별이 반짝여요."
+   }
+  ]
+ },
+ {
+  "id": "pNRhdFX9tO4",
+  "en": "Silly Hats",
+  "ko": "웃긴 모자들",
+  "words": [
+   {
+    "en": "hat",
+    "ko": "모자",
+    "hint": "Put on your hat. 모자를 써요."
+   },
+   {
+    "en": "silly",
+    "ko": "웃기는, 엉뚱한",
+    "hint": "A silly hat! 웃기는 모자!"
+   },
+   {
+    "en": "wear",
+    "ko": "입다, 쓰다",
+    "hint": "I wear a big hat. 나는 큰 모자를 써."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Ha ha! Look at my silly hat!",
+    "ko": "하하! 내 웃긴 모자 좀 봐!",
+    "hint": "Look at ~ = ~을 봐"
+   },
+   {
+    "en": "Whose hat is this?",
+    "ko": "이건 누구 모자야?",
+    "hint": "Whose ~ ? 누구의 ~?"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do you wear on your head?",
+    "ko": "머리에 무엇을 쓸까?",
+    "answer": "I wear a hat on my head! 머리에 모자를 써요."
+   },
+   {
+    "en": "Do you like silly hats?",
+    "ko": "웃긴 모자 좋아해?",
+    "answer": "Yes, silly hats are funny! 응, 웃겨!"
+   }
+  ]
+ },
+ {
+  "id": "zXsGse1LcxM",
+  "en": "Bug Hotel",
+  "ko": "곤충 호텔",
+  "words": [
+   {
+    "en": "bug",
+    "ko": "벌레, 곤충",
+    "hint": "Look at the little bug! 작은 벌레를 봐!"
+   },
+   {
+    "en": "ladybug",
+    "ko": "무당벌레",
+    "hint": "A red ladybug! 빨간 무당벌레!"
+   },
+   {
+    "en": "ant",
+    "ko": "개미",
+    "hint": "The ants are busy. 개미들이 바빠요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Let's build a bug hotel!",
+    "ko": "곤충 호텔을 짓자!",
+    "hint": "build = 짓다, 만들다"
+   },
+   {
+    "en": "The bugs live in the hotel.",
+    "ko": "벌레들이 호텔에 살아.",
+    "hint": "live in ~ = ~에 살다"
+   }
+  ],
+  "questions": [
+   {
+    "en": "Where do bugs live?",
+    "ko": "곤충은 어디에 살까?",
+    "answer": "They live in a bug hotel! 곤충 호텔에 살아요."
+   },
+   {
+    "en": "How many legs does an ant have?",
+    "ko": "개미는 다리가 몇 개일까?",
+    "answer": "An ant has six legs! 여섯 개예요."
+   }
+  ]
+ },
+ {
+  "id": "hSRu0u4Cto4",
+  "en": "Roller Skates",
+  "ko": "롤러스케이트",
+  "words": [
+   {
+    "en": "skate",
+    "ko": "스케이트를 타다",
+    "hint": "I can skate! 나 스케이트 탈 수 있어!"
+   },
+   {
+    "en": "roll",
+    "ko": "굴러가다",
+    "hint": "The wheels roll. 바퀴가 굴러가요."
+   },
+   {
+    "en": "fast",
+    "ko": "빠른",
+    "hint": "Zoom! So fast! 쌩쌩! 너무 빨라!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Put on your roller skates.",
+    "ko": "롤러스케이트를 신어.",
+    "hint": "put on = (신발·옷을) 신다, 입다"
+   },
+   {
+    "en": "I can roll really fast!",
+    "ko": "나 정말 빨리 굴러갈 수 있어!",
+    "hint": "really fast = 정말 빨리"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do roller skates have?",
+    "ko": "롤러스케이트에는 무엇이 있을까?",
+    "answer": "They have wheels! 바퀴가 있어요."
+   },
+   {
+    "en": "Is it easy to roller skate?",
+    "ko": "롤러스케이트 타기 쉬워?",
+    "answer": "Not at first. But I can practice! 처음엔 어려워. 연습하면 돼!"
+   }
+  ]
+ },
+ {
+  "id": "FJ660mgst4k",
+  "en": "The Winter Show",
+  "ko": "겨울 공연",
+  "words": [
+   {
+    "en": "winter",
+    "ko": "겨울",
+    "hint": "Winter is here! 겨울이 왔어요!"
+   },
+   {
+    "en": "show",
+    "ko": "공연",
+    "hint": "Let's watch the show! 공연을 보자!"
+   },
+   {
+    "en": "stage",
+    "ko": "무대",
+    "hint": "Stand on the stage. 무대에 서요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "The winter show is today!",
+    "ko": "오늘은 겨울 공연이야!",
+    "hint": "~ is today = 오늘은 ~이야"
+   },
+   {
+    "en": "Welcome to our show!",
+    "ko": "우리 공연에 온 걸 환영해!",
+    "hint": "Welcome to ~ = ~에 온 걸 환영해"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What season is it?",
+    "ko": "지금은 무슨 계절일까?",
+    "answer": "It's winter! 겨울이에요."
+   },
+   {
+    "en": "Who is on the stage?",
+    "ko": "무대 위에는 누가 있을까?",
+    "answer": "Pip and Posy are on the stage! 핍과 포지가 무대에 있어요."
+   }
+  ]
+ },
+ {
+  "id": "XwcMjrt5M9w",
+  "en": "Save the Worms",
+  "ko": "지렁이를 구해요",
+  "words": [
+   {
+    "en": "worm",
+    "ko": "지렁이",
+    "hint": "Wiggly worm! 꼼지락 지렁이!"
+   },
+   {
+    "en": "save",
+    "ko": "구하다",
+    "hint": "Save the worms! 지렁이를 구해요!"
+   },
+   {
+    "en": "wet",
+    "ko": "젖은",
+    "hint": "The ground is wet. 땅이 젖어 있어요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Oh no! The worms are in the rain!",
+    "ko": "이런! 지렁이들이 비를 맞고 있어!",
+    "hint": "in the rain = 비를 맞으며"
+   },
+   {
+    "en": "Let's save them together!",
+    "ko": "함께 구하자!",
+    "hint": "together = 함께"
+   }
+  ],
+  "questions": [
+   {
+    "en": "Where do worms live?",
+    "ko": "지렁이는 어디에 살까?",
+    "answer": "They live in the soil! 흙 속에 살아요."
+   },
+   {
+    "en": "What is long and wiggly?",
+    "ko": "길고 꼼지락거리는 것은?",
+    "answer": "A worm is long and wiggly! 지렁이예요."
+   }
+  ]
+ },
+ {
+  "id": "bRNlUI-TF1I",
+  "en": "Swapsies",
+  "ko": "장난감 바꾸기",
+  "words": [
+   {
+    "en": "swap",
+    "ko": "바꾸다",
+    "hint": "Let's swap! 바꾸자!"
+   },
+   {
+    "en": "share",
+    "ko": "나누다",
+    "hint": "Share your toys. 장난감을 나눠."
+   },
+   {
+    "en": "mine",
+    "ko": "내 것",
+    "hint": "It's mine! 내 거야!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Can I swap this for that?",
+    "ko": "이걸 저걸로 바꿀 수 있어?",
+    "hint": "swap A for B = A를 B와 바꾸다"
+   },
+   {
+    "en": "Sharing is more fun!",
+    "ko": "나누면 더 재미있어!",
+    "hint": "more fun = 더 재미있는"
+   }
+  ],
+  "questions": [
+   {
+    "en": "Do you share your toys?",
+    "ko": "장난감을 나눠?",
+    "answer": "Yes, I share with my friends! 친구와 나눠요."
+   },
+   {
+    "en": "What does 'swap' mean?",
+    "ko": "'swap'은 무슨 뜻일까?",
+    "answer": "Swap means trade! 바꾼다는 뜻이에요."
+   }
+  ]
+ },
+ {
+  "id": "HaYnE1wpw6w",
+  "en": "The Present",
+  "ko": "선물",
+  "words": [
+   {
+    "en": "present",
+    "ko": "선물",
+    "hint": "A present for you! 너에게 주는 선물!"
+   },
+   {
+    "en": "box",
+    "ko": "상자",
+    "hint": "Open the box. 상자를 열어."
+   },
+   {
+    "en": "ribbon",
+    "ko": "리본",
+    "hint": "A big red ribbon. 큰 빨간 리본."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "I have a present for you!",
+    "ko": "너에게 줄 선물이 있어!",
+    "hint": "for you = 너에게"
+   },
+   {
+    "en": "Thank you so much!",
+    "ko": "정말 고마워!",
+    "hint": "Thank you so much = 정말 고마워"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What is in the box?",
+    "ko": "상자 안에는 무엇이 있을까?",
+    "answer": "Maybe a toy car! 자동차 장난감일지도 몰라."
+   },
+   {
+    "en": "What do you say when you get a gift?",
+    "ko": "선물을 받으면 뭐라고 할까?",
+    "answer": "Thank you! 고마워!"
+   }
+  ]
+ },
+ {
+  "id": "q2a2yoIu06Y",
+  "en": "Fishy Birthday",
+  "ko": "생일 파티",
+  "words": [
+   {
+    "en": "birthday",
+    "ko": "생일",
+    "hint": "Happy birthday! 생일 축하해!"
+   },
+   {
+    "en": "cake",
+    "ko": "케이크",
+    "hint": "A big birthday cake! 큰 생일 케이크!"
+   },
+   {
+    "en": "candle",
+    "ko": "양초",
+    "hint": "Blow out the candles. 초를 불어서 꺼."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Happy birthday to you!",
+    "ko": "생일 축하해!",
+    "hint": "생일 노래 첫 소절이에요."
+   },
+   {
+    "en": "Let's make a wish!",
+    "ko": "소원을 빌자!",
+    "hint": "make a wish = 소원을 빌다"
+   }
+  ],
+  "questions": [
+   {
+    "en": "How old are you?",
+    "ko": "너는 몇 살이야?",
+    "answer": "I am seven years old! 나는 일곱 살이에요."
+   },
+   {
+    "en": "What do we blow out on a birthday?",
+    "ko": "생일에 무엇을 불어서 끌까?",
+    "answer": "We blow out the candles! 초를 꺼요."
+   }
+  ]
+ },
+ {
+  "id": "FofjTVdLWFI",
+  "en": "Mega Den",
+  "ko": "아지트 만들기",
+  "words": [
+   {
+    "en": "den",
+    "ko": "아지트, 동굴",
+    "hint": "Let's make a den! 아지트를 만들자!"
+   },
+   {
+    "en": "blanket",
+    "ko": "담요",
+    "hint": "Grab a blanket. 담요를 가져와."
+   },
+   {
+    "en": "build",
+    "ko": "짓다, 만들다",
+    "hint": "We build a big den. 우리는 큰 아지트를 만들어."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "This is our secret den!",
+    "ko": "여기가 우리 비밀 아지트야!",
+    "hint": "secret = 비밀의"
+   },
+   {
+    "en": "Put the blanket over the chairs.",
+    "ko": "의자 위에 담요를 덮어.",
+    "hint": "over = ~ 위로 덮어서"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What can you use to make a den?",
+    "ko": "아지트를 만들려면 무엇을 쓸까?",
+    "answer": "Chairs and blankets! 의자와 담요요."
+   },
+   {
+    "en": "Who is in the den?",
+    "ko": "아지트 안에는 누가 있을까?",
+    "answer": "Pip and Posy are in the den! 핍과 포지가 있어요."
+   }
+  ]
+ },
+ {
+  "id": "Y1FazvIIqjs",
+  "en": "Robo Posy",
+  "ko": "로봇 포지",
+  "words": [
+   {
+    "en": "robot",
+    "ko": "로봇",
+    "hint": "I am a robot! 나는 로봇이야!"
+   },
+   {
+    "en": "beep",
+    "ko": "삐- 소리",
+    "hint": "Beep, beep! 삐, 삐!"
+   },
+   {
+    "en": "machine",
+    "ko": "기계",
+    "hint": "It's a cool machine! 멋진 기계야!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Robo Posy is ready!",
+    "ko": "로봇 포지 준비 완료!",
+    "hint": "ready = 준비된"
+   },
+   {
+    "en": "Beep, beep! I am a robot.",
+    "ko": "삐, 삐! 나는 로봇이야.",
+    "hint": "로봇 목소리로 따라 말해 봐요!"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What does a robot say?",
+    "ko": "로봇은 무슨 소리를 낼까?",
+    "answer": "Beep, beep! 삐, 삐!"
+   },
+   {
+    "en": "What can a robot do?",
+    "ko": "로봇은 무엇을 할 수 있을까?",
+    "answer": "A robot can walk and talk! 걷고 말할 수 있어요."
+   }
+  ]
+ },
+ {
+  "id": "xN08FvZdPMQ",
+  "en": "Midnight Snack",
+  "ko": "한밤중 간식",
+  "words": [
+   {
+    "en": "snack",
+    "ko": "간식",
+    "hint": "A midnight snack! 한밤중 간식!"
+   },
+   {
+    "en": "midnight",
+    "ko": "한밤중",
+    "hint": "It's midnight. 한밤중이에요."
+   },
+   {
+    "en": "hungry",
+    "ko": "배고픈",
+    "hint": "I'm hungry! 나 배고파!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "I'm hungry in the night.",
+    "ko": "밤에 배가 고파.",
+    "hint": "in the night = 밤에"
+   },
+   {
+    "en": "Let's find a snack!",
+    "ko": "간식을 찾아보자!",
+    "hint": "find = 찾다"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do you eat when you are hungry?",
+    "ko": "배고플 때 무엇을 먹어?",
+    "answer": "I eat an apple! 사과를 먹어요."
+   },
+   {
+    "en": "What do we call a snack you eat at night?",
+    "ko": "밤에 먹는 간식은 뭐라고 할까?",
+    "answer": "A midnight snack! 한밤중 간식이에요."
+   }
+  ]
+ },
+ {
+  "id": "pKfiUlc1-ms",
+  "en": "Mystery Artist!",
+  "ko": "수수께끼 화가",
+  "words": [
+   {
+    "en": "paint",
+    "ko": "물감, 칠하다",
+    "hint": "Let's paint! 그림 그리자!"
+   },
+   {
+    "en": "brush",
+    "ko": "붓",
+    "hint": "Use a brush. 붓을 써."
+   },
+   {
+    "en": "picture",
+    "ko": "그림",
+    "hint": "A beautiful picture! 아름다운 그림!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Who painted this picture?",
+    "ko": "누가 이 그림을 그렸을까?",
+    "hint": "painted = 그렸다 (과거)"
+   },
+   {
+    "en": "It's a mystery!",
+    "ko": "수수께끼야!",
+    "hint": "mystery = 수수께끼, 미스터리"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What colors do you like?",
+    "ko": "무슨 색을 좋아해?",
+    "answer": "I like red and blue! 빨강과 파랑을 좋아해요."
+   },
+   {
+    "en": "What do you need to paint?",
+    "ko": "그림을 그리려면 무엇이 필요할까?",
+    "answer": "I need paint and a brush! 물감과 붓이 필요해요."
+   }
+  ]
+ },
+ {
+  "id": "UQdvRKqeBtM",
+  "en": "Witches Potion",
+  "ko": "마녀의 물약",
+  "words": [
+   {
+    "en": "potion",
+    "ko": "물약",
+    "hint": "A magic potion! 마법 물약!"
+   },
+   {
+    "en": "witch",
+    "ko": "마녀",
+    "hint": "A funny witch! 웃긴 마녀!"
+   },
+   {
+    "en": "magic",
+    "ko": "마법",
+    "hint": "Magic, magic! 마법이야!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Stir, stir the potion!",
+    "ko": "물약을 저어, 저어!",
+    "hint": "stir = 젓다"
+   },
+   {
+    "en": "What is in the pot?",
+    "ko": "냄비 안에 무엇이 있을까?",
+    "hint": "in the pot = 냄비 안에"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What color is your potion?",
+    "ko": "네 물약은 무슨 색이야?",
+    "answer": "It's green and purple! 초록색이고 보라색이야."
+   },
+   {
+    "en": "What do you say when you do magic?",
+    "ko": "마법을 부릴 때 뭐라고 할까?",
+    "answer": "Abracadabra! 아브라카다브라!"
+   }
+  ]
+ },
+ {
+  "id": "HZNyiyhr2sk",
+  "en": "Croc Attack",
+  "ko": "악어 공격",
+  "words": [
+   {
+    "en": "crocodile",
+    "ko": "악어",
+    "hint": "A big crocodile! 큰 악어!"
+   },
+   {
+    "en": "teeth",
+    "ko": "이, 이빨",
+    "hint": "Look at those teeth! 저 이빨들 좀 봐!"
+   },
+   {
+    "en": "brave",
+    "ko": "용감한",
+    "hint": "Be brave! 용감해져!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Watch out! It's a crocodile!",
+    "ko": "조심해! 악어야!",
+    "hint": "Watch out! = 조심해!"
+   },
+   {
+    "en": "Don't be scared. Let's be brave!",
+    "ko": "무서워하지 마. 용감해지자!",
+    "hint": "Don't be scared = 무서워하지 마"
+   }
+  ],
+  "questions": [
+   {
+    "en": "Where do crocodiles live?",
+    "ko": "악어는 어디에 살까?",
+    "answer": "They live near the river! 강 근처에 살아요."
+   },
+   {
+    "en": "What does a crocodile have?",
+    "ko": "악어에게는 무엇이 있을까?",
+    "answer": "It has big teeth! 커다란 이빨이 있어요."
+   }
+  ]
+ },
+ {
+  "id": "wgg_f1vDNg4",
+  "en": "Picture Perfect",
+  "ko": "완벽한 사진",
+  "words": [
+   {
+    "en": "photo",
+    "ko": "사진",
+    "hint": "Take a photo! 사진 찍어!"
+   },
+   {
+    "en": "camera",
+    "ko": "카메라",
+    "hint": "Smile for the camera! 카메라 보고 웃어!"
+   },
+   {
+    "en": "smile",
+    "ko": "웃다, 미소",
+    "hint": "Big smile! 활짝 웃어!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Say cheese! Take a picture!",
+    "ko": "치즈! 사진 찍자!",
+    "hint": "사진 찍을 때 Say cheese!"
+   },
+   {
+    "en": "It's picture perfect!",
+    "ko": "완벽한 사진이야!",
+    "hint": "perfect = 완벽한"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What do you say for a photo?",
+    "ko": "사진 찍을 때 뭐라고 할까?",
+    "answer": "Say cheese! 치즈!"
+   },
+   {
+    "en": "What do you take a photo with?",
+    "ko": "사진을 무엇으로 찍을까?",
+    "answer": "With a camera! 카메라로 찍어요."
+   }
+  ]
+ },
+ {
+  "id": "4b2aS231Y9A",
+  "en": "Dragon Tale",
+  "ko": "용 이야기",
+  "words": [
+   {
+    "en": "dragon",
+    "ko": "용",
+    "hint": "A little dragon! 작은 용!"
+   },
+   {
+    "en": "story",
+    "ko": "이야기",
+    "hint": "Tell me a story. 이야기해 줘."
+   },
+   {
+    "en": "roar",
+    "ko": "으르렁거리다",
+    "hint": "Roar! Like a dragon! 으르렁! 용처럼!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Once upon a time, there was a dragon.",
+    "ko": "옛날 옛적에 용이 살았어요.",
+    "hint": "Once upon a time = 옛날 옛적에"
+   },
+   {
+    "en": "The dragon is my friend.",
+    "ko": "용은 내 친구야.",
+    "hint": "my friend = 내 친구"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What is your favorite story?",
+    "ko": "네가 제일 좋아하는 이야기는 뭐야?",
+    "answer": "My favorite story is about a dragon! 용 이야기예요."
+   },
+   {
+    "en": "What sound does a dragon make?",
+    "ko": "용은 무슨 소리를 낼까?",
+    "answer": "Roar! 으르렁!"
+   }
+  ]
+ },
+ {
+  "id": "HxtQkmtomB8",
+  "en": "The Lost Frog",
+  "ko": "잃어버린 개구리",
+  "words": [
+   {
+    "en": "frog",
+    "ko": "개구리",
+    "hint": "Hop, hop, frog! 폴짝폴짝 개구리!"
+   },
+   {
+    "en": "lost",
+    "ko": "잃어버린",
+    "hint": "I lost my frog! 내 개구리를 잃어버렸어!"
+   },
+   {
+    "en": "find",
+    "ko": "찾다",
+    "hint": "Let's find it! 찾아보자!"
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Where is my frog?",
+    "ko": "내 개구리는 어디 있지?",
+    "hint": "Where is ~ ? ~는 어디 있어?"
+   },
+   {
+    "en": "Don't worry. We can find it.",
+    "ko": "걱정 마. 찾을 수 있어.",
+    "hint": "Don't worry = 걱정 마"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What does a frog do?",
+    "ko": "개구리는 무엇을 할까?",
+    "answer": "It hops and jumps! 폴짝폴짝 뛰어요."
+   },
+   {
+    "en": "Where might the frog be?",
+    "ko": "개구리는 어디에 있을까?",
+    "answer": "Maybe in the pond! 연못에 있을지도 몰라."
+   }
+  ]
+ },
+ {
+  "id": "gaZYKW102CU",
+  "en": "Boat Buddies!",
+  "ko": "배 친구들",
+  "words": [
+   {
+    "en": "boat",
+    "ko": "배",
+    "hint": "Let's sail the boat! 배를 띄우자!"
+   },
+   {
+    "en": "sail",
+    "ko": "항해하다, 돛",
+    "hint": "The boat can sail! 배가 항해할 수 있어!"
+   },
+   {
+    "en": "water",
+    "ko": "물",
+    "hint": "It floats on the water. 물 위에 떠요."
+   }
+  ],
+  "sentences": [
+   {
+    "en": "Let's sail on the water!",
+    "ko": "물 위에서 배를 띄우자!",
+    "hint": "on the water = 물 위에"
+   },
+   {
+    "en": "Row, row, row your boat!",
+    "ko": "노 저어, 배를 저어!",
+    "hint": "row = 노를 젓다"
+   }
+  ],
+  "questions": [
+   {
+    "en": "What floats on the water?",
+    "ko": "물 위에 뜨는 것은?",
+    "answer": "A boat floats on the water! 배가 물 위에 떠요."
+   },
+   {
+    "en": "Who is in the boat?",
+    "ko": "배에는 누가 타고 있을까?",
+    "answer": "Pip and Posy are in the boat! 핍과 포지가 타고 있어요."
+   }
+  ]
+ }
+];
+const MODES = [
+  {key:'words',     label:'단어', chip:'단어', back:'뜻'},
+  {key:'sentences', label:'문장', chip:'문장', back:'해석'},
+  {key:'questions', label:'질문', chip:'질문', back:'질문 뜻'}
+];
+const MODE_KEYS = ['words','sentences','questions'];
+
+/* ───── storage ───── */
+const KEY = 'pip_posy_theater_v1';
+let state = loadState();
+function loadState(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if(!s || typeof s !== 'object') return {eps:{}}; if(!s.eps) s.eps = {}; return s; }
+  catch(e){ return {eps:{}}; }
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function rec(id){
+  if(!state.eps[id]) state.eps[id] = {w:false, c:false, r:false, modes:{}};
+  const r = state.eps[id];
+  if(!r.modes) r.modes = {};
+  return r;
+}
+function isDone(id){ const r = state.eps[id]; return !!(r && r.w && r.c && r.r); }
+function allModes(id){ const m = (state.eps[id] || {}).modes || {}; return MODE_KEYS.every(k => !!m[k]); }
+
+/* ───── dom ───── */
+const $ = id => document.getElementById(id);
+const els = {
+  doneCount:$('doneCount'), totalCount:$('totalCount'), starCount:$('starCount'), bar:$('bar'), barLabel:$('barLabel'),
+  cntAll:$('cntAll'), cntTodo:$('cntTodo'), cntDone:$('cntDone'), grid:$('grid'),
+  modal:$('modal'), backdrop:$('backdrop'), mClose:$('mClose'), mEp:$('mEp'), mTitle:$('mTitle'), mSub:$('mSub'),
+  stepVideo:$('stepVideo'), stepCards:$('stepCards'), stepReview:$('stepReview'),
+  vFrame:$('vFrame'), rFrame:$('rFrame'), vLead:$('vLead'), btnWatched:$('btnWatched'), watchedNote:$('watchedNote'),
+  modeChips:$('modeChips'), cardPlay:$('cardPlay'), cardDone:$('cardDone'),
+  cardCount:$('cardCount'), timerNum:$('timerNum'), timerFill:$('timerFill'),
+  flip:$('flip'), kickerFront:$('kickerFront'), frontWord:$('frontWord'), kickerBack:$('kickerBack'),
+  backMain:$('backMain'), backHint:$('backHint'), ansWrap:$('ansWrap'), ansText:$('ansText'),
+  btnListen:$('btnListen'), btnReveal:$('btnReveal'), btnGot:$('btnGot'), btnAgain:$('btnAgain'),
+  doneEmoji:$('doneEmoji'), doneTitle:$('doneTitle'), doneSub:$('doneSub'), btnNextMode:$('btnNextMode'), btnGoReview:$('btnGoReview'),
+  btnReviewDone:$('btnReviewDone'), reviewDoneBox:$('reviewDoneBox'), bigStar:$('bigStar'),
+  reviewDoneText:$('reviewDoneText'), reviewDoneSub:$('reviewDoneSub'), btnNextEp:$('btnNextEp')
+};
+const stepTabs = Array.prototype.slice.call(document.querySelectorAll('.step-tab'));
+const filterTabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+/* ───── sound effects (WebAudio, guarded) ───── */
+let ac = null;
+function audioCtx(){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    if(!ac) ac = new C();
+    if(ac.state === 'suspended') ac.resume();
+    return ac;
+  }catch(e){ return null; }
+}
+function tone(freq, at, dur, type, vol){
+  const a = audioCtx(); if(!a) return;
+  try{
+    const t = a.currentTime + at;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+const SFX = {
+  flip(){ tone(520, 0, .12, 'triangle', .07); tone(700, .06, .14, 'triangle', .06); },
+  good(){ tone(660, 0, .1, 'sine', .09); tone(990, .09, .16, 'sine', .09); },
+  stamp(){ tone(440, 0, .11, 'sine', .09); tone(660, .1, .2, 'sine', .08); },
+  fanfare(){ [523, 659, 784, 1047, 1319].forEach((f,i)=>tone(f, i*.11, .3, 'triangle', .11)); tone(1568, .6, .5, 'triangle', .09); }
+};
+
+/* ───── speech (en-US) with iOS-safe guard ───── */
+const speechOK = ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance !== 'undefined');
+let voices = [];
+function loadVoices(){ try{ voices = speechOK ? (window.speechSynthesis.getVoices() || []) : []; }catch(e){ voices = []; } }
+if(speechOK){
+  loadVoices();
+  try{ window.speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+}
+function pickVoice(){
+  if(!voices.length) loadVoices();
+  if(!voices.length) return null;
+  const en = voices.filter(v => /^en/i.test(v.lang || ''));
+  const list = en.length ? en : voices;
+  const prefers = [/Samantha/i, /Google US English/i, /Microsoft (Aria|Jenny|Guy|Ana)/i, /Ava/i, /Allison/i, /en[-_]US/i];
+  for(const re of prefers){ const v = list.find(v => re.test(v.name || '') || re.test(v.lang || '')); if(v) return v; }
+  return list[0] || null;
+}
+function speak(text){
+  if(!speechOK || !text) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new window.SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.82; u.pitch = 1.05; u.volume = 1;
+    const v = pickVoice(); if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeech(){ try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){} }
+
+/* ───── confetti ───── */
+const CONF_COLORS = ['#FF7A59','#FFC94D','#2EB886','#63B9F5','#FF8FB1','#9C7BF0'];
+function confetti(n){
+  n = n || 40;
+  for(let i=0;i<n;i++){
+    const d = document.createElement('i');
+    d.className = 'confetti-piece';
+    const size = 8 + Math.random()*10;
+    d.style.left = (Math.random()*100) + 'vw';
+    d.style.width = size + 'px';
+    d.style.height = (size * (0.6 + Math.random()*0.8)) + 'px';
+    d.style.background = CONF_COLORS[i % CONF_COLORS.length];
+    d.style.borderRadius = Math.random() < .45 ? '50%' : '3px';
+    d.style.setProperty('--dx', ((Math.random()-.5)*160) + 'px');
+    d.style.animation = 'confFall ' + (1.7 + Math.random()*1.3) + 's linear ' + (Math.random()*0.25) + 's forwards';
+    document.body.appendChild(d);
+    setTimeout(function(){ d.remove(); }, 3400);
+  }
+}
+
+/* ───── header & grid ───── */
+let filter = 'all';
+
+function updateHeader(){
+  const n = EPISODES.length;
+  const done = EPISODES.filter(e => isDone(e.id)).length;
+  els.doneCount.textContent = done;
+  els.totalCount.textContent = n;
+  els.starCount.textContent = done;
+  const pct = n ? Math.round(done / n * 100) : 0;
+  els.bar.style.width = pct + '%';
+  els.barLabel.textContent = done === 0 ? '첫 번째 편을 골라 볼까요? 🐰'
+    : (done === n ? '모든 편 완료! 최고예요! 🏆' : done + ' / ' + n + ' 편 완료 · ' + pct + '%');
+  els.cntAll.textContent = n;
+  els.cntTodo.textContent = n - done;
+  els.cntDone.textContent = done;
+}
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+function renderGrid(){
+  const html = [];
+  EPISODES.forEach(function(ep, i){
+    const done = isDone(ep.id);
+    if(filter === 'todo' && done) return;
+    if(filter === 'done' && !done) return;
+    const r = state.eps[ep.id] || {};
+    html.push(
+      '<button class="ep' + (done ? ' done' : '') + '" data-id="' + ep.id + '" data-i="' + i + '" aria-label="EP ' + pad2(i+1) + ' ' + escapeAttr(ep.en) + ' ' + escapeAttr(ep.ko) + '">' +
+        '<div class="thumb">' +
+          '<img src="https://i.ytimg.com/vi/' + ep.id + '/hq720.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg\'">' +
+          '<span class="epnum">▶ EP ' + pad2(i+1) + '</span>' +
+          '<span class="starbadge">⭐</span>' +
+        '</div>' +
+        '<div class="titles">' +
+          '<div class="en">' + escapeHtml(ep.en) + '</div>' +
+          '<div class="ko">' + escapeHtml(ep.ko) + '</div>' +
+        '</div>' +
+        '<div class="stamps">' +
+          '<span class="stamp' + (r.w ? ' on' : '') + '">① 시청</span>' +
+          '<span class="stamp' + (r.c ? ' on' : '') + '">② 카드</span>' +
+          '<span class="stamp' + (r.r ? ' on' : '') + '">③ 다시<span class="hide-sm"> 보기</span></span>' +
+        '</div>' +
+      '</button>'
+    );
+  });
+  if(!html.length){
+    html.push('<div class="empty">' + (filter === 'done' ? '아직 완료한 편이 없어요. 첫 편을 골라 볼까요? 🐰' : '🎉 모든 편을 완료했어요! 최고예요!') + '</div>');
+  }
+  els.grid.innerHTML = html.join('');
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+els.grid.addEventListener('click', function(e){
+  const btn = e.target.closest ? e.target.closest('.ep') : null;
+  if(!btn) return;
+  const i = parseInt(btn.getAttribute('data-i'), 10);
+  if(!isNaN(i)) openEpisode(i);
+});
+
+filterTabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    filter = t.getAttribute('data-filter');
+    filterTabs.forEach(function(x){ x.classList.toggle('on', x === t); });
+    renderGrid();
+  });
+});
+
+/* ───── modal state ───── */
+let cur = null;      // {ep, index, step, mode, idx, flipped}
+let timerId = null;
+let timerStart = 0;
+const TIMER_MS = 5000;
+
+function clearTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+function frameUrl(id){ return 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1&enablejsapi=1'; }
+function mountFrame(f, id){
+  const url = frameUrl(id);
+  if(f.getAttribute('data-src') !== url){
+    f.setAttribute('data-src', url);
+    f.src = url;
+  }
+}
+function clearFrame(f){
+  if(f.getAttribute('src') && f.getAttribute('src') !== 'about:blank'){
+    f.setAttribute('data-src', '');
+    f.src = 'about:blank';
+  }
+}
+
+function openEpisode(i){
+  cur = { ep: EPISODES[i], index: i, step: null, mode: null, idx: 0, flipped: false, starGiven: false };
+  els.mEp.textContent = 'EP ' + pad2(i + 1);
+  els.mTitle.textContent = cur.ep.en;
+  els.mSub.textContent = cur.ep.ko;
+  els.modal.classList.add('open');
+  els.modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  updateStepTabs();
+  const r = state.eps[cur.ep.id] || {};
+  let step = 'video';
+  if(r.w && !r.c) step = 'cards';
+  else if(r.w && r.c && !r.r) step = 'review';
+  setStep(step);
+}
+function closeModal(){
+  clearTimer(); stopSpeech();
+  clearFrame(els.vFrame); clearFrame(els.rFrame);
+  els.modal.classList.remove('open');
+  els.modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked');
+  cur = null;
+}
+els.mClose.addEventListener('click', closeModal);
+els.backdrop.addEventListener('click', closeModal);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && cur) closeModal(); });
+
+function updateStepTabs(){
+  if(!cur) return;
+  const r = state.eps[cur.ep.id] || {};
+  stepTabs.forEach(function(t){
+    const s = t.getAttribute('data-step');
+    t.classList.toggle('on', s === cur.step);
+    t.classList.toggle('done', s === 'video' ? !!r.w : s === 'cards' ? !!r.c : !!r.r);
+  });
+}
+stepTabs.forEach(function(t){
+  t.addEventListener('click', function(){ if(cur) setStep(t.getAttribute('data-step')); });
+});
+
+function setStep(step){
+  if(!cur) return;
+  cur.step = step;
+  clearTimer(); stopSpeech();
+  els.stepVideo.classList.toggle('active', step === 'video');
+  els.stepCards.classList.toggle('active', step === 'cards');
+  els.stepReview.classList.toggle('active', step === 'review');
+  updateStepTabs();
+  if(step === 'video'){
+    clearFrame(els.rFrame);
+    enterVideo();
+  } else if(step === 'cards'){
+    clearFrame(els.vFrame); clearFrame(els.rFrame);
+    enterCards();
+  } else {
+    clearFrame(els.vFrame);
+    enterReview();
+  }
+}
+
+/* ───── ① video ───── */
+function enterVideo(){
+  mountFrame(els.vFrame, cur.ep.id);
+  const r = state.eps[cur.ep.id] || {};
+  els.watchedNote.hidden = !r.w;
+  els.btnWatched.textContent = r.w ? '한 번 더 봤어요! → 5초 카드 놀이 시작 🃏' : '다 봤어요! → 5초 카드 놀이 시작 🃏';
+}
+els.btnWatched.addEventListener('click', function(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  if(!r.w){ r.w = true; saveState(); SFX.stamp(); updateAll(); }
+  setStep('cards');
+});
+
+/* ───── ② cards ───── */
+function enterCards(){
+  renderChips();
+  let m = cur.mode;
+  if(!m){
+    m = MODE_KEYS.find(function(k){ return !rec(cur.ep.id).modes[k]; }) || 'words';
+  }
+  selectMode(m);
+}
+
+function renderChips(){
+  const ep = cur.ep;
+  const done = rec(ep.id).modes;
+  els.modeChips.innerHTML = MODES.map(function(m){
+    const n = ep[m.key].length;
+    const isOn = cur.mode === m.key;
+    const isDone = !!done[m.key];
+    return '<button class="chip' + (isOn ? ' on' : '') + (isDone ? ' done' : '') + '" data-mode="' + m.key + '">' +
+      m.label + ' ' + n + '장' + (isDone ? '<span class="ck">✓</span>' : '') + '</button>';
+  }).join('');
+}
+els.modeChips.addEventListener('click', function(e){
+  const c = e.target.closest ? e.target.closest('.chip') : null;
+  if(!c || !cur) return;
+  selectMode(c.getAttribute('data-mode'));
+});
+
+function selectMode(key){
+  if(!cur) return;
+  cur.mode = key; cur.idx = 0; cur.flipped = false;
+  renderChips();
+  els.cardDone.hidden = true;
+  els.cardPlay.style.display = 'flex';
+  showCard(true);
+}
+
+function sizeClass(text){
+  const len = (text || '').length;
+  if(len > 44) return 'xs';
+  if(len > 24) return 'sm';
+  return '';
+}
+function koSizeClass(text){ return (text || '').length > 14 ? 'long' : ''; }
+
+function currentCard(){
+  return cur.ep[cur.mode][cur.idx];
+}
+function currentModeMeta(){
+  return MODES.find(function(m){ return m.key === cur.mode; });
+}
+
+function showCard(){
+  const meta = currentModeMeta();
+  const card = currentCard();
+  if(!card) return;
+  cur.flipped = false;
+  els.flip.classList.remove('flipped');
+  els.kickerFront.textContent = meta.label;
+  els.frontWord.textContent = card.en;
+  els.frontWord.className = 'word ' + sizeClass(card.en);
+  els.kickerBack.textContent = meta.back;
+  els.backMain.textContent = card.ko;
+  els.backMain.className = 'backMain ' + koSizeClass(card.ko);
+  if(cur.mode === 'questions'){
+    els.backHint.hidden = true; els.backHint.textContent = '';
+    els.ansWrap.hidden = false; els.ansText.textContent = card.answer || '';
+  } else {
+    els.backHint.hidden = false; els.backHint.textContent = card.hint || '';
+    els.ansWrap.hidden = true; els.ansText.textContent = '';
+  }
+  els.btnListen.hidden = false; els.btnReveal.hidden = false;
+  els.btnGot.hidden = true; els.btnAgain.hidden = true;
+  els.cardCount.textContent = (cur.idx + 1) + ' / ' + cur.ep[cur.mode].length;
+  els.timerFill.classList.remove('done');
+  startTimer();
+  speak(card.en);
+}
+
+function startTimer(){
+  clearTimer();
+  if(cur.flipped) return;
+  timerStart = (window.performance && performance.now) ? performance.now() : Date.now();
+  els.timerNum.textContent = '5';
+  els.timerFill.style.width = '100%';
+  timerId = setInterval(function(){
+    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+    const left = Math.max(0, TIMER_MS - (now - timerStart));
+    els.timerFill.style.width = (left / TIMER_MS * 100) + '%';
+    els.timerNum.textContent = left > 0 ? String(Math.ceil(left / 1000)) : '👀';
+    if(left <= 0){ clearTimer(); if(cur && !cur.flipped) flipCard(); }
+  }, 100);
+}
+
+function flipCard(){
+  if(!cur || cur.flipped) return;
+  cur.flipped = true;
+  clearTimer();
+  els.flip.classList.add('flipped');
+  els.timerNum.textContent = '👀';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.add('done');
+  els.btnListen.hidden = true; els.btnReveal.hidden = true;
+  els.btnGot.hidden = false; els.btnAgain.hidden = false;
+  SFX.flip();
+}
+
+els.flip.addEventListener('click', function(){ if(cur && !cur.flipped) flipCard(); });
+els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(cur && !cur.flipped) flipCard(); } });
+els.btnReveal.addEventListener('click', function(){ flipCard(); });
+els.btnListen.addEventListener('click', function(){ if(cur) speak(currentCard().en); });
+
+els.btnGot.addEventListener('click', function(){
+  if(!cur) return;
+  SFX.good();
+  const list = cur.ep[cur.mode];
+  if(cur.idx < list.length - 1){
+    cur.idx++;
+    showCard();
+  } else {
+    finishMode();
+  }
+});
+els.btnAgain.addEventListener('click', function(){
+  if(!cur) return;
+  showCard();   // back to front, timer + voice restart
+});
+
+function finishMode(){
+  clearTimer(); stopSpeech();
+  const r = rec(cur.ep.id);
+  r.modes[cur.mode] = true;
+  renderChips();
+  const doneAll = allModes(cur.ep.id);
+  let newCardStage = false;
+  if(doneAll && !r.c){ r.c = true; newCardStage = true; }
+  saveState();
+  updateAll();
+
+  const meta = currentModeMeta();
+  const n = cur.ep[cur.mode].length;
+  els.cardPlay.style.display = 'none';
+  els.cardDone.hidden = false;
+  els.btnNextMode.hidden = true; els.btnGoReview.hidden = true;
+
+  if(doneAll){
+    els.doneEmoji.textContent = '🏆';
+    els.doneTitle.textContent = '카드 완료! 모든 카드를 알아요!';
+    els.doneSub.textContent = '이제 ③ 다시 보기로 가서 한 번 더 들어 봐요!';
+    els.btnGoReview.hidden = false;
+    SFX.fanfare(); confetti(70);
+    updateStepTabs();
+  } else {
+    const next = MODES[MODE_KEYS.indexOf(cur.mode) + 1] || MODES[0];
+    els.doneEmoji.textContent = '🎉';
+    els.doneTitle.textContent = meta.label + ' ' + n + '장 완벽해요!';
+    els.doneSub.textContent = '다음은 ' + next.label + '에 도전해 볼까요?';
+    els.btnNextMode.textContent = '다음: ' + next.label + ' 도전 →';
+    els.btnNextMode.hidden = false;
+    SFX.fanfare(); confetti(36);
+  }
+}
+els.btnNextMode.addEventListener('click', function(){
+  if(!cur) return;
+  const next = MODES[MODE_KEYS.indexOf(cur.mode) + 1] || MODES[0];
+  selectMode(next.key);
+});
+els.btnGoReview.addEventListener('click', function(){
+  if(!cur) return;
+  if(!allModes(cur.ep.id)) selectMode(cur.mode);
+  else setStep('review');
+});
+
+/* ───── ③ review ───── */
+function enterReview(){
+  mountFrame(els.rFrame, cur.ep.id);
+  renderReview();
+}
+function renderReview(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  els.btnReviewDone.hidden = false;
+  els.reviewDoneBox.hidden = true;
+  if(r.r){
+    els.btnReviewDone.hidden = true;
+    renderReviewBox();
+  }
+}
+function renderReviewBox(){
+  const r = rec(cur.ep.id);
+  els.reviewDoneBox.hidden = false;
+  if(isDone(cur.ep.id)){
+    els.bigStar.style.display = 'block';
+    els.reviewDoneText.textContent = '⭐ 별 스티커를 받았어요!';
+    els.reviewDoneSub.textContent = cur.ep.ko + ' 편을 모두 마쳤어요! 대단해요!';
+  } else if(!r.w || !r.c){
+    els.bigStar.style.display = 'none';
+    els.reviewDoneText.textContent = '✅ 복습 완료!';
+    els.reviewDoneSub.textContent = '영상 보기와 카드 놀이를 마치면 별 스티커를 받아요.';
+  } else {
+    els.bigStar.style.display = 'block';
+    els.reviewDoneText.textContent = '⭐ 별 스티커를 받았어요!';
+    els.reviewDoneSub.textContent = cur.ep.ko + ' 편을 모두 마쳤어요! 대단해요!';
+  }
+  const last = cur.index === EPISODES.length - 1;
+  els.btnNextEp.textContent = last ? '첫 번째 편으로 돌아가기 →' : '다음 편 보러 가기 →';
+}
+els.btnReviewDone.addEventListener('click', function(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  const wasDone = isDone(cur.ep.id);
+  const hadR = !!r.r;
+  r.r = true;
+  const nowDone = isDone(cur.ep.id);
+  saveState();
+  updateAll();
+  renderReviewBox();
+  if(wasDone || hadR) return;
+  if(nowDone){
+    SFX.fanfare(); confetti(80);
+    els.bigStar.style.animation = 'none';
+    void els.bigStar.offsetWidth;
+    els.bigStar.style.animation = '';
+    els.bigStar.style.display = 'block';
+  } else {
+    SFX.stamp();
+    els.bigStar.style.display = 'none';
+  }
+});
+els.btnNextEp.addEventListener('click', function(){
+  if(!cur) return;
+  const next = (cur.index + 1) % EPISODES.length;
+  closeModal();
+  setTimeout(function(){ openEpisode(next); }, 60);
+});
+
+/* ───── global update ───── */
+function updateAll(){
+  updateHeader();
+  renderGrid();
+  updateStepTabs();
+}
+
+/* ───── init ───── */
+updateAll();
+})();
+</script>
+</body>
+</html>
