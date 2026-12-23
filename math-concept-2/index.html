@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e6">
+<link rel="icon" href="data:,">
+<title>그림으로 개념 잡는 초등수학 2-1 · 2-2 영상 보드 · 해율이</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 400px at 20% -10%, #fff3d6 0%, rgba(255,243,214,0) 70%),
+      radial-gradient(900px 400px at 90% 0%, #e8f3ff 0%, rgba(232,243,255,0) 70%),
+      #fffaf0;
+    color:#22201d;
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:30;
+    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background:rgba(255,250,240,.95);
+    backdrop-filter:saturate(150%) blur(10px);
+    -webkit-backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid #f0e3cc;
+  }
+  .hrow{display:flex;align-items:center;gap:10px;max-width:1400px;margin:0 auto}
+  h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:900}
+  h1 span{font-size:13px;font-weight:700;color:#8a7f6c;display:block;margin-top:3px;letter-spacing:0}
+  .nextup{
+    margin-left:auto;flex:0 0 auto;
+    border:0;border-radius:999px;background:#22201d;color:#fff;
+    font-size:16px;font-weight:900;padding:11px 16px;min-height:48px;
+    box-shadow:0 6px 14px rgba(0,0,0,.16);cursor:pointer;white-space:nowrap;
+  }
+  .nextup:active{transform:scale(.97)}
+  .semtabs{display:flex;gap:8px;max-width:1400px;margin:8px auto 0}
+  .semtab{
+    flex:1;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:16px;min-height:54px;font-size:19px;font-weight:900;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .semtab small{font-size:14px;font-weight:800;opacity:.72}
+  .semtab.on{color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+  .semtab.on small{opacity:.92}
+  .semtab[data-sem="2-1"].on{background:#f5821f}
+  .semtab[data-sem="2-2"].on{background:#2f7de1}
+  .progwrap{display:flex;align-items:center;gap:10px;max-width:1400px;margin:8px auto 0}
+  .pbar{flex:1;height:12px;border-radius:999px;background:#efe4cf;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#e8402f,#f5821f,#f0b400,#2fae46,#2f7de1);
+    transition:width .35s ease}
+  #ptext{font-size:14px;font-weight:800;color:#6d6353;white-space:nowrap}
+
+  /* ---------- quick page jump ---------- */
+  #quick{max-width:1400px;margin:10px auto 0;padding:0 14px}
+  .qcard{background:#fff;border:1px solid #f1e7d5;border-radius:18px;padding:12px 12px 8px;
+    box-shadow:0 4px 16px rgba(94,75,42,.08)}
+  .qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qtop h2{font-size:17px;margin:0;font-weight:900;color:#5c5346;letter-spacing:-.01em}
+  .qform{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .qform input{width:108px;font-size:17px;font-weight:800;padding:8px 10px;border-radius:12px;
+    border:2px solid #e7dccb;min-height:46px;text-align:center;color:#22201d;background:#fffaf0}
+  .qform input:focus{outline:2px solid #f5821f;outline-offset:1px}
+  .qform button{border:0;border-radius:12px;background:#22201d;color:#fff;font-size:15px;font-weight:900;
+    min-height:46px;padding:0 14px;cursor:pointer;white-space:nowrap}
+  .qmsg{margin:4px 2px 0;font-size:14px;font-weight:800;color:#a4530f}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:999px;padding:9px 14px;font-size:16px;font-weight:900;min-height:46px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .chip.done{border-color:#bfe6c8;background:#e7f7ea;color:#1f7a3a}
+  .chip:active{transform:scale(.97)}
+  .unav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .unav::-webkit-scrollbar{display:none}
+  .uchip{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#3f3a33;
+    border-radius:999px;padding:8px 14px;font-size:15px;font-weight:900;min-height:44px;
+    cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;
+  }
+  .udot{width:12px;height:12px;border-radius:50%;background:var(--c,#888);flex:0 0 auto}
+
+  /* ---------- unit sections ---------- */
+  main{max-width:1400px;margin:6px auto 0;padding:0 14px}
+  .unit{margin-top:20px;scroll-margin-top:215px}
+  .uhead{display:flex;align-items:center;gap:10px;padding:0 2px 7px}
+  .unum{font-size:14px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .uhead h2{font-size:21px;font-weight:900;margin:0;letter-spacing:-.02em;line-height:1.2}
+  .ucount{margin-left:auto;font-size:14px;font-weight:800;color:#6d6353;white-space:nowrap}
+  .ubar{height:8px;border-radius:999px;background:#efe4cf;overflow:hidden;margin:0 2px 10px}
+  .ubar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .3s}
+  .cards{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .card{
+    flex:0 0 auto;width:clamp(232px, 72vw, 270px);
+    background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 4px 16px rgba(94,75,42,.10);
+    border:1px solid #f1e7d5;
+    display:flex;flex-direction:column;scroll-snap-align:start;
+  }
+  .card.watched{background:#fbfaf6}
+  .thumb{
+    position:relative;display:block;width:100%;padding:0;border:0;background:#111;
+    aspect-ratio:16/9;overflow:hidden;cursor:pointer;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card.watched .thumb img{opacity:.62}
+  .pg{
+    position:absolute;left:10px;top:10px;z-index:2;
+    font-size:19px;font-weight:900;color:#fff;padding:6px 13px;border-radius:999px;
+    background:var(--c,#666);letter-spacing:-.01em;box-shadow:0 2px 6px rgba(0,0,0,.28);
+  }
+  .stamp{
+    position:absolute;right:9px;bottom:9px;z-index:2;display:none;
+    transform:rotate(-7deg);border:3px solid #22a447;color:#1f7a3a;background:rgba(255,255,255,.94);
+    font-size:15px;font-weight:900;padding:3px 9px;border-radius:10px;letter-spacing:-.01em;
+  }
+  .card.watched .stamp{display:block}
+  .body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .sec{font-size:18px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  .part{font-size:15px;font-weight:700;color:#6d6353;line-height:1.3}
+  .acts{display:flex;gap:8px;margin-top:auto;padding-top:9px}
+  .acts button{
+    border:0;border-radius:14px;font-size:17px;font-weight:900;min-height:52px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .acts .play{flex:1.3;background:#22201d;color:#fff}
+  .acts .done{flex:1;background:#f3ece0;color:#5c5346;border:2px solid #e7dccb}
+  .card.watched .acts .done{background:#e7f7ea;color:#1f7a3a;border-color:#bfe6c8}
+  .acts button:active{transform:scale(.98)}
+
+  footer{max-width:1400px;margin:26px auto 0;padding:0 18px;
+    font-size:12.5px;line-height:1.7;color:#9a9081;font-weight:600}
+  footer b{color:#7a7163}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(20,16,10,.82);
+    display:flex;align-items:center;justify-content:center;padding:10px;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .sheet{width:100%;max-width:1000px;max-height:100%;display:flex;flex-direction:column;
+    background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .mhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fffaf0;
+    border-bottom:1px solid #f0e3cc}
+  .mtitle{font-size:16px;font-weight:900;line-height:1.3;letter-spacing:-.02em;flex:1;min-width:0}
+  .mtitle small{display:block;font-size:13px;font-weight:800;color:#9a9081;margin-top:2px}
+  .mclose{border:0;background:#efe4cf;color:#3a332a;width:46px;height:46px;border-radius:12px;
+    font-size:20px;font-weight:900;cursor:pointer;flex:0 0 auto}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .mfoot{display:flex;gap:8px;padding:10px 12px 6px;background:#fff}
+  .mfoot button{border:0;border-radius:12px;font-size:15px;font-weight:900;min-height:52px;
+    cursor:pointer;flex:1}
+  .mnav{background:#f3ece0;color:#4a443b;border:2px solid #e7dccb !important;flex:.85 !important}
+  .mdone{background:#22201d;color:#fff;flex:1.5 !important}
+  .mnote{font-size:14px;font-weight:800;color:#a4530f;padding:6px 14px 0;background:#fff}
+  .yt{display:block;text-align:center;font-size:12.5px;font-weight:800;color:#8b8377;
+    padding:6px 12px 12px;text-decoration:none;background:#fff}
+  body.lock{overflow:hidden}
+
+  @media (max-height:620px){
+    .sheet{max-width:min(94vw, calc((100vh - 190px) * 16 / 9))}
+    .mhead{padding:6px 10px}
+    .mtitle{font-size:14px}
+    .mclose{width:40px;height:40px;font-size:17px}
+    .mfoot{padding:6px 10px 4px}
+    .mfoot button{min-height:44px;font-size:14px}
+    .yt{padding:4px 10px 8px;font-size:11.5px}
+  }
+  @media(max-width:480px){
+    h1 span{display:none}
+  }
+  @media (max-width:430px){
+    h1{font-size:17px}
+    .nextup{font-size:14px;padding:9px 12px;min-height:44px}
+    .semtab{font-size:17px;min-height:50px}
+    .uhead h2{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>📘 그림으로 개념 잡는 초등수학<span>2-1 · 2-2 교재 영상 · 페이지를 누르면 여기서 바로 재생!</span></h1>
+    <button id="nextUp" class="nextup">이어서 보기 ▶</button>
+  </div>
+  <nav class="semtabs" id="semtabs" role="tablist" aria-label="학기 선택">
+    <button class="semtab" data-sem="2-1" role="tab">2-1학기 <small>0/0</small></button>
+    <button class="semtab" data-sem="2-2" role="tab">2-2학기 <small>0/0</small></button>
+  </nav>
+  <div class="progwrap">
+    <div class="pbar"><i id="pfill"></i></div>
+    <span id="ptext">봤어요 0 / 0</span>
+  </div>
+</header>
+
+<section id="quick">
+  <div class="qcard">
+    <div class="qtop">
+      <h2>📄 쪽수 빠른 점프</h2>
+      <form class="qform" id="pform" autocomplete="off">
+        <input id="pnum" type="number" inputmode="numeric" min="1" max="300" placeholder="쪽수" aria-label="쪽수 입력">
+        <button type="submit" id="pgo">이 쪽 영상 찾기</button>
+      </form>
+    </div>
+    <div class="qmsg" id="qmsg" hidden></div>
+    <div class="chips" id="pgchips"></div>
+    <nav class="unav" id="unav" aria-label="단원 이동"></nav>
+  </div>
+</section>
+
+<main>
+  <div id="sections"></div>
+</main>
+
+<footer>
+  <b>키출판사 〈그림으로 개념 잡는 초등수학〉</b> 무료 강의(매스버스)를 교재 쪽수대로 모았어요. 카드를 누르면 유튜브로 나가지 않고 이 화면에서 바로 재생돼요.<br>
+  <b>✅ 봤어요 도장</b>은 지금 쓰는 기기에만 저장돼요(아이패드·폰은 따로).
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="그림으로 개념 잡는 초등수학 영상 재생">
+    <div class="mhead">
+      <div class="mtitle" id="mtitle"></div>
+      <button class="mclose" id="mclose" aria-label="닫기">✕</button>
+    </div>
+    <div class="frame">
+      <iframe id="player" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="그림으로 개념 잡는 초등수학 영상"></iframe>
+    </div>
+    <div class="mfoot">
+      <button class="mnav" id="mprev">◀ 이전</button>
+      <button class="mdone" id="mdone">✅ 봤어요 · 다음 ▶</button>
+      <button class="mnav" id="mnext">다음 ▶</button>
+    </div>
+    <div class="mnote" id="mnote" hidden>😅 이 영상은 보드 안에서 바로 재생이 안 돼요. 아래 「유튜브에서 열기」로 볼 수 있어요.</div>
+    <a class="yt" id="myt" href="#" target="_blank" rel="noopener">화면이 안 나오면 · 유튜브에서 열기 ↗</a>
+  </div>
+</div>
+
+<script>
+const DATA = {"2-1":{"code":"2-1","title":"그림으로 개념 잡는 초등수학 2-1 (2024년)","total":148,"units":[{"id":"ori","name":"오리엔테이션","num":null,"short":"시작하기","color":"#6b7c93","items":[{"key":"2-1:3590","vid":"MaYxCFAamHc","sec":"강의 미리보기","part":"","page":"표지","p0":null,"p1":null,"emb":1}]},{"id":"u1","name":"1. 세 자리 수","num":1,"short":"세 자리 수","color":"#e8402f","items":[{"key":"2-1:3436","vid":"nrW2GIt6V40","sec":"1-1. 백","part":"개념 만나기","page":"12~13","p0":12,"p1":13,"emb":1},{"key":"2-1:3437","vid":"jxEUUnL79fM","sec":"1-1. 백","part":"개념 쏙쏙, 개념 익히기","page":"14","p0":14,"p1":14,"emb":1},{"key":"2-1:3438","vid":"lLGvawUHeHU","sec":"1-1. 백","part":"개념 다지기","page":"15","p0":15,"p1":15,"emb":1},{"key":"2-1:3439","vid":"ISunSK7JGUY","sec":"1-1. 백","part":"개념 펼치기","page":"16~17","p0":16,"p1":17,"emb":1},{"key":"2-1:3440","vid":"uy1GwgJp_Mo","sec":"1-2. 몇백","part":"개념 만나기","page":"18~19","p0":18,"p1":19,"emb":1},{"key":"2-1:3441","vid":"IjxOUtJIttE","sec":"1-2. 몇백","part":"개념 쏙쏙, 개념 익히기","page":"20","p0":20,"p1":20,"emb":1},{"key":"2-1:3442","vid":"R3ezoBrEwms","sec":"1-2. 몇백","part":"개념 다지기","page":"21","p0":21,"p1":21,"emb":1},{"key":"2-1:3443","vid":"yy1MfpT2GYw","sec":"1-2. 몇백","part":"개념 펼치기 1","page":"22","p0":22,"p1":22,"emb":1},{"key":"2-1:3444","vid":"ZUbSNxpnqFQ","sec":"1-2. 몇백","part":"개념 펼치기 2","page":"23","p0":23,"p1":23,"emb":1},{"key":"2-1:3445","vid":"t_JF5r6l4i4","sec":"1-3. 세 자리 수","part":"개념 쏙쏙, 개념 익히기","page":"24","p0":24,"p1":24,"emb":1},{"key":"2-1:3446","vid":"DIeUu-2ydtM","sec":"1-3. 세 자리 수","part":"개념 다지기","page":"25","p0":25,"p1":25,"emb":1},{"key":"2-1:3447","vid":"7HuI9I6ESdQ","sec":"1-4. 자리의 값","part":"개념 만나기","page":"26~27","p0":26,"p1":27,"emb":1},{"key":"2-1:3448","vid":"alMlCUNouFA","sec":"1-4. 자리의 값","part":"개념 쏙쏙, 개념 익히기","page":"28","p0":28,"p1":28,"emb":1},{"key":"2-1:3449","vid":"XVNVIfCmXE4","sec":"1-4. 자리의 값","part":"개념 다지기","page":"29","p0":29,"p1":29,"emb":1},{"key":"2-1:3450","vid":"Frtc8WntFio","sec":"1-4. 자리의 값","part":"개념 펼치기 1","page":"30","p0":30,"p1":30,"emb":1},{"key":"2-1:3451","vid":"pmcDXQ1Cqew","sec":"1-4. 자리의 값","part":"개념 펼치기 2","page":"31","p0":31,"p1":31,"emb":1},{"key":"2-1:3452","vid":"M6nrRCusVOE","sec":"1-5. 뛰어 세기","part":"개념 만나기","page":"32~33","p0":32,"p1":33,"emb":1},{"key":"2-1:3453","vid":"i_9LGMwA4fE","sec":"1-5. 뛰어 세기","part":"개념 쏙쏙, 개념 익히기","page":"34","p0":34,"p1":34,"emb":1},{"key":"2-1:3454","vid":"0LfMhyjVa3A","sec":"1-5. 뛰어 세기","part":"개념 다지기","page":"35","p0":35,"p1":35,"emb":1},{"key":"2-1:3455","vid":"8Zvcrk0-Zvk","sec":"1-5. 뛰어 세기","part":"개념 펼치기","page":"36~37","p0":36,"p1":37,"emb":1},{"key":"2-1:3456","vid":"DPXKxcGyXK4","sec":"1-6. 수의 크기 비교","part":"개념 만나기","page":"38~39","p0":38,"p1":39,"emb":1},{"key":"2-1:3457","vid":"C0KZNDgITxs","sec":"1-6. 수의 크기 비교","part":"개념 쏙쏙, 개념 익히기","page":"40","p0":40,"p1":40,"emb":1},{"key":"2-1:3458","vid":"QkAZcanwm7I","sec":"1-6. 수의 크기 비교","part":"개념 다지기","page":"41","p0":41,"p1":41,"emb":1},{"key":"2-1:3459","vid":"ndP9kBFTKoc","sec":"1-6. 수의 크기 비교","part":"개념 펼치기 1","page":"42","p0":42,"p1":42,"emb":1},{"key":"2-1:3460","vid":"FPMrGzoenbs","sec":"1-6. 수의 크기 비교","part":"개념 펼치기 2","page":"43","p0":43,"p1":43,"emb":1}]},{"id":"u2","name":"2. 여러 가지 도형","num":2,"short":"여러 가지 도형","color":"#f5821f","items":[{"key":"2-1:3461","vid":"tpyfILMeQKE","sec":"2-1. 삼각형","part":"개념 쏙쏙, 개념 익히기","page":"50","p0":50,"p1":50,"emb":1},{"key":"2-1:3462","vid":"-xWikNSOcaM","sec":"2-1. 삼각형","part":"개념 다지기","page":"51","p0":51,"p1":51,"emb":1},{"key":"2-1:3463","vid":"bOXtzesaOUU","sec":"2-2. 사각형","part":"개념 쏙쏙, 개념 익히기","page":"52","p0":52,"p1":52,"emb":1},{"key":"2-1:3464","vid":"bVXjSNVXfAQ","sec":"2-2. 사각형","part":"개념 다지기","page":"53","p0":53,"p1":53,"emb":1},{"key":"2-1:3465","vid":"KYHUp441HZE","sec":"2-2. 사각형","part":"개념 펼치기 1","page":"54","p0":54,"p1":54,"emb":1},{"key":"2-1:3466","vid":"ehpY-zL1Nj8","sec":"2-2. 사각형","part":"개념 펼치기 2","page":"54","p0":54,"p1":54,"emb":1},{"key":"2-1:3467","vid":"kGD1Vc4zdXs","sec":"2-3. 원","part":"개념 쏙쏙, 개념 익히기","page":"56","p0":56,"p1":56,"emb":1},{"key":"2-1:3468","vid":"deCtpXtn1_w","sec":"2-3. 원","part":"개념 다지기","page":"57","p0":57,"p1":57,"emb":1},{"key":"2-1:3469","vid":"pIKmyoVOORc","sec":"2-4. 칠교판","part":"개념 쏙쏙, 개념 익히기","page":"58","p0":58,"p1":58,"emb":1},{"key":"2-1:3470","vid":"xyFtBnowp6I","sec":"2-4. 칠교판","part":"개념 다지기","page":"59~60","p0":59,"p1":60,"emb":1},{"key":"2-1:3471","vid":"4V6B4uHrFsc","sec":"2-5. 쌓은 모양 알아보기","part":"개념 쏙쏙, 개념 익히기","page":"62","p0":62,"p1":62,"emb":1},{"key":"2-1:3472","vid":"XlydXsg68fE","sec":"2-5. 쌓은 모양 알아보기","part":"개념 다지기","page":"63","p0":63,"p1":63,"emb":1},{"key":"2-1:3473","vid":"SRJPc4uyTMY","sec":"2-5. 쌓은 모양 알아보기","part":"개념 펼치기 1","page":"64","p0":64,"p1":64,"emb":1},{"key":"2-1:3474","vid":"IZF_A4AysU8","sec":"2-5. 쌓은 모양 알아보기","part":"개념 펼치기 2","page":"65","p0":65,"p1":65,"emb":1},{"key":"2-1:3475","vid":"vSqcz35J-VY","sec":"2-6. 여러 가지 모양으로 쌓기","part":"개념 쏙쏙, 개념 익히기","page":"66","p0":66,"p1":66,"emb":1},{"key":"2-1:3476","vid":"ogRbqbTolQo","sec":"2-6. 여러 가지 모양으로 쌓기","part":"개념 다지기","page":"67","p0":67,"p1":67,"emb":1},{"key":"2-1:3477","vid":"6-JGuL_-KqQ","sec":"2-6. 여러 가지 모양으로 쌓기","part":"개념 펼치기 1","page":"68","p0":68,"p1":68,"emb":1},{"key":"2-1:3478","vid":"mR7QnUn7iQE","sec":"2-6. 여러 가지 모양으로 쌓기","part":"개념 펼치기 2","page":"69","p0":69,"p1":69,"emb":1}]},{"id":"u3","name":"3. 덧셈과 뺄셈","num":3,"short":"덧셈과 뺄셈","color":"#f0b400","items":[{"key":"2-1:3479","vid":"DENkq4ATbGg","sec":"3-1. 여러 가지 방법의 덧셈 (1)","part":"개념 쏙쏙","page":"76~77","p0":76,"p1":77,"emb":1},{"key":"2-1:3480","vid":"08O95e6QO6o","sec":"3-1. 여러 가지 방법의 덧셈 (1)","part":"개념 익히기","page":"76~77","p0":76,"p1":77,"emb":1},{"key":"2-1:3481","vid":"91ambL-_SO0","sec":"3-1. 여러 가지 방법의 덧셈 (1)","part":"개념 다지기","page":"78","p0":78,"p1":78,"emb":1},{"key":"2-1:3482","vid":"XqGg07IiVdQ","sec":"3-1. 여러 가지 방법의 덧셈 (1)","part":"개념 펼치기","page":"79","p0":79,"p1":79,"emb":1},{"key":"2-1:3483","vid":"EVRYMdRGLpc","sec":"3-2. 여러 가지 방법의 덧셈 (2)","part":"개념 쏙쏙, 개념 익히기","page":"80","p0":80,"p1":80,"emb":1},{"key":"2-1:3484","vid":"p72OPGNp8QI","sec":"3-2. 여러 가지 방법의 덧셈 (2)","part":"개념 다지기","page":"81","p0":81,"p1":81,"emb":1},{"key":"2-1:3485","vid":"CvEoEgGfPXU","sec":"3-3. 여러 가지 방법의 덧셈 (3)","part":"개념 쏙쏙, 개념 익히기","page":"82","p0":82,"p1":82,"emb":1},{"key":"2-1:3486","vid":"Vs-j8bmkq44","sec":"3-3. 여러 가지 방법의 덧셈 (3)","part":"개념 다지기","page":"83","p0":83,"p1":83,"emb":1},{"key":"2-1:3487","vid":"ZLcrLYODLjQ","sec":"3-4. 세로셈으로 더하기","part":"개념 만나기","page":"84~85","p0":84,"p1":85,"emb":1},{"key":"2-1:3488","vid":"laUsMKQqbHs","sec":"3-4. 세로셈으로 더하기","part":"개념 쏙쏙","page":"86~87","p0":86,"p1":87,"emb":1},{"key":"2-1:3489","vid":"cQqdDVawvf0","sec":"3-4. 세로셈으로 더하기","part":"개념 익히기","page":"86~87","p0":86,"p1":87,"emb":1},{"key":"2-1:3490","vid":"u5FQ6wIqWHA","sec":"3-4. 세로셈으로 더하기","part":"개념 다지기 1","page":"88","p0":88,"p1":88,"emb":1},{"key":"2-1:3491","vid":"rXSbEX79FcU","sec":"3-4. 세로셈으로 더하기","part":"개념 다지기 1","page":"89","p0":89,"p1":89,"emb":1},{"key":"2-1:3492","vid":"309ML4e39PY","sec":"3-4. 세로셈으로 더하기","part":"개념 펼치기 1","page":"90","p0":90,"p1":90,"emb":1},{"key":"2-1:3493","vid":"To3C5Xj74TY","sec":"3-4. 세로셈으로 더하기","part":"개념 펼치기 2","page":"91","p0":91,"p1":91,"emb":1},{"key":"2-1:3494","vid":"GBnTWr26kns","sec":"3-5. 여러 가지 방법의 뺄셈 (1)","part":"개념 쏙쏙","page":"92~93","p0":92,"p1":93,"emb":1},{"key":"2-1:3495","vid":"tvR2nlAgClw","sec":"3-5. 여러 가지 방법의 뺄셈 (1)","part":"개념 익히기","page":"92~93","p0":92,"p1":93,"emb":1},{"key":"2-1:3496","vid":"GCh0AV6B-Ws","sec":"3-5. 여러 가지 방법의 뺄셈 (1)","part":"개념 다지기","page":"94","p0":94,"p1":94,"emb":1},{"key":"2-1:3497","vid":"MUUVo2v8QzA","sec":"3-5. 여러 가지 방법의 뺄셈 (1)","part":"개념 펼치기","page":"95","p0":95,"p1":95,"emb":1},{"key":"2-1:3498","vid":"kqHOLS8Mzs8","sec":"3-6. 여러 가지 방법의 뺄셈 (2)","part":"개념 쏙쏙, 개념 익히기","page":"96","p0":96,"p1":96,"emb":1},{"key":"2-1:3499","vid":"LwYExr9I0Jc","sec":"3-6. 여러 가지 방법의 뺄셈 (2)","part":"개념 다지기","page":"97","p0":97,"p1":97,"emb":1},{"key":"2-1:3500","vid":"JJo_nkc9gaY","sec":"3-7. 여러 가지 방법의 뺄셈 (3)","part":"개념 쏙쏙","page":"98~99","p0":98,"p1":99,"emb":1},{"key":"2-1:3501","vid":"fH9sh2uQjms","sec":"3-7. 여러 가지 방법의 뺄셈 (3)","part":"개념 익히기","page":"98~99","p0":98,"p1":99,"emb":1},{"key":"2-1:3502","vid":"8HTuEW6D7ws","sec":"3-7. 여러 가지 방법의 뺄셈 (3)","part":"개념 다지기","page":"100","p0":100,"p1":100,"emb":1},{"key":"2-1:3503","vid":"bNjUoaH1WVY","sec":"3-7. 여러 가지 방법의 뺄셈 (3)","part":"개념 펼치기","page":"101","p0":101,"p1":101,"emb":1},{"key":"2-1:3504","vid":"BPqmVpTBd38","sec":"3-8. 여러 가지 방법의 뺄셈 (4)","part":"개념 쏙쏙, 개념 익히기","page":"102","p0":102,"p1":102,"emb":1},{"key":"2-1:3505","vid":"wp5kLoq9o6s","sec":"3-8. 여러 가지 방법의 뺄셈 (4)","part":"개념 다지기","page":"103","p0":103,"p1":103,"emb":1},{"key":"2-1:3506","vid":"rtRNS_1R4So","sec":"3-9. 세로셈으로 빼기","part":"개념 만나기","page":"104~105","p0":104,"p1":105,"emb":1},{"key":"2-1:3507","vid":"6TQjkTdSedY","sec":"3-9. 세로셈으로 빼기","part":"개념 쏙쏙","page":"106~107","p0":106,"p1":107,"emb":1},{"key":"2-1:3591","vid":"WdRdSeT6mHY","sec":"3-9. 세로셈으로 빼기","part":"개념 익히기","page":"106~107","p0":106,"p1":107,"emb":1},{"key":"2-1:3508","vid":"u15dpk0ojd4","sec":"3-9. 세로셈으로 빼기","part":"개념 다지기","page":"108","p0":108,"p1":108,"emb":1},{"key":"2-1:3509","vid":"NDio9xwizeg","sec":"3-9. 세로셈으로 빼기","part":"개념 펼치기 1","page":"109","p0":109,"p1":109,"emb":1},{"key":"2-1:3511","vid":"EbfbhGpYe_0","sec":"3-9. 세로셈으로 빼기","part":"개념 펼치기 2","page":"110","p0":110,"p1":110,"emb":1},{"key":"2-1:3510","vid":"viVwQ_cqcGo","sec":"3-9. 세로셈으로 빼기","part":"개념 펼치기 3","page":"111","p0":111,"p1":111,"emb":1},{"key":"2-1:3512","vid":"UtfEZ3MTnCk","sec":"3-10. 세 수의 덧셈과 뺄셈","part":"개념 만나기","page":"112~113","p0":112,"p1":113,"emb":1},{"key":"2-1:3513","vid":"ueiilR8oAeA","sec":"3-10. 세 수의 덧셈과 뺄셈","part":"개념 쏙쏙, 개념 익히기","page":"114","p0":114,"p1":114,"emb":1},{"key":"2-1:3514","vid":"VQl3PkWZW_c","sec":"3-10. 세 수의 덧셈과 뺄셈","part":"개념 다지기","page":"115","p0":115,"p1":115,"emb":1},{"key":"2-1:3515","vid":"7-xDsbHCSN8","sec":"3-11. 덧셈과 뺄셈의 관계","part":"개념 쏙쏙, 개념 익히기","page":"116","p0":116,"p1":116,"emb":1},{"key":"2-1:3516","vid":"7v57lRdObno","sec":"3-11. 덧셈과 뺄셈의 관계","part":"개념 다지기 1","page":"117","p0":117,"p1":117,"emb":1},{"key":"2-1:3517","vid":"OCflfncNe8M","sec":"3-11. 덧셈과 뺄셈의 관계","part":"개념 다지기 2","page":"118","p0":118,"p1":118,"emb":1},{"key":"2-1:3518","vid":"eZgG7YJFyCA","sec":"3-11. 덧셈과 뺄셈의 관계","part":"개념 펼치기","page":"119","p0":119,"p1":119,"emb":1},{"key":"2-1:3519","vid":"nX8PFZ7-f_g","sec":"3-12. □가 사용된 덧셈식","part":"개념 쏙쏙, 개념 익히기","page":"120","p0":120,"p1":120,"emb":1},{"key":"2-1:3520","vid":"jo1HIzJ3C3Q","sec":"3-12. □가 사용된 덧셈식","part":"개념 다지기","page":"121","p0":121,"p1":121,"emb":1},{"key":"2-1:3521","vid":"TDEe81_JtEU","sec":"3-13. □가 사용된 뺄셈식","part":"개념 쏙쏙","page":"122~123","p0":122,"p1":123,"emb":1},{"key":"2-1:3522","vid":"lP4hyCFrswg","sec":"3-13. □가 사용된 뺄셈식","part":"개념 익히기","page":"122~123","p0":122,"p1":123,"emb":1},{"key":"2-1:3523","vid":"8VNqTO0BSII","sec":"3-13. □가 사용된 뺄셈식","part":"개념 다지기 1","page":"124","p0":124,"p1":124,"emb":1},{"key":"2-1:3524","vid":"cojcaBmiXjE","sec":"3-13. □가 사용된 뺄셈식","part":"개념 다지기 2","page":"125","p0":125,"p1":125,"emb":1},{"key":"2-1:3525","vid":"ZzEKltVgpOs","sec":"3-13. □가 사용된 뺄셈식","part":"개념 펼치기 1","page":"126","p0":126,"p1":126,"emb":1},{"key":"2-1:3526","vid":"X6b6oUD3EBY","sec":"3-13. □가 사용된 뺄셈식","part":"개념 펼치기 2","page":"127","p0":127,"p1":127,"emb":1}]},{"id":"u4","name":"4. 길이 재기","num":4,"short":"길이 재기","color":"#2fae46","items":[{"key":"2-1:3527","vid":"bzEmZfGgnjw","sec":"4-1. 길이를 비교하는 방법","part":"개념 쏙쏙, 개념 익히기","page":"134","p0":134,"p1":134,"emb":1},{"key":"2-1:3528","vid":"MFhsf4jyB60","sec":"4-1. 길이를 비교하는 방법","part":"개념 다지기","page":"135","p0":135,"p1":135,"emb":1},{"key":"2-1:3531","vid":"gb891KrwNu0","sec":"4-2. 여러 가지 단위로 길이 재기","part":"개념 만나기","page":"136~137","p0":136,"p1":137,"emb":1},{"key":"2-1:3532","vid":"yKhmyF7iIDE","sec":"4-2. 여러 가지 단위로 길이 재기","part":"개념 쏙쏙, 개념 익히기","page":"138","p0":138,"p1":138,"emb":1},{"key":"2-1:3533","vid":"ECSI_eurazU","sec":"4-2. 여러 가지 단위로 길이 재기","part":"개념 다지기","page":"139","p0":139,"p1":139,"emb":1},{"key":"2-1:3534","vid":"STJjC9oCzBA","sec":"4-2. 여러 가지 단위로 길이 재기","part":"개념 펼치기 1","page":"140","p0":140,"p1":140,"emb":1},{"key":"2-1:3535","vid":"ta5yMk78bAM","sec":"4-2. 여러 가지 단위로 길이 재기","part":"개념 펼치기 2","page":"141","p0":141,"p1":141,"emb":1},{"key":"2-1:3536","vid":"UHW1n4d-s_M","sec":"4-3. 1cm 알아보기","part":"개념 쏙쏙, 개념 익히기","page":"142","p0":142,"p1":142,"emb":1},{"key":"2-1:3537","vid":"s8HBH6V_s2c","sec":"4-3. 1cm 알아보기","part":"개념 다지기","page":"143","p0":143,"p1":143,"emb":1},{"key":"2-1:3538","vid":"Fwl26IDKU-4","sec":"4-4. 자로 길이 재기 (1)","part":"개념 쏙쏙, 개념 익히기","page":"144","p0":144,"p1":144,"emb":1},{"key":"2-1:3539","vid":"5QwN7H3rpRc","sec":"4-4. 자로 길이 재기 (1)","part":"개념 다지기","page":"145","p0":145,"p1":145,"emb":1},{"key":"2-1:3540","vid":"UaDruiGnA28","sec":"4-5. 자로 길이 재기 (2)","part":"개념 쏙쏙, 개념 익히기","page":"146","p0":146,"p1":146,"emb":1},{"key":"2-1:3541","vid":"yhMa4mE5DA8","sec":"4-5. 자로 길이 재기 (2)","part":"개념다지기","page":"147","p0":147,"p1":147,"emb":1},{"key":"2-1:3542","vid":"SuEruak7UdA","sec":"4-6. 길이를 어림하기","part":"개념 쏙쏙, 개념 익히기","page":"148","p0":148,"p1":148,"emb":1},{"key":"2-1:3543","vid":"My9UEqeSCNk","sec":"4-6. 길이를 어림하기","part":"개념 다지기","page":"149","p0":149,"p1":149,"emb":1}]},{"id":"u5","name":"5. 분류하기","num":5,"short":"분류하기","color":"#2f7de1","items":[{"key":"2-1:3544","vid":"BeN_ik7xA9s","sec":"5-1. 분류의 기준","part":"개념 쏙쏙, 개념 익히기","page":"156","p0":156,"p1":156,"emb":1},{"key":"2-1:3545","vid":"sOh6WgY8U-U","sec":"5-1. 분류의 기준","part":"개념 다지기","page":"157","p0":157,"p1":157,"emb":1},{"key":"2-1:3546","vid":"Wg07lGWzOeI","sec":"5-1. 분류의 기준","part":"개념 펼치기 1","page":"158","p0":158,"p1":158,"emb":1},{"key":"2-1:3547","vid":"wUhZRY-SMAg","sec":"5-1. 분류의 기준","part":"개념 펼치기 2","page":"159","p0":159,"p1":159,"emb":1},{"key":"2-1:3548","vid":"A2Z72QQF6F4","sec":"5-2. 분류하기","part":"개념 쏙쏙","page":"160","p0":160,"p1":160,"emb":1},{"key":"2-1:3549","vid":"mxXCELv2BNQ","sec":"5-2. 분류하기","part":"개념 익히기","page":"161","p0":161,"p1":161,"emb":1},{"key":"2-1:3550","vid":"7hi11iRV-B4","sec":"5-2. 분류하기","part":"개념 다지기","page":"162","p0":162,"p1":162,"emb":1},{"key":"2-1:3551","vid":"2YS2riov4TE","sec":"5-2. 분류하기","part":"개념 펼치기","page":"163","p0":163,"p1":163,"emb":1},{"key":"2-1:3552","vid":"kjygx3Ho-1M","sec":"5-3. 분류한 것 세기","part":"개념 쏙쏙, 개념 익히기","page":"164","p0":164,"p1":164,"emb":1},{"key":"2-1:3553","vid":"UHH1R7LqMPs","sec":"5-3. 분류한 것 세기","part":"개념 다지기","page":"165","p0":165,"p1":165,"emb":1},{"key":"2-1:3554","vid":"P-4xxT2WInw","sec":"5-4. 분류한 결과 만들기","part":"개념 쏙쏙","page":"166","p0":166,"p1":166,"emb":1},{"key":"2-1:3555","vid":"8Gy38CWcA04","sec":"5-4. 분류한 결과 만들기","part":"개념 익히기","page":"167","p0":167,"p1":167,"emb":1},{"key":"2-1:3556","vid":"KI_3UgUhxA0","sec":"5-4. 분류한 결과 만들기","part":"개념 다지기","page":"168","p0":168,"p1":168,"emb":1},{"key":"2-1:3557","vid":"e28losfJCHQ","sec":"5-4. 분류한 결과 만들기","part":"개념 펼치기","page":"169","p0":169,"p1":169,"emb":1}]},{"id":"u6","name":"6. 곱셈","num":6,"short":"곱셈","color":"#8a5fd6","items":[{"key":"2-1:3558","vid":"k_mE9-G6wlE","sec":"6-1. 여러 가지 방법으로 세기","part":"개념 만나기","page":"176~177","p0":176,"p1":177,"emb":1},{"key":"2-1:3559","vid":"0dttdBuztq8","sec":"6-1. 여러 가지 방법으로 세기","part":"개념 쏙쏙, 개념 익히기","page":"178","p0":178,"p1":178,"emb":1},{"key":"2-1:3560","vid":"9VX_yBDxQL8","sec":"6-1. 여러 가지 방법으로 세기","part":"개념 다지기","page":"179","p0":179,"p1":179,"emb":1},{"key":"2-1:3561","vid":"prKM9DIka6I","sec":"6-2. 묶어 세기","part":"개념 만나기","page":"180~181","p0":180,"p1":181,"emb":1},{"key":"2-1:3562","vid":"ta_FB2eJ_zo","sec":"6-2. 묶어 세기","part":"개념 쏙쏙, 개념 익히기","page":"182","p0":182,"p1":182,"emb":1},{"key":"2-1:3563","vid":"mdKS6xOWkEY","sec":"6-2. 묶어 세기","part":"개념 다지기","page":"183~184","p0":183,"p1":184,"emb":1},{"key":"2-1:3564","vid":"9E8aWNOR1hU","sec":"6-2. 묶어 세기","part":"개념 펼치기","page":"185","p0":185,"p1":185,"emb":1},{"key":"2-1:3565","vid":"AfeE2P-rVr0","sec":"6-3. 몇의 몇 배","part":"개념 만나기","page":"186~187","p0":186,"p1":187,"emb":1},{"key":"2-1:3566","vid":"wdZ0MQ6IWjU","sec":"6-3. 몇의 몇 배","part":"개념 쏙쏙, 개념 익히기","page":"188","p0":188,"p1":188,"emb":1},{"key":"2-1:3567","vid":"6sGFC6SS0VA","sec":"6-3. 몇의 몇 배","part":"개념 다지기 1","page":"189","p0":189,"p1":189,"emb":1},{"key":"2-1:3568","vid":"5120hYxvP7I","sec":"6-3. 몇의 몇 배","part":"개념 다지기 2","page":"190","p0":190,"p1":190,"emb":1},{"key":"2-1:3569","vid":"dA0WefE11ks","sec":"6-3. 몇의 몇 배","part":"개념 펼치기 1","page":"191","p0":191,"p1":191,"emb":1},{"key":"2-1:3570","vid":"cBhy_VZSkBM","sec":"6-3. 몇의 몇 배","part":"개념 펼치기 2","page":"192","p0":192,"p1":192,"emb":1},{"key":"2-1:3571","vid":"gOt-qVPLJOI","sec":"6-3. 몇의 몇 배","part":"개념 펼치기 3","page":"193","p0":193,"p1":193,"emb":1},{"key":"2-1:3572","vid":"QbJClmt11c4","sec":"6-4. 곱셈식","part":"개념 만나기","page":"194~195","p0":194,"p1":195,"emb":1},{"key":"2-1:3573","vid":"OX6JndotPW0","sec":"6-4. 곱셈식","part":"개념 쏙쏙, 개념 익히기","page":"196","p0":196,"p1":196,"emb":1},{"key":"2-1:3574","vid":"1DPQLi4egQw","sec":"6-4. 곱셈식","part":"개념 다지기 1","page":"197","p0":197,"p1":197,"emb":1},{"key":"2-1:3575","vid":"_KrSBqIgX7c","sec":"6-4. 곱셈식","part":"개념 다지기 2","page":"198","p0":198,"p1":198,"emb":1},{"key":"2-1:3576","vid":"tzQ47yoJLic","sec":"6-4. 곱셈식","part":"개념 다지기 3","page":"199","p0":199,"p1":199,"emb":1},{"key":"2-1:3577","vid":"DpjfLKeo5FY","sec":"6-4. 곱셈식","part":"개념 펼치기 1","page":"200","p0":200,"p1":200,"emb":1},{"key":"2-1:3578","vid":"4Uu2s8EauTw","sec":"6-4. 곱셈식","part":"개념 펼치기 2","page":"201","p0":201,"p1":201,"emb":1},{"key":"2-1:3579","vid":"1wXFYM8PuOU","sec":"6-5. 곱셈식으로 나타내기","part":"개념 쏙쏙, 개념 익히기","page":"202","p0":202,"p1":202,"emb":1},{"key":"2-1:3580","vid":"-k9UQq_GfFM","sec":"6-5. 곱셈식으로 나타내기","part":"개념 다지기 1","page":"203~204","p0":203,"p1":204,"emb":1},{"key":"2-1:3581","vid":"BHTvKueSSSg","sec":"6-5. 곱셈식으로 나타내기","part":"개념 다지기 2","page":"205","p0":205,"p1":205,"emb":1},{"key":"2-1:3582","vid":"lNPZw6F48Xk","sec":"6-5. 곱셈식으로 나타내기","part":"개념 펼치기 1","page":"206","p0":206,"p1":206,"emb":1},{"key":"2-1:3583","vid":"s33zVS1nz5g","sec":"6-5. 곱셈식으로 나타내기","part":"개념 펼치기 2","page":"207","p0":207,"p1":207,"emb":1}]}]},"2-2":{"code":"2-2","title":"그림으로 개념 잡는 초등수학 2-2 (2024년)","total":124,"units":[{"id":"ori","name":"오리엔테이션","num":null,"short":"시작하기","color":"#6b7c93","items":[{"key":"2-2:3862","vid":"0f9WPF4isl8","sec":"강의 미리보기","part":"","page":"표지","p0":null,"p1":null,"emb":1}]},{"id":"u1","name":"1. 네 자리 수","num":1,"short":"네 자리 수","color":"#e8402f","items":[{"key":"2-2:3733","vid":"lhYlxsqvevE","sec":"1-1. 1000","part":"개념 만나기","page":"12~13","p0":12,"p1":13,"emb":1},{"key":"2-2:3734","vid":"W2HR5FwiNdc","sec":"1-1. 1000","part":"개념 쏙쏙, 개념 익히기","page":"14","p0":14,"p1":14,"emb":1},{"key":"2-2:3735","vid":"AlY0Ks1bc9M","sec":"1-1. 1000","part":"개념 다지기 1","page":"15","p0":15,"p1":15,"emb":1},{"key":"2-2:3736","vid":"bKx14EawzLI","sec":"1-1. 1000","part":"개념 다지기 2","page":"16","p0":16,"p1":16,"emb":1},{"key":"2-2:3737","vid":"BdwGqZUFTbw","sec":"1-1. 1000","part":"개념 펼치기","page":"17","p0":17,"p1":17,"emb":1},{"key":"2-2:3738","vid":"3Cat5ZngFgM","sec":"1-2. 몇천","part":"개념 쏙쏙, 개념 익히기","page":"18","p0":18,"p1":18,"emb":1},{"key":"2-2:3739","vid":"JnlwIjPAzmY","sec":"1-2. 몇천","part":"개념 다지기 1","page":"19","p0":19,"p1":19,"emb":1},{"key":"2-2:3740","vid":"W4Wiz3fIamY","sec":"1-2. 몇천","part":"개념 다지기 2","page":"20","p0":20,"p1":20,"emb":1},{"key":"2-2:3741","vid":"wp62lst2neQ","sec":"1-2. 몇천","part":"개념 펼치기","page":"21","p0":21,"p1":21,"emb":1},{"key":"2-2:3742","vid":"JovKjFS4_YA","sec":"1-3. 네 자리 수","part":"개념 쏙쏙, 개념 익히기","page":"22","p0":22,"p1":22,"emb":1},{"key":"2-2:3743","vid":"b2V3t7kUzvc","sec":"1-3. 네 자리 수","part":"개념 다지기","page":"23","p0":23,"p1":23,"emb":1},{"key":"2-2:3744","vid":"TYXEvl5N6Mg","sec":"1-4. 각 자리의 숫자","part":"개념 쏙쏙, 개념 익히기","page":"24","p0":24,"p1":24,"emb":1},{"key":"2-2:3745","vid":"cZ_ryQY2i8s","sec":"1-4. 각 자리의 숫자","part":"개념 다지기 1","page":"25","p0":25,"p1":25,"emb":1},{"key":"2-2:3746","vid":"ZCv9fUIFurI","sec":"1-4. 각 자리의 숫자","part":"개념 다지기 2","page":"26","p0":26,"p1":26,"emb":1},{"key":"2-2:3747","vid":"tU_DQXEZD2g","sec":"1-4. 각 자리의 숫자","part":"개념 펼치기","page":"27","p0":27,"p1":27,"emb":1},{"key":"2-2:3748","vid":"ba4b05Q-U0c","sec":"1-5. 뛰어 세기","part":"개념 쏙쏙, 개념 익히기","page":"28","p0":28,"p1":28,"emb":1},{"key":"2-2:3749","vid":"sQHw8kQrets","sec":"1-5. 뛰어 세기","part":"개념 다지기","page":"29","p0":29,"p1":29,"emb":1},{"key":"2-2:3750","vid":"eYej0rhnNMo","sec":"1-6. 수의 크기 비교","part":"개념 쏙쏙, 개념 익히기","page":"30","p0":30,"p1":30,"emb":1},{"key":"2-2:3751","vid":"4ipPk7ggEQQ","sec":"1-6. 수의 크기 비교","part":"개념 다지기 1","page":"31","p0":31,"p1":31,"emb":1},{"key":"2-2:3752","vid":"BNOGVBC0JWo","sec":"1-6. 수의 크기 비교","part":"개념 다지기 2","page":"32","p0":32,"p1":32,"emb":1},{"key":"2-2:3753","vid":"1L8RSD60Ncs","sec":"1-6. 수의 크기 비교","part":"개념 펼치기","page":"33","p0":33,"p1":33,"emb":1}]},{"id":"u2","name":"2. 곱셈구구","num":2,"short":"곱셈구구","color":"#f5821f","items":[{"key":"2-2:3754","vid":"lawI-cahREE","sec":"2-1. 2단 곱셈구구","part":"개념 만나기","page":"40~41","p0":40,"p1":41,"emb":1},{"key":"2-2:3755","vid":"bDuk0sdve2k","sec":"2-1. 2단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"42","p0":42,"p1":42,"emb":1},{"key":"2-2:3756","vid":"cj0jomVHpfA","sec":"2-1. 2단 곱셈구구","part":"개념 펼치기 1","page":"44","p0":44,"p1":44,"emb":1},{"key":"2-2:3757","vid":"cP53QqX8yLA","sec":"2-2. 5단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"46","p0":46,"p1":46,"emb":1},{"key":"2-2:3758","vid":"B5PMi3SqTMc","sec":"2-2. 5단 곱셈구구","part":"개념 펼치기","page":"49","p0":49,"p1":49,"emb":1},{"key":"2-2:3759","vid":"LsrarHHyz7E","sec":"2-3. 3단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"50","p0":50,"p1":50,"emb":1},{"key":"2-2:3760","vid":"hKI2nMwNYSw","sec":"2-4. 6단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"54","p0":54,"p1":54,"emb":1},{"key":"2-2:3761","vid":"3g3Vp3-eAFM","sec":"2-4. 6단 곱셈구구","part":"개념 다지기 3","page":"57","p0":57,"p1":57,"emb":1},{"key":"2-2:3762","vid":"ujC7tW_ULsM","sec":"2-5. 4단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"60","p0":60,"p1":60,"emb":1},{"key":"2-2:3763","vid":"UKql2KHQuaQ","sec":"2-5. 4단 곱셈구구","part":"개념 펼치기","page":"63","p0":63,"p1":63,"emb":1},{"key":"2-2:3764","vid":"moN6E5IhYVE","sec":"2-6. 8단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"64","p0":64,"p1":64,"emb":1},{"key":"2-2:3765","vid":"UeX4Iw6oCAk","sec":"2-6. 8단 곱셈구구","part":"개념 다지기 2","page":"66","p0":66,"p1":66,"emb":1},{"key":"2-2:3766","vid":"W8OvAzESxKA","sec":"2-6. 8단 곱셈구구","part":"개념 펼치기","page":"67","p0":67,"p1":67,"emb":1},{"key":"2-2:3767","vid":"1GPlwidNHrU","sec":"2-7. 7단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"68","p0":68,"p1":68,"emb":1},{"key":"2-2:3768","vid":"55Du-5ew0FU","sec":"2-8. 9단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"72","p0":72,"p1":72,"emb":1},{"key":"2-2:3769","vid":"xTcsBLF7u3s","sec":"2-8. 9단 곱셈구구","part":"개념 펼치기","page":"75","p0":75,"p1":75,"emb":1},{"key":"2-2:3770","vid":"TvCWOM2Hj4I","sec":"2-9. 1단 곱셈구구","part":"개념 쏙쏙, 개념 익히기","page":"76","p0":76,"p1":76,"emb":1},{"key":"2-2:3771","vid":"uny27jskyuw","sec":"2-10. 0의 곱","part":"개념 쏙쏙, 개념 익히기","page":"78","p0":78,"p1":78,"emb":1},{"key":"2-2:3772","vid":"7SsKOzFh3YA","sec":"2-10. 0의 곱","part":"개념 다지기","page":"79","p0":79,"p1":79,"emb":1},{"key":"2-2:3773","vid":"SHB7WaZmz2s","sec":"2-11. 곱셈표","part":"개념 쏙쏙, 개념 익히기","page":"80","p0":80,"p1":80,"emb":1},{"key":"2-2:3774","vid":"G7PId8Axu0A","sec":"2-11. 곱셈표","part":"개념 다지기","page":"81","p0":81,"p1":81,"emb":1},{"key":"2-2:3775","vid":"ms06zgVyhrk","sec":"2-11. 곱셈표","part":"개념 펼치기 1","page":"82","p0":82,"p1":82,"emb":1},{"key":"2-2:3776","vid":"Pmi97iTyZ1A","sec":"2-11. 곱셈표","part":"개념 펼치기 2","page":"83","p0":83,"p1":83,"emb":1}]},{"id":"u3","name":"3. 길이 재기","num":3,"short":"길이 재기","color":"#f0b400","items":[{"key":"2-2:3777","vid":"pHi_y9B1sR4","sec":"3-1. cm보다 더 큰 단위","part":"개념 만나기","page":"90~91","p0":90,"p1":91,"emb":1},{"key":"2-2:3778","vid":"2S5ib-3R2Hc","sec":"3-1. cm보다 더 큰 단위","part":"개념 쏙쏙, 개념 익히기","page":"92","p0":92,"p1":92,"emb":1},{"key":"2-2:3779","vid":"kPeLesTChk4","sec":"3-1. cm보다 더 큰 단위","part":"개념 다지기","page":"93","p0":93,"p1":93,"emb":1},{"key":"2-2:3780","vid":"cqLZYkmQgcM","sec":"3-2. 길이 재기","part":"개념 쏙쏙, 개념 익히기","page":"94","p0":94,"p1":94,"emb":1},{"key":"2-2:3781","vid":"df40DJTc9vc","sec":"3-2. 길이 재기","part":"개념 다지기","page":"95","p0":95,"p1":95,"emb":1},{"key":"2-2:3782","vid":"b89t2IX3zKw","sec":"3-3. 길이의 합","part":"개념 쏙쏙, 개념 익히기","page":"96","p0":96,"p1":96,"emb":1},{"key":"2-2:3783","vid":"a80NqqwOFc4","sec":"3-3. 길이의 합","part":"개념 다지기","page":"97","p0":97,"p1":97,"emb":1},{"key":"2-2:3784","vid":"lGxsJl4cXpA","sec":"3-4. 길이의 차","part":"개념 쏙쏙, 개념 익히기","page":"98","p0":98,"p1":98,"emb":1},{"key":"2-2:3785","vid":"JqfOAEbv-Ho","sec":"3-4. 길이의 차","part":"개념 다지기","page":"99","p0":99,"p1":99,"emb":1},{"key":"2-2:3786","vid":"Qblhy-bduYk","sec":"3-4. 길이의 차","part":"개념 펼치기 1","page":"100","p0":100,"p1":100,"emb":1},{"key":"2-2:3787","vid":"Ysma8k2rLds","sec":"3-4. 길이의 차","part":"개념 펼치기 2","page":"101","p0":101,"p1":101,"emb":1},{"key":"2-2:3788","vid":"mnAWbvTBaYQ","sec":"3-5. 길이 어림하기 (1)","part":"개념 쏙쏙, 개념 익히기","page":"102","p0":102,"p1":102,"emb":1},{"key":"2-2:3789","vid":"WuSQoKEv2D0","sec":"3-5. 길이 어림하기 (1)","part":"개념 다지기","page":"103","p0":103,"p1":103,"emb":1},{"key":"2-2:3790","vid":"3dCgF9TtE_w","sec":"3-6. 길이 어림하기 (2)","part":"개념 쏙쏙, 개념 익히기","page":"104","p0":104,"p1":104,"emb":1},{"key":"2-2:3791","vid":"9MZ6h8muWi8","sec":"3-6. 길이 어림하기 (2)","part":"개념 다지기 1","page":"105","p0":105,"p1":105,"emb":1},{"key":"2-2:3792","vid":"k_J1l0Q8jhc","sec":"3-6. 길이 어림하기 (2)","part":"개념 다지기 2","page":"106","p0":106,"p1":106,"emb":1},{"key":"2-2:3793","vid":"v583NEQH-y8","sec":"3-6. 길이 어림하기 (2)","part":"개념 펼치기","page":"107","p0":107,"p1":107,"emb":1}]},{"id":"u4","name":"4. 시각과 시간","num":4,"short":"시각과 시간","color":"#2fae46","items":[{"key":"2-2:3794","vid":"8oFIFHOiZ44","sec":"4-1. 몇 시 몇 분 (1)","part":"개념 만나기","page":"114~115","p0":114,"p1":115,"emb":1},{"key":"2-2:3795","vid":"Na6D0yO78Q4","sec":"4-1. 몇 시 몇 분 (1)","part":"개념 쏙쏙, 개념 익히기","page":"116","p0":116,"p1":116,"emb":1},{"key":"2-2:3796","vid":"UTtMx8TOxh4","sec":"4-1. 몇 시 몇 분 (1)","part":"개념 다지기","page":"117","p0":117,"p1":117,"emb":1},{"key":"2-2:3797","vid":"bK63UJ7nS28","sec":"4-2. 몇 시 몇 분 (2)","part":"개념 쏙쏙, 개념 익히기","page":"118","p0":118,"p1":118,"emb":1},{"key":"2-2:3798","vid":"AHQBSIOcogo","sec":"4-2. 몇 시 몇 분 (2)","part":"개념 다지기","page":"119","p0":119,"p1":119,"emb":1},{"key":"2-2:3799","vid":"1odgeMNagOQ","sec":"4-3. 여러 방법으로 시각 읽기","part":"개념 쏙쏙, 개념 익히기","page":"120","p0":120,"p1":120,"emb":1},{"key":"2-2:3800","vid":"E8z3epWS-Hk","sec":"4-3. 여러 방법으로 시각 읽기","part":"개념 다지기","page":"121","p0":121,"p1":121,"emb":1},{"key":"2-2:3801","vid":"uwXIaTp2hZg","sec":"4-4. 1시간","part":"개념 쏙쏙, 개념 익히기","page":"122","p0":122,"p1":122,"emb":1},{"key":"2-2:3802","vid":"Cd2rZGWZPmE","sec":"4-4. 1시간","part":"개념 다지기 1","page":"123","p0":123,"p1":123,"emb":1},{"key":"2-2:3803","vid":"446BIXEg1gk","sec":"4-4. 1시간","part":"개념 다지기 2","page":"124","p0":124,"p1":124,"emb":1},{"key":"2-2:3804","vid":"q-hQkaaYQSM","sec":"4-4. 1시간","part":"개념 펼치기 1","page":"125","p0":125,"p1":125,"emb":1},{"key":"2-2:3805","vid":"FUgnRwMSi7M","sec":"4-4. 1시간","part":"개념 펼치기 2","page":"126","p0":126,"p1":126,"emb":1},{"key":"2-2:3806","vid":"uApf5cQc0lk","sec":"4-4. 1시간","part":"개념 펼치기 3","page":"127","p0":127,"p1":127,"emb":1},{"key":"2-2:3807","vid":"ZBlaZwFlGJ4","sec":"4-5. 하루","part":"개념 쏙쏙, 개념 익히기","page":"128","p0":128,"p1":128,"emb":1},{"key":"2-2:3808","vid":"qsZylA1dVcU","sec":"4-5. 하루","part":"개념 다지기","page":"129","p0":129,"p1":129,"emb":1},{"key":"2-2:3809","vid":"qulPiIks4VU","sec":"4-5. 하루","part":"개념 펼치기 1","page":"130","p0":130,"p1":130,"emb":1},{"key":"2-2:3810","vid":"HeRJNu6z05g","sec":"4-5. 하루","part":"개념 펼치기 2","page":"131","p0":131,"p1":131,"emb":1},{"key":"2-2:3811","vid":"b19VLRrCW_Y","sec":"4-6. 달력","part":"개념 쏙쏙, 개념 익히기","page":"132","p0":132,"p1":132,"emb":1},{"key":"2-2:3812","vid":"a0_n2W7pGow","sec":"4-6. 달력","part":"개념 다지기","page":"133","p0":133,"p1":133,"emb":1},{"key":"2-2:3813","vid":"_KYJQDWH8K4","sec":"4-7. 1년","part":"개념 쏙쏙, 개념 익히기","page":"134~135","p0":134,"p1":135,"emb":1},{"key":"2-2:3814","vid":"PlRjgd9lCCk","sec":"4-7. 1년","part":"개념 다지기","page":"136","p0":136,"p1":136,"emb":1},{"key":"2-2:3815","vid":"nZD-WsXH3js","sec":"4-7. 1년","part":"개념 펼치기","page":"137","p0":137,"p1":137,"emb":1}]},{"id":"u5","name":"5. 표와 그래프","num":5,"short":"표와 그래프","color":"#2f7de1","items":[{"key":"2-2:3816","vid":"nfdlVwJwVvg","sec":"5-1. 자료를 분류하여 표로 나타내기","part":"개념 만나기","page":"144~145","p0":144,"p1":145,"emb":1},{"key":"2-2:3817","vid":"0E27UaxVeLQ","sec":"5-1. 자료를 분류하여 표로 나타내기","part":"개념 쏙쏙, 개념 익히기","page":"146","p0":146,"p1":146,"emb":1},{"key":"2-2:3818","vid":"w_9z_5PzeLg","sec":"5-1. 자료를 분류하여 표로 나타내기","part":"개념 다지기","page":"147","p0":147,"p1":147,"emb":1},{"key":"2-2:3819","vid":"1oAq49TXbH8","sec":"5-2. 자료를 조사하는 방법","part":"개념 쏙쏙, 개념 익히기","page":"148","p0":148,"p1":148,"emb":1},{"key":"2-2:3820","vid":"i9TKLe5Nv5w","sec":"5-2. 자료를 조사하는 방법","part":"개념 다지기","page":"149","p0":149,"p1":149,"emb":1},{"key":"2-2:3821","vid":"Yt7fS95cKak","sec":"5-3. 그래프로 나타내기","part":"개념 만나기","page":"150~151","p0":150,"p1":151,"emb":1},{"key":"2-2:3822","vid":"LI1_E3hPwcU","sec":"5-3. 그래프로 나타내기","part":"개념 쏙쏙","page":"152","p0":152,"p1":152,"emb":1},{"key":"2-2:3823","vid":"y1ODCaQL0Rs","sec":"5-3. 그래프로 나타내기","part":"개념 익히기","page":"153","p0":153,"p1":153,"emb":1},{"key":"2-2:3824","vid":"lDGhcjIhjOM","sec":"5-3. 그래프로 나타내기","part":"개념 다지기","page":"154~155","p0":154,"p1":155,"emb":1},{"key":"2-2:3825","vid":"QR-JcwmE44g","sec":"5-3. 그래프로 나타내기","part":"개념 펼치기 1","page":"156","p0":156,"p1":156,"emb":1},{"key":"2-2:3826","vid":"CJszCi4HfRc","sec":"5-3. 그래프로 나타내기","part":"개념 펼치기 2","page":"157","p0":157,"p1":157,"emb":1},{"key":"2-2:3827","vid":"eDpAi4VqUlU","sec":"5-4. 표와 그래프의 내용","part":"개념 쏙쏙, 개념 익히기","page":"158","p0":158,"p1":158,"emb":1},{"key":"2-2:3828","vid":"i2BN--BUTmw","sec":"5-4. 표와 그래프의 내용","part":"개념 다지기 1","page":"159","p0":159,"p1":159,"emb":1},{"key":"2-2:3829","vid":"s_KvfraLsXg","sec":"5-4. 표와 그래프의 내용","part":"개념 다지기 2","page":"160","p0":160,"p1":160,"emb":1},{"key":"2-2:3830","vid":"8WRWV2vZfP8","sec":"5-4. 표와 그래프의 내용","part":"개념 펼치기","page":"161","p0":161,"p1":161,"emb":1}]},{"id":"u6","name":"6. 규칙 찾기","num":6,"short":"규칙 찾기","color":"#8a5fd6","items":[{"key":"2-2:3831","vid":"uToOOc9ysFw","sec":"6-1. 한 줄 규칙 찾기","part":"개념 쏙쏙, 개념 익히기","page":"168","p0":168,"p1":168,"emb":1},{"key":"2-2:3832","vid":"nSnC6n3cPkE","sec":"6-1. 한 줄 규칙 찾기","part":"개념 다지기","page":"169","p0":169,"p1":169,"emb":1},{"key":"2-2:3833","vid":"8jHFXqTkv1w","sec":"6-2. 여러 줄 규칙 찾기","part":"개념 쏙쏙","page":"170~171","p0":170,"p1":171,"emb":1},{"key":"2-2:3834","vid":"M5PBoeV8TBo","sec":"6-2. 여러 줄 규칙 찾기","part":"개념 익히기","page":"170~171","p0":170,"p1":171,"emb":1},{"key":"2-2:3835","vid":"kAIoVL7aQyI","sec":"6-2. 여러 줄 규칙 찾기","part":"개념 다지기 1","page":"172","p0":172,"p1":172,"emb":1},{"key":"2-2:3836","vid":"0XbkdqQNhdM","sec":"6-2. 여러 줄 규칙 찾기","part":"개념 다지기 2","page":"173","p0":173,"p1":173,"emb":1},{"key":"2-2:3837","vid":"i58bQl0_jYY","sec":"6-3. 복잡한 규칙 찾기","part":"개념 쏙쏙, 개념 익히기","page":"174","p0":174,"p1":174,"emb":1},{"key":"2-2:3838","vid":"TdV5fS9aoLc","sec":"6-3. 복잡한 규칙 찾기","part":"개념 다지기","page":"175","p0":175,"p1":175,"emb":1},{"key":"2-2:3839","vid":"gp_TbDrlq6w","sec":"6-3. 복잡한 규칙 찾기","part":"개념 펼치기","page":"176~177","p0":176,"p1":177,"emb":1},{"key":"2-2:3840","vid":"GJt6IhdHRY4","sec":"6-4. 쌓은 모양에서 규칙 찾기 (1)","part":"개념 쏙쏙, 개념 익히기","page":"178","p0":178,"p1":178,"emb":1},{"key":"2-2:3841","vid":"G4JZ1sWQpow","sec":"6-4. 쌓은 모양에서 규칙 찾기 (1)","part":"개념 다지기","page":"179","p0":179,"p1":179,"emb":1},{"key":"2-2:3842","vid":"HaCre9CmfRg","sec":"6-5. 쌓은 모양에서 규칙 찾기 (2)","part":"개념 쏙쏙, 개념 익히기","page":"180","p0":180,"p1":180,"emb":1},{"key":"2-2:3843","vid":"FGOrdwWkUJw","sec":"6-5. 쌓은 모양에서 규칙 찾기 (2)","part":"개념 다지기","page":"181","p0":181,"p1":181,"emb":1},{"key":"2-2:3844","vid":"g9TBcw1nmNk","sec":"6-6. 덧셈표에서 규칙 찾기","part":"개념 쏙쏙, 개념 익히기","page":"182","p0":182,"p1":182,"emb":1},{"key":"2-2:3845","vid":"bLUB9HDE-WU","sec":"6-6. 덧셈표에서 규칙 찾기","part":"개념 다지기 1","page":"183","p0":183,"p1":183,"emb":1},{"key":"2-2:3846","vid":"zXSHtrULfts","sec":"6-6. 덧셈표에서 규칙 찾기","part":"개념 다지기 2","page":"184","p0":184,"p1":184,"emb":1},{"key":"2-2:3847","vid":"tuApAYdrRME","sec":"6-6. 덧셈표에서 규칙 찾기","part":"개념 펼치기","page":"185","p0":185,"p1":185,"emb":1},{"key":"2-2:3848","vid":"-1o8Ccy6BYA","sec":"6-7. 곱셈표에서 규칙 찾기","part":"개념 쏙쏙, 개념 익히기","page":"186","p0":186,"p1":186,"emb":1},{"key":"2-2:3849","vid":"larYNw1TQcc","sec":"6-7. 곱셈표에서 규칙 찾기","part":"개념 다지기 1","page":"187","p0":187,"p1":187,"emb":1},{"key":"2-2:3850","vid":"k1jNXXqIScY","sec":"6-7. 곱셈표에서 규칙 찾기","part":"개념 다지기 2","page":"188","p0":188,"p1":188,"emb":1},{"key":"2-2:3851","vid":"IADNP9Xwb-w","sec":"6-7. 곱셈표에서 규칙 찾기","part":"개념 펼치기","page":"189","p0":189,"p1":189,"emb":1},{"key":"2-2:3852","vid":"t6QZ2DXLx14","sec":"6-8. 생활에서 규칙 찾기","part":"개념 쏙쏙, 개념 익히기","page":"190","p0":190,"p1":190,"emb":1},{"key":"2-2:3853","vid":"pVbotV_sqfk","sec":"6-8. 생활에서 규칙 찾기","part":"개념 다지기 1","page":"191","p0":191,"p1":191,"emb":1},{"key":"2-2:3854","vid":"a_3nCMKmiBM","sec":"6-8. 생활에서 규칙 찾기","part":"개념 다지기 2","page":"192","p0":192,"p1":192,"emb":1},{"key":"2-2:3855","vid":"8MU4sO2vo4U","sec":"6-8. 생활에서 규칙 찾기","part":"개념 펼치기","page":"193","p0":193,"p1":193,"emb":1}]}]}};
+
+const WKEY = 'mc2_watched_v1', SKEY = 'mc2_sem_v1';
+const $ = s => document.querySelector(s);
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(WKEY) || '[]')); } catch(e){ watched = new Set(); }
+let sem = '2-1';
+try { sem = localStorage.getItem(SKEY) === '2-2' ? '2-2' : '2-1'; } catch(e){ sem = '2-1'; }
+let flat = [], flatIdx = {}, curIdx = -1;
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function saveW(){ try { localStorage.setItem(WKEY, JSON.stringify([...watched])); } catch(e){} }
+function saveS(){ try { localStorage.setItem(SKEY, sem); } catch(e){} }
+
+function buildFlat(){
+  flat = []; flatIdx = {};
+  for (const u of DATA[sem].units){
+    for (const it of u.items){
+      flatIdx[it.key] = flat.length;
+      flat.push({
+        key: it.key, vid: it.vid, sec: it.sec, part: it.part, page: it.page,
+        p0: it.p0, p1: it.p1, emb: it.emb, sem: sem,
+        unitId: u.id, unitName: u.name, unitShort: u.short, unitNum: u.num, unitColor: u.color
+      });
+    }
+  }
+}
+
+function cardHTML(it, u){
+  const w = watched.has(it.key);
+  const pg = it.page ? `<span class="pg">${it.page === '표지' ? '표지' : 'p.' + esc(it.page)}</span>` : '';
+  return `<article class="card ${w ? 'watched' : ''}" data-key="${esc(it.key)}" style="--c:${u.color}">
+    <button class="thumb" data-act="play" aria-label="${esc(it.sec)} ${esc(it.part)} 바로 보기">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${it.vid}/hqdefault.jpg" alt="">
+      ${pg}
+      <span class="stamp">봤어요 ✓</span>
+    </button>
+    <div class="body">
+      <div class="sec">${esc(it.sec)}</div>
+      ${it.part ? `<div class="part">${esc(it.part)}</div>` : ''}
+      <div class="acts">
+        <button class="play" data-act="play">▶ 보기</button>
+        <button class="done" data-act="done">${w ? '✅ 봤어요' : '✓ 봤어요'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderSections(){
+  const b = DATA[sem];
+  let h = '';
+  for (const u of b.units){
+    const arr = u.items;
+    const w = arr.filter(it => watched.has(it.key)).length;
+    const label = u.num ? (u.num + '단원') : '시작';
+    h += `<section class="unit" data-unit="${u.id}" style="--c:${u.color}">
+      <div class="uhead">
+        <span class="unum">${label}</span>
+        <h2>${esc(u.num ? u.short : u.name)}</h2>
+        <span class="ucount" data-ucount="${u.id}">${w} / ${arr.length}</span>
+      </div>
+      <div class="ubar"><i data-ubar="${u.id}" style="width:${arr.length ? (w / arr.length * 100) : 0}%"></i></div>
+      <div class="cards">${arr.map(it => cardHTML(it, u)).join('')}</div>
+    </section>`;
+  }
+  $('#sections').innerHTML = h;
+}
+
+function renderChips(){
+  const cov = new Set();
+  for (const it of flat){ if (it.p0 !== null) for (let p = it.p0; p <= it.p1; p++) cov.add(p); }
+  const pages = [...cov].sort((a, b) => a - b);
+  $('#pgchips').innerHTML = pages.map(p => `<button class="chip" data-pg="${p}">p.${p}</button>`).join('');
+  $('#unav').innerHTML = DATA[sem].units.map(u =>
+    `<button class="uchip" data-unit="${u.id}" style="--c:${u.color}"><span class="udot"></span>${u.num ? (u.num + '단원 ' + esc(u.short)) : esc(u.short)}</button>`
+  ).join('');
+  syncChips();
+}
+
+function syncChips(){
+  document.querySelectorAll('#pgchips .chip').forEach(c => {
+    const pg = parseInt(c.dataset.pg, 10);
+    const its = flat.filter(x => x.p0 !== null && x.p0 <= pg && pg <= x.p1);
+    c.classList.toggle('done', its.length > 0 && its.every(x => watched.has(x.key)));
+  });
+}
+
+function semCounts(s){
+  let total = 0, w = 0;
+  for (const u of DATA[s].units) for (const it of u.items){ total++; if (watched.has(it.key)) w++; }
+  return [w, total];
+}
+
+function syncUI(){
+  for (const s of ['2-1', '2-2']){
+    const [w, t] = semCounts(s);
+    const el = document.querySelector(`.semtab[data-sem="${s}"] small`);
+    if (el) el.textContent = w + '/' + t;
+  }
+  document.querySelectorAll('.semtab').forEach(b => b.classList.toggle('on', b.dataset.sem === sem));
+  const [w, t] = semCounts(sem);
+  $('#pfill').style.width = (t ? (w / t * 100) : 0) + '%';
+  $('#ptext').textContent = `봤어요 ${w} / ${t}`;
+  for (const u of DATA[sem].units){
+    const arr = u.items; const uw = arr.filter(it => watched.has(it.key)).length;
+    const c = document.querySelector(`[data-ucount="${u.id}"]`); if (c) c.textContent = `${uw} / ${arr.length}`;
+    const bar = document.querySelector(`[data-ubar="${u.id}"]`); if (bar) bar.style.width = (arr.length ? (uw / arr.length * 100) : 0) + '%';
+  }
+  document.querySelectorAll('#sections .card').forEach(c => {
+    const on = watched.has(c.dataset.key);
+    c.classList.toggle('watched', on);
+    const d = c.querySelector('.done'); if (d) d.textContent = on ? '✅ 봤어요' : '✓ 봤어요';
+  });
+  syncChips();
+}
+
+function renderAll(){
+  buildFlat();
+  renderSections();
+  renderChips();
+  syncUI();
+}
+
+function toggleWatched(key){
+  if (watched.has(key)) watched.delete(key); else watched.add(key);
+  saveW();
+  syncUI();
+}
+
+/* ---------- modal ---------- */
+const modal = $('#modal'), player = $('#player'), mtitle = $('#mtitle'), myt = $('#myt'), mnote = $('#mnote');
+
+function openAt(idx){
+  if (idx < 0 || idx >= flat.length) return;
+  curIdx = idx;
+  const it = flat[idx];
+  const head = it.sec + (it.part ? ' · ' + it.part : '');
+  const pgTxt = it.page ? (it.page === '표지' ? '표지' : 'p.' + it.page) : '';
+  const unitTxt = it.unitNum ? (it.unitNum + '단원 ' + it.unitShort) : it.unitName;
+  mtitle.innerHTML = `${esc(head)}<small>${it.sem}학기 · ${esc(unitTxt)} · ${esc(pgTxt)}${it.emb ? '' : ' · 보드 밖에서 열기'}</small>`;
+  myt.href = `https://www.youtube.com/watch?v=${it.vid}`;
+  if (it.emb){
+    mnote.hidden = true;
+    player.src = `https://www.youtube.com/embed/${it.vid}?rel=0&playsinline=1&autoplay=1`;
+  } else {
+    mnote.hidden = false;
+    player.src = '';
+  }
+  $('#mprev').style.opacity = idx > 0 ? 1 : .4;
+  $('#mnext').style.opacity = idx < flat.length - 1 ? 1 : .4;
+  modal.hidden = false;
+  document.body.classList.add('lock');
+}
+function closeModal(){
+  player.src = '';
+  modal.hidden = true;
+  document.body.classList.remove('lock');
+  curIdx = -1;
+}
+
+/* ---------- events ---------- */
+$('#sections').addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-act]'); if (!btn) return;
+  const card = btn.closest('.card'); if (!card) return;
+  const key = card.dataset.key;
+  if (btn.dataset.act === 'done'){ toggleWatched(key); return; }
+  const i = flatIdx[key];
+  if (typeof i === 'number') openAt(i);
+});
+
+$('#pgchips').addEventListener('click', ev => {
+  const c = ev.target.closest('.chip'); if (!c) return;
+  const pg = parseInt(c.dataset.pg, 10);
+  const i = flat.findIndex(it => it.p0 !== null && it.p0 <= pg && pg <= it.p1);
+  if (i >= 0) openAt(i);
+});
+
+$('#unav').addEventListener('click', ev => {
+  const c = ev.target.closest('.uchip'); if (!c) return;
+  const sec = document.querySelector(`.unit[data-unit="${c.dataset.unit}"]`);
+  if (sec){
+    const top = sec.getBoundingClientRect().top + window.scrollY - (document.querySelector('header').offsetHeight + 12);
+    window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+  }
+});
+
+$('#pform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const msg = $('#qmsg');
+  const n = parseInt($('#pnum').value, 10);
+  if (!n){ msg.hidden = false; msg.textContent = '쪽수를 숫자로 넣어 주세요 (예: 42)'; return; }
+  const i = flat.findIndex(it => it.p0 !== null && it.p0 <= n && n <= it.p1);
+  if (i >= 0){ msg.hidden = true; openAt(i); $('#pnum').blur(); }
+  else { msg.hidden = false; msg.textContent = `${sem}학기에는 ${n}쪽 영상이 없어요 😅 아래 쪽수 칩에서 골라 봐요!`; }
+});
+
+$('#semtabs').addEventListener('click', ev => {
+  const b = ev.target.closest('.semtab'); if (!b) return;
+  if (b.dataset.sem === sem) return;
+  sem = b.dataset.sem; saveS();
+  $('#pnum').value = ''; $('#qmsg').hidden = true;
+  renderAll();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+$('#nextUp').addEventListener('click', () => {
+  let i = flat.findIndex(it => it.p0 !== null && !watched.has(it.key));
+  if (i < 0) i = flat.findIndex(it => !watched.has(it.key));
+  if (i < 0) i = 0;
+  openAt(i);
+});
+
+$('#mclose').addEventListener('click', closeModal);
+modal.addEventListener('click', ev => { if (ev.target === modal) closeModal(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !modal.hidden) closeModal(); });
+$('#mprev').addEventListener('click', () => { if (curIdx > 0) openAt(curIdx - 1); });
+$('#mnext').addEventListener('click', () => { if (curIdx < flat.length - 1) openAt(curIdx + 1); });
+$('#mdone').addEventListener('click', () => {
+  if (curIdx < 0) return;
+  const key = flat[curIdx].key;
+  if (!watched.has(key)){ watched.add(key); saveW(); }
+  syncUI();
+  if (curIdx < flat.length - 1) openAt(curIdx + 1); else closeModal();
+});
+
+renderAll();
+</script>
+</body>
+</html>
