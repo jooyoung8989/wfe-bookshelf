@@ -454,6 +454,81 @@ button{font-family:inherit; color:inherit}
   0%{transform:translate3d(0,-6vh,0) rotate(0deg); opacity:1}
   100%{transform:translate3d(var(--dx,0px),108vh,0) rotate(760deg); opacity:.15}
 }
+
+/* ══ v2: 문제 대폭 추가 (짝 맞추기 · 주문 빈칸 · 낱말 한자 · O/X · 종합 퀴즈) ══ */
+/* 홈 🏆 종합 마법 퀴즈 배너 */
+.review-deck.comp-deck{
+  margin-top:-4px; border-color:#FFD98A;
+  background:linear-gradient(135deg,#FFFFFF 0%, #FFF4C9 55%, #FFE9D6 100%);
+  box-shadow:0 8px 20px rgba(232,162,0,.16);
+}
+.review-deck.comp-deck:hover{box-shadow:0 12px 24px rgba(232,162,0,.22)}
+.comp-deck .rd-go{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); color:#5A3B00}
+.comp-deck .rd-rev{color:#8A5A00; background:#FFF3CC; border-color:#FFD98A}
+@media(max-width:600px){ .review-deck.comp-deck{margin-top:-8px} }
+
+/* 답하는 방법 4종 (모바일 2×2) */
+.answer-switch{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.answer-switch .am{flex-direction:column; gap:1px; min-height:60px; font-size:clamp(14px,1.55vw,16.5px); padding:4px 2px}
+.answer-switch .am .am-e{font-size:19px}
+.answer-switch .am.on{font-size:clamp(14.5px,1.6vw,17px)}
+.am.on[data-am="match"]{background:linear-gradient(180deg,#9C8CFF 0%, #6C5CE7 100%); border-color:#5A4BD1; color:#fff; box-shadow:0 4px 0 #4B3DB8}
+@media(max-width:600px){
+  .answer-switch{grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+  .answer-switch .am{flex-direction:row; gap:6px; min-height:52px; font-size:15.5px; border-radius:15px; padding:4px 6px}
+  .answer-switch .am .am-e{font-size:19px}
+  .answer-switch .am.on{font-size:15.5px}
+}
+
+/* 🧩 짝 맞추기 */
+.cards-view[data-answer="match"] .flip, .cards-view[data-answer="match"] .timer{display:none}
+.match{width:100%; max-width:620px; display:flex; flex-direction:column; gap:10px; flex:0 0 auto}
+.match-head{margin:0; text-align:center; font-size:clamp(15.5px,1.8vw,18px); color:#4E6173; background:#fff; border:2px dashed #FFE3AE; border-radius:14px; padding:6px 10px; line-height:1.25; overflow-wrap:anywhere}
+.match-cols{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.match-col{display:flex; flex-direction:column; gap:9px; min-width:0}
+.mtile{
+  position:relative; width:100%; min-height:64px; border-radius:18px; border:3px solid #B9E0FF; background:#fff;
+  display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; padding:4px 8px;
+  box-shadow:0 4px 0 #D6ECFF; transition:transform .08s, background .2s, border-color .2s, box-shadow .2s; overflow-wrap:anywhere;
+}
+.mtile.hanja{font-family:var(--hanja); font-weight:700; font-size:56px; line-height:1; min-height:76px; color:var(--navy); letter-spacing:0}
+.mtile.reading{font-size:clamp(20px,2.4vw,26px); line-height:1.15; min-height:76px; border-color:#FFD98A; box-shadow:0 4px 0 #FFE3AE}
+.mtile:active{transform:translateY(2px)}
+.mtile .chk{display:none; font-size:22px; line-height:1}
+.mtile.sel{border-color:#FFB52E; background:#FFF6DC; box-shadow:0 0 0 3px #FFD86B, 0 4px 0 #FFC83D; transform:scale(1.03)}
+.mtile.ok{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #178A63; cursor:default; opacity:.95}
+.mtile.ok .chk{display:inline}
+.mtile.shake{animation:shakeX .42s ease}
+@media(max-width:600px){
+  .match-head{font-size:14px; padding:4px 8px}
+  .mtile.hanja{font-size:50px; min-height:62px; padding:2px; border-radius:15px}
+  .mtile.reading{font-size:19px; min-height:62px; padding:2px 4px; border-radius:15px}
+  .match-col{gap:6px}
+  .match-cols{gap:8px}
+  .match{gap:8px}
+}
+.match-done{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; background:#fff; border:3px solid #FFE08A; border-radius:22px; padding:12px 10px}
+.match-star{font-size:56px; line-height:1; animation:starPop .7s cubic-bezier(.2,1.7,.4,1); filter:drop-shadow(0 5px 8px rgba(229,154,0,.35))}
+.match-done-t{font-size:clamp(19px,2.3vw,24px)}
+.match-done .cta,.match-done .rep-btn{width:100%; max-width:420px}
+
+/* 문제 스테이지 (주문 빈칸 · 낱말 한자 · O/X) */
+.word.spellword{font-size:clamp(21px,4.6vw,34px); line-height:1.3; word-break:keep-all; padding:0 4px}
+.blank{display:inline-block; background:#FFE9B8; border:3px dashed #FF8F6B; border-radius:14px; padding:0 10px; color:#C9532F; white-space:nowrap}
+.word.wordbig{font-size:clamp(28px,5.2vw,46px); line-height:1.2}
+.bigword{display:inline-block; background:#E9F8F0; border:2px solid #9FE0C2; color:#146F52; border-radius:16px; padding:2px 12px; margin:2px 3px}
+.bigsep{color:#9AA6B2; font-size:.8em}
+.spell.ox-q{font-size:clamp(17px,2.5vw,23px)}
+.quiz-opts.ox{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.opt.ox-btn{min-height:78px; font-size:clamp(21px,2.6vw,27px); border-color:#FFD98A; background:#FFFDF5; box-shadow:0 4px 0 #FFE3AE}
+.opt.ox-btn.ok{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+.opt.ox-btn.bad{background:#FFF1EC; border-color:#FFB39A; color:#B8442A; opacity:.72}
+.mix-score{display:inline-flex; align-items:center; gap:4px; font-size:17px; color:#8A5A00; background:#FFF3CC; border:2px solid #FFD98A; border-radius:999px; padding:3px 12px; white-space:nowrap}
+.mix-src-btn{min-height:48px; padding:0 16px; border-radius:14px; border:2px solid #FFE3AE; background:#fff; font-size:16.5px; cursor:pointer; color:#6B7A89; white-space:nowrap}
+.mix-src-btn.on{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; color:#5A3B00; box-shadow:0 3px 0 #C88400}
+.modal.mix .answer-switch, .modal.mix .timer, .modal.mix .controls, .modal.mix .soft-controls{display:none !important}
+.modal.mix #masteryDots, .modal.mix .card-note{display:none}
+@media(max-width:600px){ .mix-score{font-size:14.5px; padding:2px 9px} }
 </style>
 </head>
 <body>
@@ -463,7 +538,7 @@ button{font-family:inherit; color:inherit}
     <div class="hero-top">
       <div class="brand">
         <h1>🧙 마법천자문 한자 극장 <span class="h-sub">× 5초 마법 카드</span></h1>
-        <p>영상 1편 → 5초 마법 한자 카드 → 다시 보기! 손오공과 함께 한자를 배워요</p>
+        <p>영상 1편 → 5초 마법 한자 카드 → 퀴즈·짝 맞추기 → 다시 보기! 손오공과 함께 한자를 배워요</p>
       </div>
       <div class="stats">
         <div class="stat">🎬 완료 <b id="doneCount">0</b> / <span id="totalCount">26</span>편</div>
@@ -494,12 +569,26 @@ button{font-family:inherit; color:inherit}
     </span>
   </button>
 
+  <button class="review-deck comp-deck" id="mixBanner" type="button">
+    <span class="rd-ic" aria-hidden="true">🏆</span>
+    <span class="rd-body">
+      <strong id="mixBannerTitle">🏆 종합 마법 퀴즈 10문제</strong>
+      <small id="mixBannerSub">한자→뜻 · 뜻→한자 · 주문 빈칸 · 낱말 한자 · O/X를 골고루!</small>
+    </span>
+    <span class="rd-right">
+      <span class="rd-go">열기 →</span>
+      <span class="rd-rev" id="mixBestBadge" hidden>최고 ⭐ 0 / 10</span>
+    </span>
+  </button>
+
   <main class="grid" id="grid"></main>
 
   <p class="foot-note">
     🎬 영상은 <b>뚝딱맨TV</b>의 공개 재생목록 <b>[마법천자문1] 본편 | 한자학습애니메이션</b>에서 가져왔고, 보드 안에서만 재생돼요(유튜브로 나가지 않아요!).<br>
     🃏 카드의 한자·훈·음은 각 회차 제목에 표시된 핵심 한자에서 가져왔고, 마법 주문은 회차 제목의 주문을 그대로 쓰거나 초1 눈높이에 맞게 새로 지었어요. 쉬운 낱말은 그 한자가 들어간 생활 낱말이에요.<br>
-    🃏 <b>② 카드 놀이</b>는 <b>🃏 5초 카드</b>(5초 뒤 자동으로 뒤집기) · <b>👆 눌러서 맞추기</b>(보기 3개 중 고르기) · <b>🎤 말해서 맞추기</b>(마이크로 훈·음 말하기) 중 원하는 방법으로 답할 수 있어요.<br>
+    🃏 <b>② 카드 놀이</b>는 <b>🃏 5초 카드</b>(5초 뒤 자동으로 뒤집기) · <b>👆 눌러서 맞추기</b>(보기 3개 중 고르기) · <b>🎤 말해서 맞추기</b>(마이크로 훈·음 말하기) · <b>🧩 짝 맞추기</b>(한자와 훈·음을 짝지어 누르기) 중 원하는 방법으로 답할 수 있어요.<br>
+    👆 <b>눌러서 맞추기</b>는 한 회차에 <b>10문제</b>가 섞여 나와요 — <b>한자→뜻</b> · <b>뜻→한자</b> · <b>주문 빈칸</b>(마법 주문의 [ ? ]에 들어갈 한자) · <b>낱말 속 한자</b>(생활 낱말에 들어간 한자) · <b>O/X 마법 퀴즈</b>! 보기 순서는 매번 새로 섞여요.<br>
+    🏆 홈의 <b>종합 마법 퀴즈 10문제</b>는 26편 전체(완료한 편이 3편 이상이면 <b>내가 본 편만</b>도 골라요)에서 다섯 가지 유형을 골고루 섞어 내고, 끝나면 점수와 별을 주며 <b>틀린 문제만 다시</b> 풀 수 있어요.<br>
     ⭐ 세 단계(① 영상 보기 · ② 마법 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.<br>
     🔁 <b>반복 학습</b>: 틀리거나 <b>다시 볼래요</b>를 누른 카드는 라운드 끝에 <b>🔁 복습!</b> 카드로 한 번 더 나와요(카드당 최대 2번). 카드의 <b>마스터 도트</b>(●○○ → ●●●)가 채워질수록 한자가 튼튼해져요. 홈의 <b>마법 한자 복습 덱</b>에서 헷갈린 한자를 모아 다시 풀 수 있어요(한자→뜻 · 뜻→한자).<br>
     📺 재생목록에는 오프닝 1편과 본편 1~26화가 들어 있어요. 오프닝을 빼고 <b>본편 26편 전체</b>를 담았어요(재생목록에서 18화가 뒤에, 19·20화가 앞에 섞여 있어 회차 순서대로 정리했어요).
@@ -545,10 +634,19 @@ button{font-family:inherit; color:inherit}
         </div>
       </div>
 
+      <div class="deck-bar mix-bar" id="mixBar" hidden>
+        <span class="deck-bar-t">🏆 종합 퀴즈 출제 범위</span>
+        <div class="deck-dir" role="tablist" aria-label="출제 범위">
+          <button class="mix-src-btn on" type="button" role="tab" data-src="all" aria-selected="true">전체 26편</button>
+          <button class="mix-src-btn" type="button" role="tab" data-src="done" aria-selected="false">내가 본 편만</button>
+        </div>
+      </div>
+
       <div class="cards-view" id="cardPlay" data-answer="card">
         <div class="card-meta">
           <span class="card-count" id="cardCount">1 / 5</span>
           <span class="retry-badge" id="retryBadge" hidden>🔁 복습!</span>
+          <span class="mix-score" id="mixScore" hidden>⭐ 0</span>
           <span class="mastery" id="masteryDots" aria-label="반복 학습 0/3"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="mastery-t" id="masteryText">반복 0/3</span></span>
           <span class="card-note" id="cardNote">이번 편 마법 한자 5자</span>
         </div>
@@ -577,6 +675,7 @@ button{font-family:inherit; color:inherit}
           <button class="am" type="button" role="tab" data-am="card" aria-selected="true"><span class="am-e" aria-hidden="true">🃏</span><span class="am-t">5초 카드</span></button>
           <button class="am" type="button" role="tab" data-am="tap" aria-selected="false"><span class="am-e" aria-hidden="true">👆</span><span class="am-t">눌러서 맞추기</span></button>
           <button class="am" type="button" role="tab" data-am="mic" aria-selected="false"><span class="am-e" aria-hidden="true">🎤</span><span class="am-t">말해서 맞추기</span></button>
+          <button class="am" type="button" role="tab" data-am="match" aria-selected="false"><span class="am-e" aria-hidden="true">🧩</span><span class="am-t">짝 맞추기</span></button>
         </div>
 
         <div class="quiz" id="quizPanel" hidden>
@@ -591,6 +690,20 @@ button{font-family:inherit; color:inherit}
           <div class="mic-msg" id="micMsg" role="status" aria-live="polite"></div>
           <button type="button" class="mic-fallback" id="micFallback" hidden>👆 눌러서 맞추기로 바꾸기</button>
           <button class="cta mint next-card" type="button" id="btnMicNext" hidden>다음 카드 →</button>
+        </div>
+
+        <div class="match" id="matchPanel" hidden>
+          <p class="match-head" id="matchHead">같은 짝을 찾아 눌러 봐요! 왼쪽 한자 + 오른쪽 훈·음</p>
+          <div class="match-cols">
+            <div class="match-col" id="matchLeft" aria-label="한자"></div>
+            <div class="match-col" id="matchRight" aria-label="훈·음"></div>
+          </div>
+          <div class="match-done" id="matchDone" hidden>
+            <div class="match-star" aria-hidden="true">⭐</div>
+            <div class="match-done-t" id="matchDoneText">짝을 모두 맞췄어요! 대단해요!</div>
+            <button class="cta mint next-card" type="button" id="btnMatchNext">③ 다시 보기로 가기 →</button>
+            <button class="rep-btn" type="button" id="btnMatchAgain">🔁 다시 하기</button>
+          </div>
         </div>
 
         <div class="controls">
@@ -616,6 +729,7 @@ button{font-family:inherit; color:inherit}
           <button class="rep-btn" id="btnRepeatAgain" type="button">🔁 한 번 더 반복하기</button>
           <button class="rep-btn target" id="btnRetryMissed" type="button" hidden>🎯 헷갈린 카드만 다시</button>
           <button class="rep-btn rev" id="btnReverseRound" type="button">🔄 뜻 보고 한자 맞추기</button>
+          <button class="rep-btn" id="btnMixNew" type="button" hidden>🔄 새 문제로 한 번 더</button>
         </div>
       </div>
     </section>
@@ -2381,6 +2495,57 @@ function buildHanjaChoices(card){
   }
   return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
 }
+/* ── v2: 새 문제 유형 도우미 (주문 빈칸 · 낱말 속 한자 · O/X ── */
+function allCardsFlat(){
+  const out = [];
+  EPISODES.forEach(function(e, ei){ e.cards.forEach(function(c, ci){ out.push({epIndex: ei, idx: ci, card: c}); }); });
+  return out;
+}
+/* 오답 한자 2개: 정답과 다른 음·다른 훈, 되도록 다른 회차에서 뽑아 혼동 방지 */
+function wrongHanjaPair(card, epIndex){
+  const seen = {}; seen[card.ch] = 1;
+  const pool = allCardsFlat().filter(function(x){
+    return x.card.ch !== card.ch && x.card.eum !== card.eum && x.card.hun !== card.hun;
+  });
+  const otherEp = shuffle(pool.filter(function(x){ return x.epIndex !== epIndex; }));
+  const sameEp = shuffle(pool.filter(function(x){ return x.epIndex === epIndex; }));
+  const cand = otherEp.concat(sameEp);
+  const wrong = [];
+  for(let i = 0; i < cand.length && wrong.length < 2; i++){
+    const ch = cand[i].card.ch;
+    if(seen[ch]) continue;
+    seen[ch] = 1; wrong.push(ch);
+  }
+  return wrong;
+}
+function shuffleChoices(correct, wrong){
+  return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
+}
+/* 마법 주문 빈칸: 마지막 주문 구절(정답 훈·음)을 [ ? ]로 가린다. 정답 글자가 남으면 통째로 가린다. */
+function spellPrompt(card){
+  const s = String(card.spell || '').trim();
+  const m = s.match(/^(.*[!?])\s*([^!?]+)[!?]+\s*$/);
+  let prompt = m ? (m[1].trim() + ' [ ? ]!') : '[ ? ]!';
+  const flat = prompt.replace(/\s+/g, '');
+  const readFlat = String(card.reading || '').replace(/\s+/g, '');
+  if(prompt.indexOf(String(card.ch)) >= 0 || (readFlat && flat.indexOf(readFlat) >= 0)) prompt = '[ ? ]!';
+  return prompt;
+}
+/* O/X 거짓 문장에 쓸 다른 한자의 훈·음 */
+function pickWrongReading(card, epIndex){
+  const pool = [];
+  EPISODES.forEach(function(e, ei){
+    e.cards.forEach(function(c){
+      if(c.reading === card.reading) return;
+      pool.push({reading: c.reading, eum: c.eum, hun: c.hun, ep: ei});
+    });
+  });
+  shuffle(pool);
+  let pick = pool.find(function(p){ return p.ep !== epIndex && p.eum !== card.eum && p.hun !== card.hun; });
+  if(!pick) pick = pool.find(function(p){ return p.eum !== card.eum; });
+  if(!pick) pick = pool[0];
+  return pick ? pick.reading : '';
+}
 
 /* ───── storage ───── */
 const KEY = 'magic_hanja_theater_v1';
@@ -2388,14 +2553,16 @@ let state = loadState();
 function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    if(!s || typeof s !== 'object') return {eps:{}, mastery:{}, missed:{}, revCount:0};
+    if(!s || typeof s !== 'object') return {eps:{}, mastery:{}, missed:{}, revCount:0, mixBest:0, mixCount:0};
     if(!s.eps) s.eps = {};
     if(!s.mastery || typeof s.mastery !== 'object') s.mastery = {};
     if(!s.missed || typeof s.missed !== 'object') s.missed = {};
     if(typeof s.revCount !== 'number') s.revCount = 0;
+    if(typeof s.mixBest !== 'number') s.mixBest = 0;
+    if(typeof s.mixCount !== 'number') s.mixCount = 0;
     return s;
   }
-  catch(e){ return {eps:{}, mastery:{}, missed:{}, revCount:0}; }
+  catch(e){ return {eps:{}, mastery:{}, missed:{}, revCount:0, mixBest:0, mixCount:0}; }
 }
 function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 function rec(id){
@@ -2439,6 +2606,10 @@ const els = {
   doneCount:$('doneCount'), totalCount:$('totalCount'), starCount:$('starCount'), bar:$('bar'), barLabel:$('barLabel'),
   cntAll:$('cntAll'), cntTodo:$('cntTodo'), cntDone:$('cntDone'), grid:$('grid'),
   reviewDeckBanner:$('reviewDeckBanner'), deckBannerTitle:$('deckBannerTitle'), deckBannerSub:$('deckBannerSub'), revCountBadge:$('revCountBadge'),
+  mixBanner:$('mixBanner'), mixBannerTitle:$('mixBannerTitle'), mixBannerSub:$('mixBannerSub'), mixBestBadge:$('mixBestBadge'),
+  mixBar:$('mixBar'), mixScore:$('mixScore'),
+  matchPanel:$('matchPanel'), matchHead:$('matchHead'), matchLeft:$('matchLeft'), matchRight:$('matchRight'), matchDone:$('matchDone'), matchDoneText:$('matchDoneText'), btnMatchNext:$('btnMatchNext'), btnMatchAgain:$('btnMatchAgain'),
+  btnMixNew:$('btnMixNew'),
   deckBar:$('deckBar'), retryBadge:$('retryBadge'), masteryDots:$('masteryDots'), masteryText:$('masteryText'), cardNote:$('cardNote'),
   btnSlow:$('btnSlow'), btnTwice:$('btnTwice'), softControls:$('softControls'), doneMastery:$('doneMastery'), repeatBox:$('repeatBox'),
   btnRepeatAgain:$('btnRepeatAgain'), btnRetryMissed:$('btnRetryMissed'), btnReverseRound:$('btnReverseRound'),
@@ -2648,7 +2819,7 @@ let recog = null, recActive = false, recTimer = null;
 const TIMER_MS = 5000;
 
 function clearTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
-function prefAnswer(){ return (state.am === 'tap' || state.am === 'mic') ? state.am : 'card'; }
+function prefAnswer(){ return (state.am === 'tap' || state.am === 'mic' || state.am === 'match') ? state.am : 'card'; }
 
 function frameUrl(id){ return 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1&enablejsapi=1'; }
 function mountFrame(f, id){
@@ -2665,11 +2836,18 @@ function clearFrame(f){
   }
 }
 
+function newCur(kind, extra){
+  const base = { kind: kind, ep: null, index: 0, epIndex: 0, step: null, idx: 0, flipped: false, answered: false, answer: 'card', dir: 'h2r',
+         items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false,
+         match: null, ox: null, mixScore: 0, mixRetry: false, mixSource: 'all', mixStars: 0 };
+  if(extra) for(const k in extra) base[k] = extra[k];
+  return base;
+}
 function openEpisode(i){
-  cur = { kind: 'ep', ep: EPISODES[i], index: i, epIndex: i, step: null, idx: 0, flipped: false, answered: false, answer: prefAnswer(), dir: 'h2r',
-         items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false };
-  els.modal.classList.remove('deck');
+  cur = newCur('ep', { ep: EPISODES[i], index: i, epIndex: i, answer: prefAnswer() });
+  els.modal.classList.remove('deck', 'mix');
   els.deckBar.hidden = true;
+  els.mixBar.hidden = true;
   els.cardNote.textContent = '이번 편 마법 한자 ' + cur.ep.cards.length + '자';
   els.mEp.textContent = 'EP ' + pad2(cur.ep.no);
   els.mTitle.textContent = cur.ep.ko;
@@ -2687,10 +2865,11 @@ function openEpisode(i){
 function closeModal(){
   clearTimer(); stopSpeech(); stopRecognition(true);
   clearFrame(els.vFrame); clearFrame(els.rFrame);
-  els.modal.classList.remove('open', 'deck');
+  els.modal.classList.remove('open', 'deck', 'mix');
   els.modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('locked');
   els.deckBar.hidden = true;
+  els.mixBar.hidden = true;
   cur = null;
   updateDeckBanner();
 }
@@ -2759,15 +2938,64 @@ function currentCard(){
   return it ? EPISODES[it.epIndex].cards[it.idx] : null;
 }
 
+/* ── v2: 회차별 10문제 세트 (기본 카드 + 주문 빈칸·낱말·O/X·뜻→한자 보너스 믹스) ── */
+const QA_TYPES = ['spell', 'word', 'ox', 'hanja'];
+function makeBonusItems(list, need){
+  const out = []; const used = {};
+  const typeSeq = [];
+  while(typeSeq.length < need){ shuffle(QA_TYPES.slice()).forEach(function(t){ typeSeq.push(t); }); }
+  typeSeq.length = need;
+  const queue = shuffle(list.slice());
+  for(let i = 0; i < typeSeq.length && queue.length; i++){
+    const t = typeSeq[i];
+    let pick = -1;
+    for(let qi = 0; qi < queue.length; qi++){
+      const c = queue[qi];
+      const k = c.epIndex + ':' + c.idx + ':' + t;
+      if(used[k]) continue;
+      const card = EPISODES[c.epIndex].cards[c.idx];
+      if(t === 'spell' && !card.spell) continue;
+      if(t === 'word' && !(card.words && card.words.length)) continue;
+      pick = qi; break;
+    }
+    if(pick < 0) continue;
+    const c = queue.splice(pick, 1)[0];
+    used[c.epIndex + ':' + c.idx + ':' + t] = 1;
+    out.push({epIndex: c.epIndex, idx: c.idx, qtype: t, bonus: true, retry: false});
+    queue.push(c);
+  }
+  return out;
+}
+function interleaveItems(base, bonus){
+  const out = []; const n = base.length, m = bonus.length;
+  let bi = 0;
+  for(let i = 0; i < n; i++){
+    out.push(base[i]);
+    const upto = Math.round((i + 1) * m / n);
+    while(bi < upto && bi < m) out.push(bonus[bi++]);
+  }
+  while(bi < m) out.push(bonus[bi++]);
+  return out;
+}
+function buildItemsFor(list, dir, kind, full, noBonus){
+  const base = list.map(function(c){
+    return {epIndex: c.epIndex, idx: c.idx, qtype: dir === 'r2h' ? 'hanja' : 'reading', bonus: false, retry: false};
+  });
+  if(dir === 'r2h' || kind === 'deck' || noBonus) return base;
+  const target = full ? 10 : Math.min(10, base.length * 2);
+  const need = Math.max(0, target - base.length);
+  if(!need) return base;
+  return interleaveItems(base, makeBonusItems(list, need));
+}
 function startEpRound(opts){
   opts = opts || {};
   const full = cur.ep.cards.map(function(_, i){ return {epIndex: cur.epIndex, idx: i}; });
   const cards = (opts.subset && opts.subset.length) ? opts.subset : full;
-  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || 'h2r'});
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || 'h2r', kind: 'ep', full: cards.length === full.length, noBonus: !!opts.noBonus});
 }
 function startDeckRound(cards, opts){
   opts = opts || {};
-  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || (cur && cur.dir) || 'h2r'});
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || (cur && cur.dir) || 'h2r', kind: 'deck'});
 }
 function startRound(cards, opts){
   if(!cur) return;
@@ -2776,13 +3004,14 @@ function startRound(cards, opts){
   if(opts.shuffle) shuffle(list);
   cur.dir = (opts.dir === 'r2h') ? 'r2h' : 'h2r';
   cur.roundCards = list.slice();
-  cur.items = list.map(function(c){ return {epIndex: c.epIndex, idx: c.idx, retry: false}; });
-  cur.baseTotal = cur.items.length;
+  cur.items = buildItemsFor(list, cur.dir, opts.kind || cur.kind, !!opts.full, !!opts.noBonus);
+  cur.baseTotal = list.length;
   cur.pos = 0;
   cur.retryAdded = {};
   cur.missedRound = {};
   cur.firstTry = true;
   cur.succeeded = false;
+  cur.match = null;
   els.cardDone.hidden = true;
   els.cardPlay.style.display = 'flex';
   renderDeckBar();
@@ -2798,7 +3027,7 @@ function showItem(){
   showCard();
 }
 
-/* ── answer method: 🃏 5초 카드 · 👆 눌러서 맞추기 · 🎤 말해서 맞추기 ── */
+/* ── answer method: 🃏 5초 카드 · 👆 눌러서 맞추기 · 🎤 말해서 맞추기 · 🧩 짝 맞추기 ── */
 function renderAnswerSwitch(){
   if(!cur) return;
   const r2h = cur.dir === 'r2h';
@@ -2809,10 +3038,12 @@ function renderAnswerSwitch(){
   });
   els.quizPanel.hidden = cur.answer !== 'tap';
   els.micPanel.hidden = cur.answer !== 'mic';
+  els.matchPanel.hidden = cur.answer !== 'match';
   els.cardPlay.setAttribute('data-answer', cur.answer);
   els.flipTip.textContent = cur.answer === 'card'
     ? (r2h ? '5초 뒤 한자가 보여요 · 탭해도 돼요!' : '5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!')
     : cur.answer === 'tap' ? (r2h ? '아래에서 맞는 한자를 골라 봐요!' : '아래에서 맞는 훈·음을 골라 봐요!')
+    : cur.answer === 'match' ? '왼쪽 한자와 오른쪽 훈·음을 짝지어 눌러 봐요!'
     : (r2h ? '🎤를 누르고 한자 이름을 말해 봐요!' : '🎤를 누르고 훈·음을 말해 봐요!');
   els.flip.setAttribute('aria-label', cur.answer === 'card' ? '카드를 눌러 정답 보기' : '카드 앞면');
 }
@@ -2821,21 +3052,33 @@ function renderControls(){
   if(!cur) return;
   const classic = cur.answer === 'card';
   const back = classic && cur.flipped;
-  els.btnListen.hidden = back;
+  const match = cur.answer === 'match';
+  els.btnListen.hidden = back || match;
   els.btnReveal.hidden = !classic || back;
   els.btnGot.hidden = !back;
   els.btnAgain.hidden = !back;
-  if(els.softControls) els.softControls.hidden = false;
+  if(els.softControls) els.softControls.hidden = match;
 }
 
 function setAnswerMode(m){
   if(!cur) return;
-  if(m !== 'tap' && m !== 'mic') m = 'card';
+  if(cur.kind === 'mix') return;
+  if(m !== 'tap' && m !== 'mic' && m !== 'match') m = 'card';
   if(cur.answer === m) return;
   stopRecognition(true);
+  const it = curItem();
+  const wasBonus = !!(it && it.bonus);
   cur.answer = m;
   state.am = m;
   saveState();
+  if(wasBonus && m !== 'tap'){
+    // 보너스 문제를 풀던 중 카드/말하기/짝 맞추기로 바꾸면 가까운 기본 카드로 이동
+    let p = -1;
+    for(let k = cur.pos + 1; k < cur.items.length; k++){ if(!cur.items[k].bonus){ p = k; break; } }
+    if(p < 0){ for(let k = cur.pos; k >= 0; k--){ if(!cur.items[k].bonus){ p = k; break; } } }
+    if(p >= 0) cur.pos = p;
+  }
+  cur.match = null;
   showCard();
 }
 
@@ -2855,12 +3098,27 @@ function dotsHtml(n){
 }
 function renderCardCount(){
   const it = curItem(); if(!it) return;
-  if(it.retry){
+  if(cur.kind === 'mix'){
     els.cardCount.textContent = (cur.pos + 1) + ' / ' + cur.items.length;
+    return;
+  }
+  if(cur.answer === 'match'){
+    const m = cur.match;
+    els.cardCount.textContent = '짝 ' + (m ? m.count : 0) + ' / ' + (m ? m.pairs.length : (cur.roundCards ? cur.roundCards.length : 0));
+    return;
+  }
+  const tap = cur.answer === 'tap';
+  const usable = cur.items.filter(function(x){ return tap || !x.bonus; });
+  const usablePos = usable.indexOf(it);
+  if(it.retry){
+    els.cardCount.textContent = (usablePos + 1) + ' / ' + usable.length;
   } else {
-    let basePos = 0;
-    for(let k = 0; k <= cur.pos; k++) if(!cur.items[k].retry) basePos++;
-    els.cardCount.textContent = basePos + ' / ' + cur.baseTotal;
+    let basePos = 0, total = 0;
+    for(let k = 0; k < usable.length; k++){
+      if(!usable[k].retry) total++;
+      if(k <= usablePos && !usable[k].retry) basePos++;
+    }
+    els.cardCount.textContent = basePos + ' / ' + total;
   }
 }
 function renderRetryBadge(){
@@ -2885,15 +3143,21 @@ function renderMastery(){
   if(n > 0){ void els.masteryDots.offsetWidth; els.masteryDots.classList.add('bump'); }
 }
 
-function showCard(){
-  const card = currentCard();
-  const it = curItem();
-  if(!card || !it) return;
-  stopRecognition(true);
-  cur.flipped = false;
-  cur.answered = false;
-  const r2h = cur.dir === 'r2h';
-  els.flip.classList.remove('flipped');
+/* ── v2: 문제 유형 (한자→뜻 · 뜻→한자 · 주문 빈칸 · 낱말 한자 · O/X) ── */
+function isQuizMode(){ return !!cur && (cur.kind === 'mix' || cur.answer === 'tap'); }
+function currentQType(){
+  const it = curItem(); if(!it) return 'reading';
+  if(isQuizMode()) return it.qtype || (cur.dir === 'r2h' ? 'hanja' : 'reading');
+  return cur.dir === 'r2h' ? 'hanja' : 'reading';
+}
+function makeOx(card, epIndex){
+  const ok = Math.random() < 0.5;
+  return {ok: ok, reading: ok ? card.reading : pickWrongReading(card, epIndex)};
+}
+function renderCardFrontV1(card, r2h){
+  els.kickerFront.className = 'kicker';
+  els.frontSpell.className = 'spell';
+  els.frontSpell.hidden = false;
   els.kickerFront.textContent = r2h ? '뜻 (훈·음)' : '마법 한자';
   if(r2h){
     els.frontWord.textContent = card.reading;
@@ -2903,6 +3167,42 @@ function showCard(){
     els.frontWord.className = 'word hanja-big';
   }
   els.frontSpell.textContent = card.spell;
+}
+function renderQuestionFront(card, qt){
+  els.kickerFront.className = 'kicker';
+  els.frontSpell.className = 'spell';
+  els.frontWord.className = 'word';
+  els.frontSpell.hidden = false;
+  els.frontSpell.textContent = '';
+  if(qt === 'reading'){
+    els.kickerFront.textContent = '마법 한자';
+    els.frontWord.textContent = card.ch;
+    els.frontWord.className = 'word hanja-big';
+    els.frontSpell.hidden = true;      // 주문에 답(훈·음)이 드러나므로 가린다
+  } else if(qt === 'hanja'){
+    els.kickerFront.textContent = '뜻 (훈·음)';
+    els.frontWord.textContent = card.reading;
+    els.frontWord.className = 'word text';
+    els.frontSpell.textContent = card.spell;
+  } else if(qt === 'spell'){
+    els.kickerFront.textContent = '마법 주문 빈칸';
+    els.frontWord.innerHTML = escapeHtml(spellPrompt(card)).replace('[ ? ]', '<span class="blank">[ ? ]</span>');
+    els.frontWord.className = 'word spellword';
+    els.frontSpell.hidden = true;
+  } else if(qt === 'word'){
+    els.kickerFront.textContent = '생활 낱말 속 한자';
+    els.frontWord.innerHTML = card.words.map(function(w){ return '<span class="bigword">' + escapeHtml(w) + '</span>'; }).join('<span class="bigsep"> · </span>');
+    els.frontWord.className = 'word wordbig';
+    els.frontSpell.hidden = true;
+  } else if(qt === 'ox'){
+    els.kickerFront.textContent = 'O / X 마법 퀴즈';
+    els.frontWord.textContent = card.ch;
+    els.frontWord.className = 'word hanja-big';
+    els.frontSpell.className = 'spell ox-q';
+    els.frontSpell.textContent = '"' + (cur.ox ? cur.ox.reading : card.reading) + '"가 맞을까요?';
+  }
+}
+function renderCardBack(card, r2h){
   els.kickerBack.textContent = r2h ? '마법 한자' : '뜻 (훈·음)';
   if(r2h){
     els.backMain.textContent = card.ch;
@@ -2913,6 +3213,31 @@ function showCard(){
   }
   els.backWords.innerHTML = card.words.map(function(w){ return '<span class="word-chip">' + escapeHtml(w) + '</span>'; }).join('');
   els.backSpell.textContent = card.spell;
+}
+function renderMixScore(){
+  if(!els.mixScore) return;
+  const on = !!(cur && cur.kind === 'mix');
+  els.mixScore.hidden = !on;
+  if(on) els.mixScore.textContent = '⭐ ' + (cur.mixScore || 0);
+}
+
+function showCard(){
+  const card = currentCard();
+  const it = curItem();
+  if(!card || !it) return;
+  stopRecognition(true);
+  cur.flipped = false;
+  cur.answered = false;
+  const qmode = isQuizMode();
+  const qt = currentQType();
+  cur.ox = null;
+  if(qmode && qt === 'ox') cur.ox = makeOx(card, it.epIndex);
+  const dir = qmode ? (qt === 'hanja' ? 'r2h' : 'h2r') : cur.dir;
+  const r2h = dir === 'r2h';
+  els.flip.classList.remove('flipped');
+  if(qmode) renderQuestionFront(card, qt);
+  else renderCardFrontV1(card, r2h);
+  renderCardBack(card, r2h);
   renderCardCount();
   renderRetryBadge();
   renderMastery();
@@ -2925,11 +3250,14 @@ function showCard(){
   } else if(cur.answer === 'mic'){
     renderMic();
     pauseTimerForAnswer();
+  } else if(cur.answer === 'match'){
+    renderMatch();
   } else {
     startTimer();
   }
   renderControls();
-  if(!r2h) speak(audioText(card));
+  if(cur.kind === 'mix') renderMixScore();
+  if(cur.answer === 'card' && !r2h) speak(audioText(card));
 }
 
 function startTimer(){
@@ -2977,31 +3305,50 @@ function markAnswered(){
   renderControls();
 }
 
-/* ── 👆 눌러서 맞추기 (3지선다) ── */
+/* ── 👆 눌러서 맞추기 (유형 5종 · 보기 3지선다 / O·X) ── */
+function hanjaOptsHtml(opts){
+  return opts.map(function(o, i){
+    return '<button class="opt hanja" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+  }).join('');
+}
 function renderQuiz(){
   const card = currentCard();
   const it = curItem(); if(!card || !it) return;
-  const r2h = cur.dir === 'r2h';
+  const qt = currentQType();
   els.quizMsg.className = 'quiz-msg';
-  els.quizMsg.textContent = r2h ? '이 훈·음에 맞는 한자를 골라 봐요!' : '이 한자의 훈·음을 골라 봐요!';
   els.btnQuizNext.hidden = true;
-  if(r2h){
-    const opts = buildHanjaChoices(card);
-    els.quizOpts.innerHTML = opts.map(function(o, i){
-      return '<button class="opt hanja" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
-    }).join('');
+  els.quizOpts.className = 'quiz-opts';
+  if(qt === 'hanja'){
+    els.quizMsg.textContent = '이 훈·음에 맞는 한자를 골라 봐요!';
+    els.quizOpts.innerHTML = hanjaOptsHtml(buildHanjaChoices(card));
+  } else if(qt === 'spell'){
+    els.quizMsg.textContent = '빈칸에 들어갈 마법 한자를 골라 봐요!';
+    els.quizOpts.innerHTML = hanjaOptsHtml(shuffleChoices(card.ch, wrongHanjaPair(card, it.epIndex)));
+  } else if(qt === 'word'){
+    els.quizMsg.textContent = '이 낱말에 들어가는 한자를 골라 봐요!';
+    els.quizOpts.innerHTML = hanjaOptsHtml(shuffleChoices(card.ch, wrongHanjaPair(card, it.epIndex)));
+  } else if(qt === 'ox'){
+    if(!cur.ox) cur.ox = makeOx(card, it.epIndex);
+    els.quizMsg.textContent = '이 한자와 훈·음이 맞을까요?';
+    els.quizOpts.className = 'quiz-opts ox';
+    els.quizOpts.innerHTML =
+      '<button class="opt ox-btn" type="button" data-ok="' + (cur.ox.ok ? '1' : '0') + '">⭕ 맞아요</button>' +
+      '<button class="opt ox-btn" type="button" data-ok="' + (cur.ox.ok ? '0' : '1') + '">❌ 아니에요</button>';
   } else {
+    els.quizMsg.textContent = '이 한자의 훈·음을 골라 봐요!';
     const opts = buildReadingChoices(card);
     els.quizOpts.innerHTML = opts.map(function(o, i){
       const lg = o.text.length > 6 ? ' long' : '';
       return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
     }).join('');
   }
+  renderMixScore();
 }
 
 function nextStepLabel(){
   if(!cur || !cur.items) return '다음 카드 →';
-  if(cur.pos < cur.items.length - 1) return '다음 카드 →';
+  if(cur.pos < cur.items.length - 1) return cur.kind === 'mix' ? '다음 문제 →' : '다음 카드 →';
+  if(cur.kind === 'mix') return '결과 보기! 🏆';
   if(cur.kind === 'deck') return '복습 완료! 🎉';
   return '카드 완료! 🎉';
 }
@@ -3011,24 +3358,35 @@ function scrollIntoViewSoft(el){
 
 function nextCardAfterAnswer(){
   if(!cur) return;
-  if(cur.pos < cur.items.length - 1){ cur.pos++; showItem(); }
-  else finishMode();
+  const tap = isQuizMode();
+  for(let p = cur.pos + 1; p < cur.items.length; p++){
+    if(tap || !cur.items[p].bonus){ cur.pos = p; showItem(); return; }
+  }
+  if(!tap){
+    for(let p = cur.items.length - 1; p >= 0; p--){ if(!cur.items[p].bonus){ cur.pos = p; break; } }
+  }
+  finishMode();
 }
 
 /* ── 🔁 자동 다시 풀기(requeue) + 마스터리 ── */
+function itemKey(it){ return (cur && cur.kind === 'mix') ? (it.epIndex + ':' + it.idx + ':' + it.qtype) : kkey(it); }
 function requeueCurrent(){
   const it = curItem();
-  if(!cur || !it) return false;
+  if(!cur || !it || cur.kind === 'mix') return false;
   const key = kkey(it);
   const used = cur.retryAdded[key] || 0;
   if(used >= 2) return false;             // 카드당 최대 2번까지 추가 복습
   cur.retryAdded[key] = used + 1;
-  cur.items.push({epIndex: it.epIndex, idx: it.idx, retry: true});
+  cur.items.push({epIndex: it.epIndex, idx: it.idx, qtype: it.qtype, bonus: !!it.bonus, retry: true});
   return true;
 }
 function noteMiss(){
   if(!cur) return;
   const it = curItem(); if(!it) return;
+  if(cur.kind === 'mix'){
+    if(cur.firstTry){ cur.firstTry = false; cur.missedRound[itemKey(it)] = true; }
+    return;
+  }
   const key = kkey(it);
   cur.missedRound[key] = true;
   if(cur.firstTry){
@@ -3044,6 +3402,10 @@ function cardSuccess(){
   if(!cur || cur.succeeded) return;
   const it = curItem(); if(!it) return;
   cur.succeeded = true;
+  if(cur.kind === 'mix'){
+    if(cur.firstTry){ cur.mixScore = (cur.mixScore || 0) + 1; renderMixScore(); }
+    return;
+  }
   const key = kkey(it);
   if(cur.firstTry){
     bumpMastery(key, 1);
@@ -3052,6 +3414,244 @@ function cardSuccess(){
   renderMastery();
   updateDeckBanner();
 }
+
+/* ── 🧩 짝 맞추기 (회차의 한자 ↔ 훈·음 짝짓기 미니게임) ── */
+function buildMatchBoard(){
+  let list = (cur.roundCards && cur.roundCards.length) ? cur.roundCards : [];
+  if(!list.length && cur.ep) list = cur.ep.cards.map(function(_, i){ return {epIndex: cur.epIndex, idx: i}; });
+  const pairs = list.map(function(c){
+    const card = EPISODES[c.epIndex].cards[c.idx];
+    return {key: c.epIndex + ':' + c.idx, ch: card.ch, reading: card.reading};
+  });
+  cur.match = { pairs: pairs, left: shuffle(pairs.slice()), right: shuffle(pairs.slice()), sel: null, matched: {}, count: 0, busy: false, done: false };
+}
+function renderMatch(){
+  if(!cur) return;
+  if(!cur.match) buildMatchBoard();
+  const m = cur.match;
+  m.sel = null;
+  els.matchLeft.innerHTML = m.left.map(function(p){
+    return '<button class="mtile hanja" type="button" data-side="L" data-key="' + escapeAttr(p.key) + '" aria-label="한자 ' + escapeAttr(p.ch) + '"><span class="m-ch">' + escapeHtml(p.ch) + '</span><span class="chk" aria-hidden="true">✓</span></button>';
+  }).join('');
+  els.matchRight.innerHTML = m.right.map(function(p){
+    return '<button class="mtile reading" type="button" data-side="R" data-key="' + escapeAttr(p.key) + '" aria-label="뜻 ' + escapeAttr(p.reading) + '"><span class="m-ch">' + escapeHtml(p.reading) + '</span><span class="chk" aria-hidden="true">✓</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(els.matchPanel.querySelectorAll('.mtile'), function(t){
+    if(m.matched[t.getAttribute('data-key')]) t.classList.add('ok');
+  });
+  els.matchDone.hidden = !m.done;
+  els.btnMatchNext.textContent = cur.kind === 'deck' ? '홈으로 돌아가기 →' : '③ 다시 보기로 가기 →';
+  els.matchHead.textContent = matchHeadText();
+  renderMatchCount();
+  if(cur.kind === 'mix') renderMixScore();
+}
+function matchHeadText(){
+  const m = cur && cur.match;
+  if(!m) return '';
+  return m.done ? '짝을 모두 맞췄어요! 🎉' : '왼쪽 한자 + 오른쪽 훈·음을 눌러 짝지어요!';
+}
+function renderMatchCount(){
+  const m = cur && cur.match;
+  els.cardCount.textContent = '짝 ' + (m ? m.count : 0) + ' / ' + (m ? m.pairs.length : 0);
+}
+function completeMatch(){
+  if(!cur || !cur.match) return;
+  const m = cur.match;
+  if(m.done) return;
+  m.done = true;
+  els.matchHead.textContent = '짝을 모두 맞췄어요! 🎉';
+  els.matchDone.hidden = false;
+  els.btnMatchNext.textContent = cur.kind === 'deck' ? '홈으로 돌아가기 →' : '③ 다시 보기로 가기 →';
+  SFX.fanfare(); confetti(80);
+  if(cur.kind === 'deck'){
+    state.revCount = (state.revCount || 0) + 1;
+    saveState(); updateAll();
+  } else if(cur.ep){
+    const r = rec(cur.ep.id);
+    r.c = true;
+    saveState(); updateAll();
+  }
+  renderMatchCount();
+  scrollIntoViewSoft(els.matchDone);
+}
+els.matchPanel.addEventListener('click', function(e){
+  if(!cur || cur.answer !== 'match' || !cur.match) return;
+  const t = e.target.closest ? e.target.closest('.mtile') : null;
+  if(!t) return;
+  const m = cur.match;
+  if(m.busy || m.done || t.classList.contains('ok')) return;
+  const side = t.getAttribute('data-side');
+  const key = t.getAttribute('data-key');
+  if(!m.sel){
+    m.sel = {side: side, key: key};
+    t.classList.add('sel');
+    SFX.flip();
+    return;
+  }
+  if(m.sel.side === side){
+    Array.prototype.forEach.call(els.matchPanel.querySelectorAll('.mtile.sel'), function(x){ x.classList.remove('sel'); });
+    m.sel = {side: side, key: key};
+    t.classList.add('sel');
+    SFX.flip();
+    return;
+  }
+  const first = els.matchPanel.querySelector('.mtile.sel');
+  if(m.sel.key === key){
+    if(first){ first.classList.remove('sel'); first.classList.add('ok'); }
+    t.classList.remove('sel'); t.classList.add('ok');
+    m.matched[key] = 1; m.count++; m.sel = null;
+    SFX.good(); confetti(14);
+    renderMatchCount();
+    if(m.count < m.pairs.length) els.matchHead.textContent = matchHeadText();
+    if(m.count >= m.pairs.length) completeMatch();
+  } else {
+    if(first){ first.classList.remove('sel'); first.classList.add('shake'); }
+    t.classList.add('shake');
+    m.busy = true; m.sel = null;
+    SFX.oops();
+    setTimeout(function(){
+      if(!cur || !cur.match) return;
+      Array.prototype.forEach.call(els.matchPanel.querySelectorAll('.mtile.shake'), function(x){ x.classList.remove('shake'); });
+      m.busy = false;
+    }, 460);
+  }
+});
+els.btnMatchNext.addEventListener('click', function(){
+  if(!cur) return;
+  if(cur.kind === 'deck' || cur.kind === 'mix'){ closeModal(); return; }
+  setStep('review');
+});
+els.btnMatchAgain.addEventListener('click', function(){
+  if(!cur) return;
+  cur.match = null;
+  renderMatch();
+});
+
+/* ───── 🏆 종합 마법 퀴즈 10문제 (5가지 유형 골고루) ───── */
+const MIX_TYPES = ['reading', 'hanja', 'spell', 'word', 'ox'];
+function doneEpisodeCount(){ return EPISODES.filter(function(e){ return isDone(e.id); }).length; }
+function mixPool(src){
+  const pool = [];
+  EPISODES.forEach(function(e, ei){
+    if(src === 'done' && !isDone(e.id)) return;
+    e.cards.forEach(function(_, idx){ pool.push({epIndex: ei, idx: idx}); });
+  });
+  return pool;
+}
+function buildMixItems(pool, n){
+  const cards = shuffle(pool.slice()).slice(0, Math.min(n || 10, pool.length));
+  const types = [];
+  while(types.length < cards.length){
+    const round = shuffle(MIX_TYPES.slice());
+    for(let i = 0; i < round.length; i++) types.push(round[i]);
+  }
+  types.length = cards.length;
+  shuffle(types);
+  return cards.map(function(c, i){
+    return {epIndex: c.epIndex, idx: c.idx, qtype: types[i], bonus: false, retry: false};
+  });
+}
+function updateMixBar(){
+  if(!cur) return;
+  const isMix = cur.kind === 'mix';
+  const canPick = doneEpisodeCount() >= 3;
+  els.mixBar.hidden = !(isMix && canPick);
+  if(!isMix) return;
+  Array.prototype.forEach.call(els.mixBar.querySelectorAll('.mix-src-btn'), function(b){
+    const on = b.getAttribute('data-src') === cur.mixSource;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function startMixRound(items, opts){
+  if(!cur) return;
+  opts = opts || {};
+  const list = items.slice();
+  shuffle(list);
+  cur.items = list;
+  cur.pos = 0;
+  cur.baseTotal = list.length;
+  cur.mixScore = 0;
+  cur.mixRetry = !!opts.retry;
+  cur.missedRound = {};
+  cur.retryAdded = {};
+  cur.firstTry = true;
+  cur.succeeded = false;
+  cur.dir = 'h2r';
+  cur.answer = 'tap';
+  cur.match = null;
+  cur.mixStars = 0;
+  els.cardDone.hidden = true;
+  els.cardPlay.style.display = 'flex';
+  els.mSub.textContent = cur.mixRetry ? ('틀린 문제 ' + list.length + '개 다시') : (list.length + '문제');
+  renderMixScore();
+  showItem();
+}
+function openMix(src){
+  if(cur) return;
+  const doneN = doneEpisodeCount();
+  const source = (src === 'done' && doneN >= 3) ? 'done' : 'all';
+  const pool = mixPool(source);
+  if(pool.length < 5) return;
+  cur = newCur('mix', { answer: 'tap', step: 'cards', mixSource: source });
+  els.modal.classList.add('open', 'deck', 'mix');
+  els.modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  els.mEp.textContent = '🏆 종합 퀴즈';
+  els.mTitle.textContent = '종합 마법 퀴즈';
+  els.stepVideo.classList.remove('active');
+  els.stepReview.classList.remove('active');
+  els.stepCards.classList.add('active');
+  clearFrame(els.vFrame); clearFrame(els.rFrame);
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  els.deckBar.hidden = true;
+  els.cardNote.textContent = '🏆 종합 퀴즈';
+  updateStepTabs();
+  updateMixBar();
+  startMixRound(buildMixItems(pool, Math.min(10, pool.length)), {shuffle: true});
+}
+function finishMix(){
+  const score = cur.mixScore || 0;
+  const total = cur.items.length;
+  if(!cur.mixRetry && score > (state.mixBest || 0)) state.mixBest = score;
+  state.mixCount = (state.mixCount || 0) + 1;
+  cur.mixStars = score >= 9 ? 3 : (score >= 7 ? 2 : 1);
+  saveState(); updateAll();
+  els.cardPlay.style.display = 'none';
+  els.cardDone.hidden = false;
+  els.doneEmoji.textContent = cur.mixStars === 3 ? '🏆' : '⭐';
+  els.doneTitle.textContent = '종합 퀴즈 완료! ' + score + ' / ' + total;
+  els.doneSub.textContent = '별 ' + cur.mixStars + '개를 받았어요! ' + Array(cur.mixStars + 1).join('⭐');
+  els.doneMastery.hidden = true;
+  els.btnGoReview.hidden = false;
+  els.btnGoReview.textContent = '홈으로 돌아가기 →';
+  els.repeatBox.hidden = false;
+  els.btnRepeatAgain.hidden = true;
+  els.btnReverseRound.hidden = true;
+  els.btnMixNew.hidden = false;
+  const missKeys = Object.keys(cur.missedRound || {});
+  els.btnRetryMissed.hidden = missKeys.length === 0;
+  els.btnRetryMissed.textContent = '🎯 틀린 문제만 다시 (' + missKeys.length + '문제)';
+  SFX.fanfare(); confetti(70);
+}
+els.mixBanner.addEventListener('click', function(){ openMix(cur ? null : 'all'); });
+els.mixBar.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('.mix-src-btn') : null;
+  if(!b || !cur || cur.kind !== 'mix') return;
+  const src = b.getAttribute('data-src');
+  if(cur.mixSource === src) return;
+  const pool = mixPool(src);
+  if(pool.length < 5) return;
+  cur.mixSource = src;
+  updateMixBar();
+  startMixRound(buildMixItems(pool, Math.min(10, pool.length)), {shuffle: true});
+});
+els.btnMixNew.addEventListener('click', function(){
+  if(!cur || cur.kind !== 'mix') return;
+  const pool = mixPool(cur.mixSource);
+  if(!pool.length) return;
+  startMixRound(buildMixItems(pool, Math.min(10, pool.length)), {shuffle: true});
+});
 
 els.quizOpts.addEventListener('click', function(e){
   if(!cur || cur.answer !== 'tap' || cur.answered) return;
@@ -3065,7 +3665,7 @@ els.quizOpts.addEventListener('click', function(e){
     SFX.good(); confetti(40);
     markAnswered();
     cardSuccess();
-    if(cur.dir === 'r2h') speak(audioText(currentCard()));
+    speak(audioText(currentCard()));
     els.btnQuizNext.textContent = nextStepLabel();
     els.btnQuizNext.hidden = false;
     scrollIntoViewSoft(els.btnQuizNext);
@@ -3315,7 +3915,7 @@ els.btnAgain.addEventListener('click', function(){
 
 function renderDoneMastery(){
   if(!cur || !cur.items){ els.doneMastery.hidden = true; return; }
-  const items = cur.items.filter(function(x){ return !x.retry; });
+  const items = cur.items.filter(function(x){ return !x.retry && !x.bonus; });
   if(!items.length){ els.doneMastery.hidden = true; els.doneMastery.innerHTML = ''; return; }
   let total = 0;
   const pills = items.map(function(x){
@@ -3330,6 +3930,7 @@ function renderDoneMastery(){
 function finishMode(){
   clearTimer(); stopSpeech(); stopRecognition(true);
   if(!cur) return;
+  if(cur.kind === 'mix'){ finishMix(); return; }
   const it = curItem(); if(!it) return;
   const isDeck = cur.kind === 'deck';
   const n = cur.baseTotal;
@@ -3352,6 +3953,9 @@ function finishMode(){
 
   const missedKeys = Object.keys(cur.missedRound || {});
   els.repeatBox.hidden = false;
+  els.btnMixNew.hidden = true;
+  els.btnRepeatAgain.hidden = false;
+  els.btnReverseRound.hidden = false;
   els.btnRepeatAgain.textContent = isDeck ? '🔁 한 번 더 복습하기' : '🔁 한 번 더 반복하기';
   els.btnRetryMissed.hidden = missedKeys.length === 0;
   els.btnRetryMissed.textContent = '🎯 헷갈린 카드만 다시 (' + missedKeys.length + '장)';
@@ -3384,7 +3988,7 @@ function finishMode(){
 }
 els.btnGoReview.addEventListener('click', function(){
   if(!cur) return;
-  if(cur.kind === 'deck'){ closeModal(); return; }
+  if(cur.kind === 'deck' || cur.kind === 'mix'){ closeModal(); return; }
   setStep('review');
 });
 els.btnRepeatAgain.addEventListener('click', function(){
@@ -3394,10 +3998,23 @@ els.btnRepeatAgain.addEventListener('click', function(){
 });
 els.btnRetryMissed.addEventListener('click', function(){
   if(!cur) return;
+  if(cur.kind === 'mix'){
+    const items = [];
+    Object.keys(cur.missedRound || {}).forEach(function(k){
+      const p = String(k).split(':');
+      if(p.length !== 3) return;
+      const ei = parseInt(p[0], 10), idx = parseInt(p[1], 10), qt = p[2];
+      if(!EPISODES[ei] || !EPISODES[ei].cards[idx]) return;
+      items.push({epIndex: ei, idx: idx, qtype: qt, bonus: false, retry: false});
+    });
+    if(!items.length) return;
+    startMixRound(items, {shuffle: true, retry: true});
+    return;
+  }
   const cards = cardsFromKeys(Object.keys(cur.missedRound || {}));
   if(!cards.length) return;
   if(cur.kind === 'deck') startDeckRound(cards, {shuffle: true, dir: cur.dir});
-  else startEpRound({subset: cards, shuffle: true, dir: cur.dir});
+  else startEpRound({subset: cards, shuffle: true, dir: cur.dir, noBonus: cur.dir !== 'r2h'});
 });
 els.btnReverseRound.addEventListener('click', function(){
   if(!cur) return;
@@ -3434,6 +4051,13 @@ function updateDeckBanner(){
   els.reviewDeckBanner.setAttribute('data-missed', String(miss.length));
   els.reviewDeckBanner.setAttribute('aria-label', els.deckBannerTitle.textContent + ' · ' + els.deckBannerSub.textContent);
 }
+function updateMixBanner(){
+  if(!els.mixBanner) return;
+  const best = state.mixBest || 0;
+  els.mixBestBadge.hidden = best <= 0;
+  els.mixBestBadge.textContent = '최고 ⭐ ' + best + ' / 10';
+  els.mixBanner.setAttribute('aria-label', els.mixBannerTitle.textContent + ' · ' + els.mixBannerSub.textContent);
+}
 function renderDeckBar(){
   if(!cur) return;
   const isDeck = cur.kind === 'deck';
@@ -3459,8 +4083,9 @@ function openDeck(){
     sub = '마법 한자를 골고루 다시 풀어 봐요!';
   }
   if(!cards.length) return;
-  cur = { kind: 'deck', step: 'cards', dir: 'h2r', answer: prefAnswer(), ep: null, epIndex: 0, idx: 0, flipped: false, answered: false,
-          items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false };
+  cur = newCur('deck', { step: 'cards', answer: prefAnswer() });
+  els.modal.classList.remove('mix');
+  els.mixBar.hidden = true;
   els.modal.classList.add('open', 'deck');
   els.modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('locked');
@@ -3557,6 +4182,7 @@ function updateAll(){
   renderGrid();
   updateStepTabs();
   updateDeckBanner();
+  updateMixBanner();
 }
 
 /* ───── init ───── */
