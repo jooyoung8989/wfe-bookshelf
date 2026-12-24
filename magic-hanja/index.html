@@ -1,0 +1,3568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF8EC">
+<title>🧙 마법천자문 한자 극장 · 5초 마법 카드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8EC; --sky:#EAF3FF; --coral:#FF6B4A; --mint:#22B486; --navy:#1F2A44;
+  --sun:#FFC83D; --gold:#E8A200; --purple:#6C5CE7; --line:#F3E1C2; --muted:#66758A;
+  --hanja:'Noto Sans KR','Noto Sans CJK KR','Noto Serif CJK KR','Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Jua','Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  color:var(--navy); background:var(--cream);
+  background-image:
+    radial-gradient(circle at 0% 0%, #FFEFC9 0, rgba(255,239,201,0) 36%),
+    radial-gradient(circle at 100% 0%, #DCEBFF 0, rgba(220,235,255,0) 38%),
+    radial-gradient(circle at 50% 100%, #DFF8EC 0, rgba(223,248,236,0) 42%);
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+  letter-spacing:-.01em; font-size:17px; line-height:1.35;
+}
+body.locked{overflow:hidden}
+button{font-family:inherit; color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1180px; margin:0 auto; padding:0 16px 56px}
+
+/* ── Hero ── */
+.hero{
+  margin:18px 0 6px; padding:20px 22px 18px;
+  background:linear-gradient(135deg,#FFFFFF 0%, #FFF4D6 58%, #EAF2FF 100%);
+  border:3px solid #FFE08A; border-radius:30px;
+  box-shadow:0 10px 30px rgba(232,162,0,.14);
+  position:relative; overflow:hidden;
+}
+.hero::after{content:'🪄'; position:absolute; right:18px; bottom:-14px; font-size:92px; opacity:.16; transform:rotate(-14deg); pointer-events:none}
+.brand h1{margin:0; font-size:clamp(26px,3.3vw,38px); font-weight:400; line-height:1.15}
+.brand h1 .h-sub{font-size:.55em; color:#8A7B64; margin-left:6px}
+.brand p{margin:6px 0 0; font-size:16px; color:#5C6C7C}
+.hero-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.stats{display:flex; gap:8px; flex-wrap:wrap}
+.stat{
+  background:#fff; border:2px solid #FFE3AE; border-radius:999px;
+  padding:8px 16px; font-size:19px; display:flex; align-items:center; gap:6px; white-space:nowrap;
+}
+.stat b{font-weight:400; color:var(--coral); font-size:22px; line-height:1}
+.stat.stars b{color:#D98A00}
+.bar-wrap{margin-top:14px; position:relative; height:26px; background:#fff; border:2px solid #FFE3AE; border-radius:999px; overflow:hidden}
+.bar{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#FFD24D 0%, #FF9A6B 45%, #FF6F8E 100%); transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar-label{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:14px; color:#7A5B44; text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* ── Tabs ── */
+.tabs{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 14px}
+.tab{
+  min-height:52px; padding:0 22px; border-radius:999px; border:2px solid #FFE3AE;
+  background:#fff; font-size:20px; cursor:pointer; transition:transform .1s, background .2s;
+  display:flex; align-items:center; gap:8px;
+}
+.tab .n{font-size:16px; color:#9AA6B2}
+.tab.on{background:var(--coral); border-color:var(--coral); color:#fff; box-shadow:0 6px 16px rgba(255,107,74,.3)}
+.tab.on .n{color:#FFE4D9}
+.tab:active{transform:scale(.97)}
+
+/* ── Grid ── */
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+@media(min-width:1200px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media(max-width:900px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px} }
+@media(max-width:600px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
+.ep{
+  position:relative; display:flex; flex-direction:column; gap:8px; text-align:left;
+  background:#fff; border:3px solid #FFE7BC; border-radius:24px; padding:10px;
+  box-shadow:0 6px 18px rgba(31,42,68,.06); cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease; min-width:0;
+}
+.ep:hover{transform:translateY(-3px); box-shadow:0 14px 26px rgba(31,42,68,.12)}
+.ep:active{transform:scale(.975)}
+.ep.done{border-color:var(--sun); background:linear-gradient(180deg,#FFFFFF 0%, #FFF8E1 100%)}
+.thumb{position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:var(--sky)}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.epnum{
+  position:absolute; left:8px; top:8px; background:var(--coral); color:#fff;
+  border-radius:999px; padding:4px 10px; font-size:15px; line-height:1.1;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.starbadge{
+  position:absolute; right:6px; top:4px; font-size:28px; line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.28)); display:none;
+  animation:starWiggle 1.6s ease-in-out infinite;
+}
+@keyframes starWiggle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.12)}}
+.ep.done .starbadge{display:block}
+.titles{min-width:0}
+.en{font-size:18px; line-height:1.18; overflow-wrap:anywhere}
+.ko{font-size:14.5px; color:#B4532A; margin-top:2px; line-height:1.2; overflow-wrap:anywhere}
+.hanja-strip{display:flex; gap:4px; flex-wrap:wrap; margin-top:5px}
+.hanja-strip span{
+  font-family:var(--hanja); font-weight:700; font-size:17px; line-height:1.15;
+  background:#FFF6E0; color:#7A4A00; border:1.5px solid #FFE2A6; border-radius:8px; padding:2px 5px;
+}
+.stamps{display:flex; gap:5px; margin-top:auto}
+.stamp{
+  flex:1; text-align:center; font-size:13px; line-height:1.1; border-radius:10px;
+  padding:6px 1px; background:#F3F6F9; color:#9AA7B3; border:1.5px solid #E6ECF2; white-space:nowrap;
+}
+.stamp.on{background:#E3F8EE; color:#178A5C; border-color:#9DE2C3}
+@media(max-width:600px){
+  .ep{padding:7px; border-radius:19px; gap:6px}
+  .thumb{border-radius:12px}
+  .epnum{font-size:13px; padding:3px 8px; left:5px; top:5px}
+  .stamp .hide-sm{display:none}
+  .en{font-size:15.5px}
+  .ko{font-size:12.5px}
+  .hanja-strip{gap:3px; margin-top:4px}
+  .hanja-strip span{font-size:14px; padding:1px 4px; border-radius:6px}
+  .stamp{font-size:10.5px; padding:5px 0; border-radius:8px}
+  .starbadge{font-size:22px}
+}
+.empty{
+  grid-column:1/-1; text-align:center; padding:44px 16px; background:#fff; border:3px dashed #FFD9B8;
+  border-radius:24px; font-size:20px; color:#7C8B9A;
+}
+.foot-note{
+  margin-top:22px; padding:14px 18px; background:rgba(255,255,255,.72); border:2px solid var(--line);
+  border-radius:20px; font-size:14.5px; color:#6B7A89; line-height:1.5;
+}
+.foot-note b{color:var(--coral); font-weight:400}
+
+/* ── 🔁 복습 덱 배너 (홈) ── */
+.review-deck{
+  display:flex; align-items:center; gap:12px; width:100%; margin:0 0 16px; padding:12px 16px;
+  min-height:72px; border-radius:24px; border:3px solid #9DE2C3; cursor:pointer; text-align:left;
+  background:linear-gradient(135deg,#FFFFFF 0%, #E9FBF3 55%, #FFF6DF 100%);
+  box-shadow:0 8px 20px rgba(34,180,134,.14); transition:transform .12s, box-shadow .12s;
+}
+.review-deck:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(34,180,134,.2)}
+.review-deck:active{transform:scale(.985)}
+.review-deck.has-missed{border-color:#FFC98A; background:linear-gradient(135deg,#FFFFFF 0%, #FFF3E0 55%, #FFE9E0 100%); box-shadow:0 8px 20px rgba(255,107,74,.16)}
+.rd-ic{font-size:32px; line-height:1; width:52px; height:52px; border-radius:50%; background:#fff; border:2px solid #FFE3AE; display:flex; align-items:center; justify-content:center; flex:0 0 52px}
+.rd-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.rd-body strong{font-weight:400; font-size:clamp(19px,2.2vw,24px); line-height:1.15; overflow-wrap:anywhere}
+.rd-body small{font-size:14px; color:#5C6C7C; line-height:1.25}
+.rd-right{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:0 0 auto}
+.rd-go{background:var(--coral); color:#fff; border-radius:999px; padding:8px 14px; font-size:16px; white-space:nowrap}
+.review-deck.has-missed .rd-go{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%)}
+.rd-rev{font-size:12.5px; color:#178A5C; background:#E3F8EE; border:1.5px solid #9DE2C3; border-radius:999px; padding:2px 8px; white-space:nowrap}
+.missbadge{position:absolute; right:6px; bottom:6px; background:#fff; border:2px solid #FFC98A; color:#C9532F; border-radius:999px; padding:1px 8px; font-size:13px; line-height:1.25; box-shadow:0 2px 6px rgba(0,0,0,.16)}
+@media(max-width:600px){
+  .review-deck{padding:10px 12px; gap:10px; border-radius:20px; min-height:64px}
+  .rd-ic{display:none}
+  .rd-body strong{font-size:17px}
+  .rd-body small{font-size:12.5px}
+  .rd-go{font-size:14px; padding:7px 10px}
+  .rd-rev{font-size:11px; padding:2px 6px}
+  .missbadge{font-size:11.5px; padding:1px 6px; right:4px; bottom:4px}
+}
+
+/* ── Modal ── */
+.modal{position:fixed; inset:0; z-index:50; display:none}
+.modal.open{display:block}
+.backdrop{position:absolute; inset:0; background:rgba(31,42,68,.55); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.sheet{
+  position:absolute; inset:14px; margin:auto; max-width:960px; max-height:calc(100% - 28px);
+  background:var(--cream); border:3px solid #FFE3AE; border-radius:30px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.32); display:flex; flex-direction:column;
+  animation:sheetIn .22s ease-out;
+}
+@keyframes sheetIn{from{transform:translateY(18px) scale(.98); opacity:.6} to{transform:none; opacity:1}}
+.sheet-head{display:flex; align-items:center; gap:10px; padding:10px 14px; background:#fff; border-bottom:2px solid #FFE9D6}
+.m-ep{background:var(--coral); color:#fff; border-radius:12px; padding:5px 11px; font-size:17px; white-space:nowrap}
+.m-titles{flex:1; min-width:0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.m-title{font-size:22px; line-height:1.15; overflow-wrap:anywhere}
+.m-sub{font-size:15px; color:#B4532A}
+.close-btn{
+  width:48px; height:48px; flex:0 0 48px; border-radius:50%; border:2px solid #FFE3AE; background:#FFF6EC;
+  font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.close-btn:active{transform:scale(.94)}
+.step-tabs{display:flex; gap:8px; padding:8px 12px; background:#fff; border-bottom:2px solid #FFE9D6}
+.step-tab{
+  flex:1; min-height:52px; border-radius:16px; border:2px solid #FFE3AE; background:#FFF9F2;
+  font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px;
+  padding:6px 4px; white-space:nowrap;
+}
+.step-tab.on{background:var(--sky); border-color:#93CFF7; color:#14567E; box-shadow:inset 0 -3px 0 #BFE3FB}
+.step-tab .tick{display:none; color:var(--mint); font-size:16px}
+.step-tab.done .tick{display:inline}
+.step-body{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px 18px; display:none}
+.step-body.active{display:flex; flex-direction:column; gap:12px}
+.lead{margin:0; font-size:17px; color:#4E6173; text-align:center}
+.tiny{margin:0; font-size:14px; color:#8A98A6; text-align:center}
+@media(max-width:600px){
+  .hide-sm{display:none}
+  .hero{padding:16px 16px 14px; border-radius:24px}
+  .brand h1{font-size:26px}
+  .brand h1 .h-sub{display:block; font-size:16px; color:#8A7B64; margin-top:2px}
+  .brand p{font-size:14.5px; margin-top:6px}
+  .stats{gap:6px; flex-wrap:nowrap}
+  .stat{font-size:15px; padding:6px 12px; gap:4px}
+  .stat b{font-size:17px}
+  .bar-wrap{height:22px; margin-top:10px}
+  .bar-label{font-size:12.5px}
+  .tabs{gap:8px; margin:12px 0 12px}
+  .tab{font-size:16px; min-height:46px; padding:0 14px; gap:5px}
+  .tab .n{font-size:13px}
+}
+
+/* video */
+.video-box{position:relative; width:100%; max-width:min(100%, calc(46vh * 16 / 9)); margin:0 auto; aspect-ratio:16/9; background:#000; border-radius:22px; overflow:hidden; border:3px solid #FFE3AE; flex:0 0 auto}
+.video-box iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.cta{
+  display:flex; width:100%; align-items:center; justify-content:center; gap:8px;
+  min-height:66px; padding:12px 18px; border-radius:22px; border:none; cursor:pointer;
+  background:linear-gradient(180deg,#FF9C6E 0%, #FF6B4A 100%); color:#fff; font-size:clamp(21px,2.6vw,26px);
+  box-shadow:0 7px 0 #D9502F; transition:transform .08s, box-shadow .08s; line-height:1.2; text-align:center;
+}
+.cta:active{transform:translateY(4px); box-shadow:0 3px 0 #D9502F}
+.cta.mint{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); box-shadow:0 7px 0 #178A63}
+.cta.mint:active{box-shadow:0 3px 0 #178A63}
+.cta.sun{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); color:#5A3B00; box-shadow:0 7px 0 #C88400}
+.cta.sun:active{box-shadow:0 3px 0 #C88400}
+.watched-note{text-align:center; font-size:15px; color:#178A5C}
+
+/* cards */
+.chips{display:flex; gap:8px; flex:0 0 auto}
+.chip{
+  flex:1; min-height:52px; border-radius:16px; border:2px solid #FFE3AE; background:#fff;
+  font-size:18px; cursor:pointer; padding:4px 2px; white-space:nowrap; color:#6B7A89;
+}
+.chip.on{background:var(--mint); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+.chip.done{color:#178A5C; border-color:#9DE2C3; background:#EAFBF3}
+.chip.done.on{background:var(--mint); color:#fff}
+.chip .ck{font-size:15px; margin-left:2px}
+@media(max-width:600px){ .chip{font-size:15.5px; min-height:48px; border-radius:14px} }
+
+.cards-view{display:flex; flex-direction:column; align-items:center; gap:8px; flex:1}
+.card-meta{display:flex; width:100%; max-width:620px; align-items:center; gap:8px; flex-wrap:wrap}
+.card-count{font-size:19px; color:var(--coral); background:#fff; border:2px solid #FFE3AE; border-radius:999px; padding:3px 14px; white-space:nowrap}
+.card-note{font-size:13px; color:#8A98A6; text-align:right; margin-left:auto}
+.retry-badge{font-size:16px; color:#fff; background:linear-gradient(180deg,#FFB05C 0%, #FF7A59 100%); border-radius:999px; padding:4px 12px; white-space:nowrap; box-shadow:0 3px 0 #D9502F; animation:retryPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes retryPop{from{transform:scale(.5); opacity:0} to{transform:scale(1); opacity:1}}
+.mastery{display:inline-flex; align-items:center; gap:6px; background:#fff; border:2px solid #FFE3AE; border-radius:999px; padding:3px 11px; white-space:nowrap}
+.dots{display:inline-flex; gap:3px}
+.dot{display:inline-block; width:13px; height:13px; border-radius:50%; background:#E6ECF2; border:2px solid #D3DEE8}
+.dot.on{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; box-shadow:0 0 0 1px rgba(232,162,0,.25)}
+.mastery-t{font-size:13.5px; color:#7A6A55}
+.mastery.full{border-color:#FFD86B; background:#FFF8E1}
+.mastery.bump{animation:bumpPop .35s ease}
+@keyframes bumpPop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@media(max-width:600px){
+  .card-note{display:none}
+  .mastery{padding:2px 9px; gap:5px}
+  .mastery-t{font-size:12.5px}
+  .dot{width:12px; height:12px}
+  .retry-badge{font-size:14.5px; padding:3px 10px}
+}
+.timer{display:flex; align-items:center; gap:10px; width:100%; max-width:620px}
+.timer-num{
+  width:46px; height:46px; flex:0 0 46px; border-radius:50%; background:#fff; border:3px solid var(--sun);
+  display:flex; align-items:center; justify-content:center; font-size:24px; color:#B47200;
+}
+.timer-bar{flex:1; height:18px; background:#fff; border:2px solid #FFE3AE; border-radius:999px; overflow:hidden}
+.timer-fill{height:100%; width:100%; background:linear-gradient(90deg,#FFD24D 0%, #FF7A59 100%); border-radius:999px}
+.timer-fill.done{background:linear-gradient(90deg,#6EE0B2 0%, #22B486 100%)}
+
+.flip{
+  width:100%; max-width:620px; height:clamp(245px, 32vh, 320px); perspective:1300px;
+  cursor:pointer; flex:0 0 auto; user-select:none; -webkit-user-select:none;
+}
+.flip-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  border-radius:28px; padding:12px 16px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:6px; overflow:hidden;
+  box-shadow:0 10px 26px rgba(31,42,68,.12); border:4px solid #FFDD8A;
+  background:linear-gradient(160deg,#FFFFFF 0%, #FFF3D6 100%);
+}
+.face.back{transform:rotateY(180deg); border-color:#96E2C1; background:linear-gradient(160deg,#FFFFFF 0%, #E1FAEF 100%)}
+.kicker{font-size:15px; color:#8A5200; background:#FFE9B8; border-radius:999px; padding:3px 14px; line-height:1.25}
+.kicker.mint{color:#178A5C; background:#CFF5E4}
+.word{font-weight:400; font-size:clamp(34px,6.4vw,58px); line-height:1.08; overflow-wrap:anywhere; word-break:keep-all}
+.word.text{font-size:clamp(34px,5vw,54px)}
+.word.hanja-big{
+  font-family:var(--hanja); font-weight:700; letter-spacing:0;
+  font-size:clamp(88px, 11vw, 110px); line-height:1; color:var(--navy);
+}
+.flip-tip{font-size:13.5px; color:#8BA0B4}
+.spell{
+  margin:0; max-width:100%; font-size:clamp(17px,2.2vw,22px); line-height:1.25; color:#A8431F;
+  background:#FFF3DA; border:2px dashed #FFD98A; border-radius:999px; padding:3px 14px; overflow-wrap:anywhere;
+}
+.backMain{font-weight:400; font-size:clamp(30px,5.2vw,46px); line-height:1.15; overflow-wrap:anywhere; word-break:keep-all}
+.backMain.reading{font-size:clamp(38px,5.6vw,60px)}
+.backMain.hanja-big{
+  font-family:var(--hanja); font-weight:700; letter-spacing:0;
+  font-size:clamp(88px, 11vw, 110px); line-height:1; color:var(--navy);
+}
+.words{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+.word-chip{
+  background:#E9F8F0; border:2px solid #9FE0C2; color:#146F52; border-radius:999px;
+  padding:4px 14px; font-size:clamp(18px,2.2vw,24px); line-height:1.2;
+}
+.backSpell{margin:0; font-size:14px; color:#8B7A63}
+.controls{display:flex; flex-wrap:wrap; gap:8px; width:100%; max-width:620px; flex:0 0 auto}
+.btn{
+  flex:1 1 calc(50% - 4px); min-width:0; min-height:56px; border-radius:20px; border:3px solid #FFE3AE; background:#fff; cursor:pointer;
+  font-size:clamp(17px,2.2vw,21px); display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 6px; line-height:1.15; transition:transform .08s; white-space:nowrap;
+}
+.btn:active{transform:translateY(2px)}
+.btn.listen{background:#EAF6FF; border-color:#B9E0FF}
+.btn.reveal{background:#FFF6DC; border-color:#FFDD8A}
+.btn.got{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); border-color:#1E9E72; color:#fff; box-shadow:0 5px 0 #178A63}
+.btn.again{background:#fff; border-color:#FFC2A8; color:#C9532F}
+.btn.soft{background:#F4F9FF; border-color:#CFE6FA; color:#2C6E9B; font-size:clamp(15px,1.9vw,18px); min-height:54px}
+.btn.soft.on{background:#D9F3FF; border-color:#63B9F5; color:#14567E; box-shadow:inset 0 -3px 0 #BFE3FB}
+
+.done-view{justify-content:center; gap:10px; text-align:center; padding:6px 0}
+.done-emoji{font-size:64px; line-height:1; animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3); opacity:0} to{transform:scale(1); opacity:1}}
+.done-view h3{margin:0; font-weight:400; font-size:clamp(23px,2.9vw,31px)}
+.done-view p{margin:0; font-size:17.5px; color:#5C6C7C}
+.done-mastery{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; font-size:14px; color:#7A6A55}
+.done-mastery .dm-label{font-size:13.5px; color:#8A7A66}
+.done-mastery .dm-pill{display:inline-flex; align-items:center; gap:4px; background:#fff; border:2px solid #FFE6CF; border-radius:999px; padding:4px 9px}
+.repeat-box{display:flex; flex-direction:column; gap:8px; width:100%; max-width:620px; margin-top:2px; padding-top:10px; border-top:2px dashed #FFE3AE}
+.repeat-label{font-size:14.5px; color:#8A6A4E}
+.rep-btn{
+  width:100%; min-height:54px; border-radius:18px; border:2.5px solid #B9E0FF; background:#F2F9FF; color:#14567E;
+  font-size:clamp(17px,2.1vw,20px); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:8px 10px; line-height:1.15; transition:transform .08s;
+}
+.rep-btn:active{transform:scale(.98)}
+.rep-btn.target{border-color:#FFDD8A; background:#FFF8E1; color:#7A4A00}
+.rep-btn.rev{border-color:#9DE2C3; background:#EAFBF3; color:#178A5C}
+.rep-btn.rev.on{border-color:#63B9F5; background:#E9F5FF; color:#14567E}
+
+/* ── 복습 덱 방향 토글 ── */
+.deck-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; max-width:620px; margin:0 auto; flex:0 0 auto}
+.deck-bar-t{font-size:14.5px; color:#6B7A89}
+.deck-dir{display:flex; gap:6px}
+.deck-dir-btn{min-height:48px; padding:0 16px; border-radius:14px; border:2px solid #FFE3AE; background:#fff; font-size:16.5px; cursor:pointer; color:#6B7A89}
+.deck-dir-btn.on{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; color:#5A3B00; box-shadow:0 3px 0 #C88400}
+.modal.deck .step-tabs{display:none}
+.modal.deck .sheet{max-width:760px}
+.opt.long{font-size:clamp(20px,2.2vw,26px)}
+
+/* review */
+.review-done{display:flex; flex-direction:column; align-items:center; gap:12px}
+.bigstar{font-size:86px; line-height:1; animation:starPop .7s cubic-bezier(.2,1.7,.4,1); filter:drop-shadow(0 6px 10px rgba(229,154,0,.35))}
+@keyframes starPop{0%{transform:scale(0) rotate(-90deg)} 70%{transform:scale(1.25) rotate(8deg)} 100%{transform:scale(1) rotate(0)}}
+.rd-text{font-size:clamp(20px,2.4vw,26px); text-align:center}
+.rd-sub{font-size:16px; color:#5C6C7C; text-align:center; margin:0}
+
+/* answer switch · quiz · mic */
+.answer-switch{display:flex; gap:8px; width:100%; max-width:620px; flex:0 0 auto}
+.am{
+  flex:1; min-width:0; min-height:58px; border-radius:18px; border:2px solid #FFE3AE; background:#fff;
+  font-size:clamp(15px,1.9vw,19px); color:#6B7A89; cursor:pointer; padding:5px 4px;
+  display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; line-height:1.1;
+  transition:transform .08s, background .2s, box-shadow .2s;
+}
+.am .am-e{font-size:21px; line-height:1}
+.am:active{transform:scale(.97)}
+.am.on{font-size:clamp(16px,2vw,20px)}
+.am.on[data-am="card"]{background:#EAF6FF; border-color:#93CFF7; color:#14567E; box-shadow:0 4px 0 #BFE3FB}
+.am.on[data-am="tap"]{background:linear-gradient(180deg,#FFD86B 0%, #FFB52E 100%); border-color:#E8A200; color:#5A3B00; box-shadow:0 4px 0 #C88400}
+.am.on[data-am="mic"]{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+@media(max-width:600px){
+  .am{flex-direction:column; gap:1px; min-height:62px; font-size:13.5px; padding:5px 2px; border-radius:15px}
+  .am .am-e{font-size:20px}
+  .am.on{font-size:14px}
+}
+.cards-view:not([data-answer="card"]) .flip{cursor:default}
+.cards-view:not([data-answer="card"]) .flip-tip{display:none}
+.cards-view:not([data-answer="card"]) .face{padding:8px 14px; gap:5px}
+.cards-view[data-answer="tap"] .flip, .cards-view[data-answer="mic"] .flip{height:clamp(200px, 25vh, 240px)}
+.cards-view[data-answer="tap"] .word.hanja-big, .cards-view[data-answer="mic"] .word.hanja-big{font-size:clamp(88px, 9.5vw, 100px)}
+@media(max-width:600px){
+  .flip{height:clamp(220px, 28vh, 300px)}
+  .cards-view[data-answer="tap"] .flip, .cards-view[data-answer="mic"] .flip{height:clamp(190px, 23vh, 220px)}
+  .btn{min-height:54px}
+  .controls{gap:7px}
+}
+.timer.paused .timer-num{color:#8496A8; border-color:#D7E1EA; background:#F5F8FB}
+.timer.paused .timer-fill{opacity:.4}
+.timer.answered .timer-num{color:#178A5C; border-color:#7FDDBA}
+.quiz, .mic{width:100%; max-width:620px; display:flex; flex-direction:column; gap:10px; flex:0 0 auto}
+.quiz-msg, .mic-msg{
+  min-height:42px; text-align:center; font-size:clamp(17px,2.1vw,21px); color:#4E6173;
+  background:#fff; border:2px dashed #FFE3AE; border-radius:14px; padding:6px 12px; line-height:1.25;
+  display:flex; align-items:center; justify-content:center;
+}
+.quiz-msg.ok, .mic-msg.ok{color:#178A5C; border-color:#7FDDBA; border-style:solid; background:#E6FAF1}
+.quiz-msg.bad, .mic-msg.bad{color:#C24A2B; border-color:#FFC2A8; border-style:solid; background:#FFF1EC}
+.quiz-opts{display:flex; flex-direction:column; gap:10px}
+.opt{
+  width:100%; min-height:64px; border-radius:20px; border:3px solid #B9E0FF; background:#fff;
+  font-size:clamp(24px,2.8vw,30px); line-height:1.18; padding:8px 14px; cursor:pointer; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  box-shadow:0 4px 0 #D6ECFF; overflow-wrap:anywhere;
+  transition:transform .08s, background .2s, border-color .2s;
+}
+.opt small{font-size:.72em; color:#6B7A89; display:block; line-height:1.2}
+.opt.hanja{
+  font-family:var(--hanja); font-weight:700; font-size:64px; line-height:1; min-height:88px; padding:4px 10px;
+  letter-spacing:0; color:var(--navy);
+}
+.opt:active{transform:translateY(2px); box-shadow:0 2px 0 #D6ECFF}
+.opt.ok{background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
+.opt.ok small{color:#E3FFF5}
+.opt.bad{background:#FFF1EC; border-color:#FFB39A; color:#B8442A; opacity:.72}
+.opt.bad small{color:#C97B66}
+.opt:disabled{cursor:default}
+.opt.shake{animation:shakeX .42s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}36%{transform:translateX(7px)}54%{transform:translateX(-5px)}72%{transform:translateX(3px)}}
+.cta.next-card{min-height:64px; font-size:clamp(20px,2.4vw,25px)}
+.mic-btn{
+  position:relative; width:100%; min-height:76px; border-radius:24px; border:none; cursor:pointer;
+  background:linear-gradient(180deg,#4BD8A3 0%, #22B486 100%); color:#fff; font-size:clamp(19px,2.4vw,24px);
+  box-shadow:0 7px 0 #178A63; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:8px 12px; line-height:1.15; transition:transform .08s, box-shadow .08s;
+}
+.mic-btn .mic-ic{font-size:30px; line-height:1; flex:0 0 auto}
+.mic-btn:active{transform:translateY(3px); box-shadow:0 4px 0 #178A63}
+.mic-btn[disabled]{background:linear-gradient(180deg,#C9D5DF 0%, #AEBDCA 100%); box-shadow:0 4px 0 #8FA2B2; opacity:.8; cursor:default}
+.mic-btn.listening{background:linear-gradient(180deg,#FF9C6E 0%, #FF6B4A 100%); box-shadow:0 7px 0 #D9502F}
+.mic-btn.listening .mic-ic{animation:micWiggle .6s ease-in-out infinite}
+@keyframes micWiggle{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
+.mic-btn.listening::after{
+  content:''; position:absolute; inset:-7px; border-radius:30px; border:4px solid rgba(255,107,74,.6);
+  animation:micPulse 1.15s ease-out infinite; pointer-events:none;
+}
+@keyframes micPulse{0%{transform:scale(.985); opacity:.95}100%{transform:scale(1.07); opacity:0}}
+.mic-bubble{
+  align-self:center; max-width:100%; background:#fff; border:3px solid #B9E0FF; border-radius:22px 22px 22px 6px;
+  padding:8px 16px; font-size:clamp(17px,2.2vw,21px); color:#14567E; text-align:center; overflow-wrap:anywhere; line-height:1.25;
+}
+.mic-bubble .mb-k{color:#5E83A0}
+.mic-bubble b{font-weight:400; color:#0F4466}
+.mic-fallback{min-height:56px; border-radius:18px; border:2px solid #FFE3AE; background:#fff; font-size:18px; color:#6B7A89; cursor:pointer}
+.mic-fallback:active{transform:scale(.98)}
+
+/* confetti */
+.confetti-piece{position:fixed; top:-20px; z-index:99; pointer-events:none; will-change:transform}
+@keyframes confFall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg); opacity:1}
+  100%{transform:translate3d(var(--dx,0px),108vh,0) rotate(760deg); opacity:.15}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <h1>🧙 마법천자문 한자 극장 <span class="h-sub">× 5초 마법 카드</span></h1>
+        <p>영상 1편 → 5초 마법 한자 카드 → 다시 보기! 손오공과 함께 한자를 배워요</p>
+      </div>
+      <div class="stats">
+        <div class="stat">🎬 완료 <b id="doneCount">0</b> / <span id="totalCount">26</span>편</div>
+        <div class="stat stars">⭐ 별 스티커 <b id="starCount">0</b>개</div>
+      </div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar" id="bar"></div>
+      <div class="bar-label" id="barLabel">첫 번째 편을 골라 볼까요? 🧙</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="에피소드 필터">
+    <button class="tab on" data-filter="all">전체 <span class="n" id="cntAll">26</span></button>
+    <button class="tab" data-filter="todo">안 본 편 <span class="n" id="cntTodo">26</span></button>
+    <button class="tab" data-filter="done">완료한 편 <span class="n" id="cntDone">0</span></button>
+  </nav>
+
+  <button class="review-deck" id="reviewDeckBanner" type="button">
+    <span class="rd-ic" aria-hidden="true">🔁</span>
+    <span class="rd-body">
+      <strong id="deckBannerTitle">🎲 랜덤 복습 5자</strong>
+      <small id="deckBannerSub">마법 한자를 골고루 다시 풀어 봐요!</small>
+    </span>
+    <span class="rd-right">
+      <span class="rd-go">열기 →</span>
+      <span class="rd-rev" id="revCountBadge" hidden>복습 완료 ⭐ 0번</span>
+    </span>
+  </button>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="foot-note">
+    🎬 영상은 <b>뚝딱맨TV</b>의 공개 재생목록 <b>[마법천자문1] 본편 | 한자학습애니메이션</b>에서 가져왔고, 보드 안에서만 재생돼요(유튜브로 나가지 않아요!).<br>
+    🃏 카드의 한자·훈·음은 각 회차 제목에 표시된 핵심 한자에서 가져왔고, 마법 주문은 회차 제목의 주문을 그대로 쓰거나 초1 눈높이에 맞게 새로 지었어요. 쉬운 낱말은 그 한자가 들어간 생활 낱말이에요.<br>
+    🃏 <b>② 카드 놀이</b>는 <b>🃏 5초 카드</b>(5초 뒤 자동으로 뒤집기) · <b>👆 눌러서 맞추기</b>(보기 3개 중 고르기) · <b>🎤 말해서 맞추기</b>(마이크로 훈·음 말하기) 중 원하는 방법으로 답할 수 있어요.<br>
+    ⭐ 세 단계(① 영상 보기 · ② 마법 카드 · ③ 다시 보기)를 모두 마치면 별 스티커가 하나 모여요. 진행 상황은 이 기기에 자동으로 저장돼요.<br>
+    🔁 <b>반복 학습</b>: 틀리거나 <b>다시 볼래요</b>를 누른 카드는 라운드 끝에 <b>🔁 복습!</b> 카드로 한 번 더 나와요(카드당 최대 2번). 카드의 <b>마스터 도트</b>(●○○ → ●●●)가 채워질수록 한자가 튼튼해져요. 홈의 <b>마법 한자 복습 덱</b>에서 헷갈린 한자를 모아 다시 풀 수 있어요(한자→뜻 · 뜻→한자).<br>
+    📺 재생목록에는 오프닝 1편과 본편 1~26화가 들어 있어요. 오프닝을 빼고 <b>본편 26편 전체</b>를 담았어요(재생목록에서 18화가 뒤에, 19·20화가 앞에 섞여 있어 회차 순서대로 정리했어요).
+  </p>
+</div>
+
+<!-- ── Episode modal ── -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-head">
+      <span class="m-ep" id="mEp">EP 01</span>
+      <div class="m-titles">
+        <span class="m-title" id="mTitle">—</span>
+        <span class="m-sub" id="mSub">—</span>
+      </div>
+      <button class="close-btn" id="mClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="step-tabs" role="tablist">
+      <button class="step-tab" data-step="video"><span>① 영상 보기</span><span class="tick">✓</span></button>
+      <button class="step-tab" data-step="cards"><span>② 5초 <span class="hide-sm">마법 </span>카드</span><span class="tick">✓</span></button>
+      <button class="step-tab" data-step="review"><span>③ 다시 보기</span><span class="tick">✓</span></button>
+    </div>
+
+    <!-- ① video -->
+    <section class="step-body" id="stepVideo">
+      <div class="video-box">
+        <iframe id="vFrame" title="마법천자문 본편" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="lead" id="vLead">🎬 뚝딱맨TV [마법천자문1] 본편 · 보드 안에서 바로 재생돼요</p>
+      <button class="cta" id="btnWatched">다 봤어요! → 5초 마법 카드 시작 🃏</button>
+      <p class="watched-note" id="watchedNote" hidden>✅ 이 편의 영상 시청은 이미 완료했어요!</p>
+    </section>
+
+    <!-- ② cards -->
+    <section class="step-body" id="stepCards">
+      <div class="deck-bar" id="deckBar" hidden>
+        <span class="deck-bar-t">🔁 복습 방향</span>
+        <div class="deck-dir" role="tablist" aria-label="복습 방향">
+          <button class="deck-dir-btn on" type="button" role="tab" data-dir="h2r" aria-selected="true">한자→뜻</button>
+          <button class="deck-dir-btn" type="button" role="tab" data-dir="r2h" aria-selected="false">뜻→한자</button>
+        </div>
+      </div>
+
+      <div class="cards-view" id="cardPlay" data-answer="card">
+        <div class="card-meta">
+          <span class="card-count" id="cardCount">1 / 5</span>
+          <span class="retry-badge" id="retryBadge" hidden>🔁 복습!</span>
+          <span class="mastery" id="masteryDots" aria-label="반복 학습 0/3"><span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span><span class="mastery-t" id="masteryText">반복 0/3</span></span>
+          <span class="card-note" id="cardNote">이번 편 마법 한자 5자</span>
+        </div>
+        <div class="timer" id="timer">
+          <span class="timer-num" id="timerNum">5</span>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        </div>
+        <div class="flip" id="flip" role="button" tabindex="0" aria-label="카드를 눌러 정답 보기">
+          <div class="flip-inner">
+            <div class="face front">
+              <span class="kicker" id="kickerFront">마법 한자</span>
+              <strong class="word hanja-big" id="frontWord">—</strong>
+              <p class="spell" id="frontSpell"></p>
+              <span class="flip-tip" id="flipTip">5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!</span>
+            </div>
+            <div class="face back">
+              <span class="kicker mint" id="kickerBack">훈·음</span>
+              <strong class="backMain reading" id="backMain">—</strong>
+              <div class="words" id="backWords"></div>
+              <p class="backSpell" id="backSpell"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="answer-switch" id="answerSwitch" role="tablist" aria-label="답하는 방법">
+          <button class="am" type="button" role="tab" data-am="card" aria-selected="true"><span class="am-e" aria-hidden="true">🃏</span><span class="am-t">5초 카드</span></button>
+          <button class="am" type="button" role="tab" data-am="tap" aria-selected="false"><span class="am-e" aria-hidden="true">👆</span><span class="am-t">눌러서 맞추기</span></button>
+          <button class="am" type="button" role="tab" data-am="mic" aria-selected="false"><span class="am-e" aria-hidden="true">🎤</span><span class="am-t">말해서 맞추기</span></button>
+        </div>
+
+        <div class="quiz" id="quizPanel" hidden>
+          <div class="quiz-msg" id="quizMsg" role="status" aria-live="polite">이 한자의 훈·음을 골라 봐요!</div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <button class="cta mint next-card" type="button" id="btnQuizNext" hidden>다음 카드 →</button>
+        </div>
+
+        <div class="mic" id="micPanel" hidden>
+          <button class="mic-btn" type="button" id="btnMic" aria-pressed="false"><span class="mic-ic" aria-hidden="true">🎤</span><span class="mic-t" id="micBtnText">누르고 말해 보세요</span></button>
+          <div class="mic-bubble" id="micBubble" hidden>들렸어요: <b id="micHeard"></b></div>
+          <div class="mic-msg" id="micMsg" role="status" aria-live="polite"></div>
+          <button type="button" class="mic-fallback" id="micFallback" hidden>👆 눌러서 맞추기로 바꾸기</button>
+          <button class="cta mint next-card" type="button" id="btnMicNext" hidden>다음 카드 →</button>
+        </div>
+
+        <div class="controls">
+          <button class="btn listen" id="btnListen">🔊 읽어주기</button>
+          <button class="btn reveal" id="btnReveal">👀 정답 보기</button>
+          <button class="btn got" id="btnGot" hidden>👍 알아요!</button>
+          <button class="btn again" id="btnAgain" hidden>🔁 다시 볼래요</button>
+        </div>
+        <div class="controls soft-controls" id="softControls">
+          <button class="btn soft" id="btnSlow" type="button" aria-pressed="false">🐢 천천히</button>
+          <button class="btn soft" id="btnTwice" type="button">🔁 2번 연속 듣기</button>
+        </div>
+      </div>
+
+      <div class="cards-view done-view" id="cardDone" hidden>
+        <div class="done-emoji" id="doneEmoji">🎉</div>
+        <h3 id="doneTitle">마법 한자 5자 완벽해요!</h3>
+        <p id="doneSub">이제 ③ 다시 보기로 가서 손오공을 한 번 더 만나요!</p>
+        <div class="done-mastery" id="doneMastery" hidden></div>
+        <button class="cta mint" id="btnGoReview">③ 다시 보기로 가기 →</button>
+        <div class="repeat-box" id="repeatBox">
+          <div class="repeat-label">🔁 반복해서 더 튼튼하게!</div>
+          <button class="rep-btn" id="btnRepeatAgain" type="button">🔁 한 번 더 반복하기</button>
+          <button class="rep-btn target" id="btnRetryMissed" type="button" hidden>🎯 헷갈린 카드만 다시</button>
+          <button class="rep-btn rev" id="btnReverseRound" type="button">🔄 뜻 보고 한자 맞추기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ review -->
+    <section class="step-body" id="stepReview">
+      <p class="lead">🔄 카드로 익힌 한자를 떠올리며 다시 들어 봐요!</p>
+      <div class="video-box">
+        <iframe id="rFrame" title="마법천자문 다시 보기" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <button class="cta sun" id="btnReviewDone">복습 완료! 별 받기 ⭐</button>
+      <div class="review-done" id="reviewDoneBox" hidden>
+        <div class="bigstar" id="bigStar">⭐</div>
+        <div class="rd-text" id="reviewDoneText">복습 완료!</div>
+        <p class="rd-sub" id="reviewDoneSub"></p>
+        <button class="cta mint" id="btnNextEp">다음 편 보러 가기 →</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───── data ───── */
+const EPISODES = [
+ {
+  "no": 1,
+  "id": "NtB3mGYW9qo",
+  "ko": "화과산의 손오공",
+  "spell": "타올라라! 불 화!",
+  "cards": [
+   {
+    "ch": "天",
+    "hun": "하늘",
+    "eum": "천",
+    "reading": "하늘 천",
+    "spell": "높이 솟아라! 하늘 천!",
+    "words": [
+     "천사",
+     "천둥"
+    ]
+   },
+   {
+    "ch": "地",
+    "hun": "땅",
+    "eum": "지",
+    "reading": "땅 지",
+    "spell": "단단해져라! 땅 지!",
+    "words": [
+     "지구",
+     "지도"
+    ]
+   },
+   {
+    "ch": "人",
+    "hun": "사람",
+    "eum": "인",
+    "reading": "사람 인",
+    "spell": "모여라! 사람 인!",
+    "words": [
+     "인사",
+     "인형"
+    ]
+   },
+   {
+    "ch": "風",
+    "hun": "바람",
+    "eum": "풍",
+    "reading": "바람 풍",
+    "spell": "불어라! 바람 풍!",
+    "words": [
+     "풍선",
+     "태풍"
+    ]
+   },
+   {
+    "ch": "金",
+    "hun": "쇠",
+    "eum": "금",
+    "reading": "쇠 금",
+    "spell": "반짝여라! 쇠 금!",
+    "words": [
+     "금요일",
+     "금메달"
+    ]
+   },
+   {
+    "ch": "火",
+    "hun": "불",
+    "eum": "화",
+    "reading": "불 화",
+    "spell": "타올라라! 불 화!",
+    "words": [
+     "화산",
+     "화요일"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "id": "r8poOCEf8Ek",
+  "ko": "혼세마왕의 공격",
+  "spell": "내리쳐라! 번개 전!",
+  "cards": [
+   {
+    "ch": "目",
+    "hun": "눈",
+    "eum": "목",
+    "reading": "눈 목",
+    "spell": "똑똑히 봐라! 눈 목!",
+    "words": [
+     "목표",
+     "목차"
+    ]
+   },
+   {
+    "ch": "油",
+    "hun": "기름",
+    "eum": "유",
+    "reading": "기름 유",
+    "spell": "미끌미끌! 기름 유!",
+    "words": [
+     "식용유",
+     "석유"
+    ]
+   },
+   {
+    "ch": "角",
+    "hun": "뿔",
+    "eum": "각",
+    "reading": "뿔 각",
+    "spell": "뾰족하게 솟아라! 뿔 각!",
+    "words": [
+     "삼각형",
+     "각도"
+    ]
+   },
+   {
+    "ch": "電",
+    "hun": "번개",
+    "eum": "전",
+    "reading": "번개 전",
+    "spell": "내리쳐라! 번개 전!",
+    "words": [
+     "전화",
+     "전기"
+    ]
+   },
+   {
+    "ch": "答",
+    "hun": "대답",
+    "eum": "답",
+    "reading": "대답 답",
+    "spell": "대답해라! 대답할 답!",
+    "words": [
+     "대답",
+     "정답"
+    ]
+   },
+   {
+    "ch": "火",
+    "hun": "불",
+    "eum": "화",
+    "reading": "불 화",
+    "spell": "타올라라! 불 화!",
+    "words": [
+     "화산",
+     "화요일"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "id": "yAu2z7RHGkU",
+  "ko": "안녕, 부두목",
+  "spell": "내려라! 비 우!",
+  "cards": [
+   {
+    "ch": "水",
+    "hun": "물",
+    "eum": "수",
+    "reading": "물 수",
+    "spell": "출렁출렁! 물 수!",
+    "words": [
+     "수영",
+     "수도"
+    ]
+   },
+   {
+    "ch": "雨",
+    "hun": "비",
+    "eum": "우",
+    "reading": "비 우",
+    "spell": "내려라! 비 우!",
+    "words": [
+     "우산",
+     "우비"
+    ]
+   },
+   {
+    "ch": "內",
+    "hun": "안",
+    "eum": "내",
+    "reading": "안 내",
+    "spell": "들어가라! 안 내!",
+    "words": [
+     "안내",
+     "실내"
+    ]
+   },
+   {
+    "ch": "外",
+    "hun": "바깥",
+    "eum": "외",
+    "reading": "바깥 외",
+    "spell": "뛰쳐나와라! 바깥 외!",
+    "words": [
+     "외국",
+     "외출"
+    ]
+   },
+   {
+    "ch": "活",
+    "hun": "살",
+    "eum": "활",
+    "reading": "살 활",
+    "spell": "살아나라! 살 활!",
+    "words": [
+     "생활",
+     "활동"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "id": "mLl3H7r1YNo",
+  "ko": "도술섬의 보리선원",
+  "spell": "집어삼켜라! 물결 파!",
+  "cards": [
+   {
+    "ch": "風",
+    "hun": "바람",
+    "eum": "풍",
+    "reading": "바람 풍",
+    "spell": "불어라! 바람 풍!",
+    "words": [
+     "풍선",
+     "태풍"
+    ]
+   },
+   {
+    "ch": "水",
+    "hun": "물",
+    "eum": "수",
+    "reading": "물 수",
+    "spell": "출렁출렁! 물 수!",
+    "words": [
+     "수영",
+     "수도"
+    ]
+   },
+   {
+    "ch": "波",
+    "hun": "물결",
+    "eum": "파",
+    "reading": "물결 파",
+    "spell": "집어삼켜라! 물결 파!",
+    "words": [
+     "파도",
+     "전파"
+    ]
+   },
+   {
+    "ch": "外",
+    "hun": "바깥",
+    "eum": "외",
+    "reading": "바깥 외",
+    "spell": "뛰쳐나와라! 바깥 외!",
+    "words": [
+     "외국",
+     "외출"
+    ]
+   },
+   {
+    "ch": "小",
+    "hun": "작을",
+    "eum": "소",
+    "reading": "작을 소",
+    "spell": "작아져라! 작을 소!",
+    "words": [
+     "소인국",
+     "소형차"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "id": "Ki6rHAecyac",
+  "ko": "봉인된 근두운",
+  "spell": "자라나라! 나무 목!",
+  "cards": [
+   {
+    "ch": "大",
+    "hun": "큰",
+    "eum": "대",
+    "reading": "큰 대",
+    "spell": "커져라! 큰 대!",
+    "words": [
+     "대한민국",
+     "대문"
+    ]
+   },
+   {
+    "ch": "兄",
+    "hun": "형",
+    "eum": "형",
+    "reading": "형 형",
+    "spell": "든든해라! 형 형!",
+    "words": [
+     "형님",
+     "형제"
+    ]
+   },
+   {
+    "ch": "弟",
+    "hun": "아우",
+    "eum": "제",
+    "reading": "아우 제",
+    "spell": "따라와라! 아우 제!",
+    "words": [
+     "제자",
+     "형제"
+    ]
+   },
+   {
+    "ch": "入",
+    "hun": "들",
+    "eum": "입",
+    "reading": "들 입",
+    "spell": "들어가라! 들 입!",
+    "words": [
+     "입구",
+     "입학"
+    ]
+   },
+   {
+    "ch": "木",
+    "hun": "나무",
+    "eum": "목",
+    "reading": "나무 목",
+    "spell": "자라나라! 나무 목!",
+    "words": [
+     "목요일",
+     "수목원"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "id": "4LsOuzdu-rM",
+  "ko": "용궁의 여의필",
+  "spell": "대답해라! 대답할 답!",
+  "cards": [
+   {
+    "ch": "答",
+    "hun": "대답",
+    "eum": "답",
+    "reading": "대답 답",
+    "spell": "대답해라! 대답할 답!",
+    "words": [
+     "대답",
+     "정답"
+    ]
+   },
+   {
+    "ch": "石",
+    "hun": "돌",
+    "eum": "석",
+    "reading": "돌 석",
+    "spell": "단단해져라! 돌 석!",
+    "words": [
+     "석탑",
+     "석유"
+    ]
+   },
+   {
+    "ch": "狐",
+    "hun": "여우",
+    "eum": "호",
+    "reading": "여우 호",
+    "spell": "요리조리! 여우 호!",
+    "words": [
+     "구미호"
+    ]
+   },
+   {
+    "ch": "九",
+    "hun": "아홉",
+    "eum": "구",
+    "reading": "아홉 구",
+    "spell": "아홉까지 세어라! 아홉 구!",
+    "words": [
+     "구구단",
+     "구월"
+    ]
+   },
+   {
+    "ch": "一",
+    "hun": "한",
+    "eum": "일",
+    "reading": "한 일",
+    "spell": "하나! 한 일!",
+    "words": [
+     "일등",
+     "일월"
+    ]
+   },
+   {
+    "ch": "魚",
+    "hun": "물고기",
+    "eum": "어",
+    "reading": "물고기 어",
+    "spell": "헤엄쳐라! 물고기 어!",
+    "words": [
+     "금붕어",
+     "어항"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "id": "iVLSXrg_Gco",
+  "ko": "지옥의 생사부",
+  "spell": "길어져라! 길 장!",
+  "cards": [
+   {
+    "ch": "長",
+    "hun": "길",
+    "eum": "장",
+    "reading": "길 장",
+    "spell": "길어져라! 길 장!",
+    "words": [
+     "교장",
+     "장수"
+    ]
+   },
+   {
+    "ch": "前",
+    "hun": "앞",
+    "eum": "전",
+    "reading": "앞 전",
+    "spell": "앞으로! 앞 전!",
+    "words": [
+     "오전",
+     "전날"
+    ]
+   },
+   {
+    "ch": "後",
+    "hun": "뒤",
+    "eum": "후",
+    "reading": "뒤 후",
+    "spell": "뒤에서! 뒤 후!",
+    "words": [
+     "오후",
+     "후반"
+    ]
+   },
+   {
+    "ch": "左",
+    "hun": "왼",
+    "eum": "좌",
+    "reading": "왼 좌",
+    "spell": "왼쪽으로! 왼 좌!",
+    "words": [
+     "좌회전",
+     "좌우"
+    ]
+   },
+   {
+    "ch": "右",
+    "hun": "오른",
+    "eum": "우",
+    "reading": "오른 우",
+    "spell": "오른쪽으로! 오른 우!",
+    "words": [
+     "우회전",
+     "좌우"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "id": "RulKh9AuT7c",
+  "ko": "봉인 풀린 여의필",
+  "spell": "얼어라! 얼음 빙!",
+  "cards": [
+   {
+    "ch": "解",
+    "hun": "풀",
+    "eum": "해",
+    "reading": "풀 해",
+    "spell": "풀려라! 풀 해!",
+    "words": [
+     "이해",
+     "해결"
+    ]
+   },
+   {
+    "ch": "苦",
+    "hun": "쓸",
+    "eum": "고",
+    "reading": "쓸 고",
+    "spell": "쓴맛 보아라! 쓸 고!",
+    "words": [
+     "고생",
+     "고통"
+    ]
+   },
+   {
+    "ch": "氷",
+    "hun": "얼음",
+    "eum": "빙",
+    "reading": "얼음 빙",
+    "spell": "얼어라! 얼음 빙!",
+    "words": [
+     "빙수",
+     "빙판"
+    ]
+   },
+   {
+    "ch": "貝",
+    "hun": "조개",
+    "eum": "패",
+    "reading": "조개 패",
+    "spell": "조개 속 보물! 조개 패!",
+    "words": [
+     "패류",
+     "조개"
+    ]
+   },
+   {
+    "ch": "上",
+    "hun": "윗",
+    "eum": "상",
+    "reading": "윗 상",
+    "spell": "위로 올라라! 윗 상!",
+    "words": [
+     "상의",
+     "상체"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "id": "gS_UFMQEtYM",
+  "ko": "천자문 비석의 초석",
+  "spell": "과거로 가자! 옛 고!",
+  "cards": [
+   {
+    "ch": "石",
+    "hun": "돌",
+    "eum": "석",
+    "reading": "돌 석",
+    "spell": "단단해져라! 돌 석!",
+    "words": [
+     "석탑",
+     "석유"
+    ]
+   },
+   {
+    "ch": "力",
+    "hun": "힘",
+    "eum": "력",
+    "reading": "힘 력",
+    "spell": "힘내라! 힘 력!",
+    "words": [
+     "체력",
+     "노력"
+    ]
+   },
+   {
+    "ch": "氣",
+    "hun": "기운",
+    "eum": "기",
+    "reading": "기운 기",
+    "spell": "기운 솟아라! 기운 기!",
+    "words": [
+     "기분",
+     "용기"
+    ]
+   },
+   {
+    "ch": "古",
+    "hun": "옛",
+    "eum": "고",
+    "reading": "옛 고",
+    "spell": "과거로 가자! 옛 고!",
+    "words": [
+     "고대",
+     "옛날"
+    ]
+   },
+   {
+    "ch": "樂",
+    "hun": "즐길",
+    "eum": "락",
+    "reading": "즐길 락",
+    "spell": "신나게 놀자! 즐길 락!",
+    "words": [
+     "음악",
+     "악기"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "id": "4_Bss8YOVOk",
+  "ko": "지하 미궁의 마수",
+  "spell": "찾아라! 찾을 탐!",
+  "cards": [
+   {
+    "ch": "今",
+    "hun": "이제",
+    "eum": "금",
+    "reading": "이제 금",
+    "spell": "지금이다! 이제 금!",
+    "words": [
+     "지금",
+     "금년"
+    ]
+   },
+   {
+    "ch": "鬪",
+    "hun": "싸울",
+    "eum": "투",
+    "reading": "싸울 투",
+    "spell": "맞서 싸워라! 싸울 투!",
+    "words": [
+     "전투",
+     "격투"
+    ]
+   },
+   {
+    "ch": "音",
+    "hun": "소리",
+    "eum": "음",
+    "reading": "소리 음",
+    "spell": "울려라! 소리 음!",
+    "words": [
+     "음악",
+     "음표"
+    ]
+   },
+   {
+    "ch": "雲",
+    "hun": "구름",
+    "eum": "운",
+    "reading": "구름 운",
+    "spell": "둥실둥실! 구름 운!",
+    "words": [
+     "구름",
+     "구름다리"
+    ]
+   },
+   {
+    "ch": "探",
+    "hun": "찾을",
+    "eum": "탐",
+    "reading": "찾을 탐",
+    "spell": "찾아라! 찾을 탐!",
+    "words": [
+     "탐험",
+     "탐정"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 11,
+  "id": "bG0W4w8CHhA",
+  "ko": "위기의 삼장",
+  "spell": "대신하라! 대신할 대!",
+  "cards": [
+   {
+    "ch": "聞",
+    "hun": "들을",
+    "eum": "문",
+    "reading": "들을 문",
+    "spell": "귀 기울여라! 들을 문!",
+    "words": [
+     "신문",
+     "소문"
+    ]
+   },
+   {
+    "ch": "問",
+    "hun": "물을",
+    "eum": "문",
+    "reading": "물을 문",
+    "spell": "물어봐라! 물을 문!",
+    "words": [
+     "질문",
+     "문제"
+    ]
+   },
+   {
+    "ch": "號",
+    "hun": "부를",
+    "eum": "호",
+    "reading": "부를 호",
+    "spell": "불러라! 부를 호!",
+    "words": [
+     "번호",
+     "신호"
+    ]
+   },
+   {
+    "ch": "合",
+    "hun": "합할",
+    "eum": "합",
+    "reading": "합할 합",
+    "spell": "하나로 모여라! 합할 합!",
+    "words": [
+     "합계",
+     "합체"
+    ]
+   },
+   {
+    "ch": "代",
+    "hun": "대신할",
+    "eum": "대",
+    "reading": "대신할 대",
+    "spell": "대신하라! 대신할 대!",
+    "words": [
+     "대신",
+     "시대"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 12,
+  "id": "kG6IEZeCJac",
+  "ko": "결전! 악마의 꽃",
+  "spell": "크게 타올라라! 불꽃 염!",
+  "cards": [
+   {
+    "ch": "無",
+    "hun": "없을",
+    "eum": "무",
+    "reading": "없을 무",
+    "spell": "사라져라! 없을 무!",
+    "words": [
+     "무한",
+     "무인도"
+    ]
+   },
+   {
+    "ch": "苦",
+    "hun": "쓸",
+    "eum": "고",
+    "reading": "쓸 고",
+    "spell": "쓴맛 보아라! 쓸 고!",
+    "words": [
+     "고생",
+     "고통"
+    ]
+   },
+   {
+    "ch": "給",
+    "hun": "줄",
+    "eum": "급",
+    "reading": "줄 급",
+    "spell": "나눠 줘라! 줄 급!",
+    "words": [
+     "급식",
+     "공급"
+    ]
+   },
+   {
+    "ch": "炎",
+    "hun": "불꽃",
+    "eum": "염",
+    "reading": "불꽃 염",
+    "spell": "크게 타올라라! 불꽃 염!",
+    "words": [
+     "폭염",
+     "불꽃"
+    ]
+   },
+   {
+    "ch": "沙",
+    "hun": "모래",
+    "eum": "사",
+    "reading": "모래 사",
+    "spell": "흩어져라! 모래 사!",
+    "words": [
+     "사막",
+     "모래"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 13,
+  "id": "WRUkNKwaYr4",
+  "ko": "나타나라 용",
+  "spell": "나타나라! 용 용!",
+  "cards": [
+   {
+    "ch": "安",
+    "hun": "편안할",
+    "eum": "안",
+    "reading": "편안할 안",
+    "spell": "편안해져라! 편안할 안!",
+    "words": [
+     "안전",
+     "안심"
+    ]
+   },
+   {
+    "ch": "用",
+    "hun": "용",
+    "eum": "용",
+    "reading": "용 용",
+    "spell": "써라! 쓸 용!",
+    "words": [
+     "용돈",
+     "사용"
+    ]
+   },
+   {
+    "ch": "花",
+    "hun": "꽃",
+    "eum": "화",
+    "reading": "꽃 화",
+    "spell": "피어나라! 꽃 화!",
+    "words": [
+     "화분",
+     "화단"
+    ]
+   },
+   {
+    "ch": "捕",
+    "hun": "잡을",
+    "eum": "포",
+    "reading": "잡을 포",
+    "spell": "꼭 잡아라! 잡을 포!",
+    "words": [
+     "체포",
+     "포획"
+    ]
+   },
+   {
+    "ch": "名",
+    "hun": "이름",
+    "eum": "명",
+    "reading": "이름 명",
+    "spell": "이름을 불러라! 이름 명!",
+    "words": [
+     "유명",
+     "명함"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 14,
+  "id": "tWL7Oge22sE",
+  "ko": "돼지섬의 저팔계",
+  "spell": "돌아와라! 돌아올 회!",
+  "cards": [
+   {
+    "ch": "落",
+    "hun": "떨어질",
+    "eum": "락",
+    "reading": "떨어질 락",
+    "spell": "떨어져라! 떨어질 락!",
+    "words": [
+     "낙엽",
+     "낙하"
+    ]
+   },
+   {
+    "ch": "開",
+    "hun": "열",
+    "eum": "개",
+    "reading": "열 개",
+    "spell": "열려라! 열 개!",
+    "words": [
+     "개학",
+     "공개"
+    ]
+   },
+   {
+    "ch": "弓",
+    "hun": "활",
+    "eum": "궁",
+    "reading": "활 궁",
+    "spell": "쏘아라! 활 궁!",
+    "words": [
+     "양궁",
+     "궁수"
+    ]
+   },
+   {
+    "ch": "器",
+    "hun": "그릇",
+    "eum": "기",
+    "reading": "그릇 기",
+    "spell": "담아라! 그릇 기!",
+    "words": [
+     "악기",
+     "식기"
+    ]
+   },
+   {
+    "ch": "回",
+    "hun": "돌아올",
+    "eum": "회",
+    "reading": "돌아올 회",
+    "spell": "돌아와라! 돌아올 회!",
+    "words": [
+     "회전",
+     "회전목마"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 15,
+  "id": "KFmBWinHmmQ",
+  "ko": "신비의 마법 천자 패",
+  "spell": "친구의 이름으로! 벗 우!",
+  "cards": [
+   {
+    "ch": "東",
+    "hun": "동녘",
+    "eum": "동",
+    "reading": "동녘 동",
+    "spell": "동쪽으로! 동녘 동!",
+    "words": [
+     "동해",
+     "동쪽"
+    ]
+   },
+   {
+    "ch": "西",
+    "hun": "서녘",
+    "eum": "서",
+    "reading": "서녘 서",
+    "spell": "서쪽으로! 서녘 서!",
+    "words": [
+     "서해",
+     "서쪽"
+    ]
+   },
+   {
+    "ch": "南",
+    "hun": "남녘",
+    "eum": "남",
+    "reading": "남녘 남",
+    "spell": "남쪽으로! 남녘 남!",
+    "words": [
+     "남극",
+     "남쪽"
+    ]
+   },
+   {
+    "ch": "北",
+    "hun": "북녘",
+    "eum": "북",
+    "reading": "북녘 북",
+    "spell": "북쪽으로! 북녘 북!",
+    "words": [
+     "북극",
+     "북쪽"
+    ]
+   },
+   {
+    "ch": "友",
+    "hun": "벗",
+    "eum": "우",
+    "reading": "벗 우",
+    "spell": "친구야! 벗 우!",
+    "words": [
+     "우정",
+     "친구"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 16,
+  "id": "XF22ULfozdI",
+  "ko": "기장선원의 토생원",
+  "spell": "푸르러져라! 푸를 록!",
+  "cards": [
+   {
+    "ch": "綠",
+    "hun": "푸를",
+    "eum": "록",
+    "reading": "푸를 록",
+    "spell": "푸르러져라! 푸를 록!",
+    "words": [
+     "녹색",
+     "녹차"
+    ]
+   },
+   {
+    "ch": "豊",
+    "hun": "풍성할",
+    "eum": "풍",
+    "reading": "풍성할 풍",
+    "spell": "가득 채워라! 풍성할 풍!",
+    "words": [
+     "풍년",
+     "풍성"
+    ]
+   },
+   {
+    "ch": "車",
+    "hun": "수레",
+    "eum": "차",
+    "reading": "수레 차",
+    "spell": "달려라! 수레 차!",
+    "words": [
+     "자동차",
+     "기차"
+    ]
+   },
+   {
+    "ch": "進",
+    "hun": "나아갈",
+    "eum": "진",
+    "reading": "나아갈 진",
+    "spell": "앞으로 나아가라! 나아갈 진!",
+    "words": [
+     "전진",
+     "진도"
+    ]
+   },
+   {
+    "ch": "止",
+    "hun": "그칠",
+    "eum": "지",
+    "reading": "그칠 지",
+    "spell": "멈춰라! 그칠 지!",
+    "words": [
+     "정지",
+     "금지"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 17,
+  "id": "6Pmgsk2pprk",
+  "ko": "토생원의 흉계",
+  "spell": "친구를 믿는 마음! 믿을 신!",
+  "cards": [
+   {
+    "ch": "隱",
+    "hun": "숨을",
+    "eum": "은",
+    "reading": "숨을 은",
+    "spell": "숨어라! 숨을 은!",
+    "words": [
+     "은신처",
+     "은밀"
+    ]
+   },
+   {
+    "ch": "現",
+    "hun": "나타낼",
+    "eum": "현",
+    "reading": "나타낼 현",
+    "spell": "나타나라! 나타낼 현!",
+    "words": [
+     "현재",
+     "현실"
+    ]
+   },
+   {
+    "ch": "廻",
+    "hun": "돌",
+    "eum": "회",
+    "reading": "돌 회",
+    "spell": "빙글빙글 돌아라! 돌 회!",
+    "words": [
+     "회전",
+     "순회"
+    ]
+   },
+   {
+    "ch": "音",
+    "hun": "소리",
+    "eum": "음",
+    "reading": "소리 음",
+    "spell": "울려라! 소리 음!",
+    "words": [
+     "음악",
+     "음표"
+    ]
+   },
+   {
+    "ch": "信",
+    "hun": "믿을",
+    "eum": "신",
+    "reading": "믿을 신",
+    "spell": "믿어라! 믿을 신!",
+    "words": [
+     "신호",
+     "신뢰"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 18,
+  "id": "rnoS_tYBiUA",
+  "ko": "출발! 메마른 대지",
+  "spell": "통해라! 통할 통!",
+  "cards": [
+   {
+    "ch": "起",
+    "hun": "일어날",
+    "eum": "기",
+    "reading": "일어날 기",
+    "spell": "일어나라! 일어날 기!",
+    "words": [
+     "기상",
+     "기원"
+    ]
+   },
+   {
+    "ch": "鐵",
+    "hun": "쇠",
+    "eum": "철",
+    "reading": "쇠 철",
+    "spell": "단단해져라! 쇠 철!",
+    "words": [
+     "지하철",
+     "철도"
+    ]
+   },
+   {
+    "ch": "銳",
+    "hun": "날카로울",
+    "eum": "예",
+    "reading": "날카로울 예",
+    "spell": "날카로워져라! 날카로울 예!",
+    "words": [
+     "예리",
+     "예각"
+    ]
+   },
+   {
+    "ch": "映",
+    "hun": "비출",
+    "eum": "영",
+    "reading": "비출 영",
+    "spell": "비춰라! 비출 영!",
+    "words": [
+     "영화",
+     "반영"
+    ]
+   },
+   {
+    "ch": "通",
+    "hun": "통할",
+    "eum": "통",
+    "reading": "통할 통",
+    "spell": "통해라! 통할 통!",
+    "words": [
+     "교통",
+     "통과"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 19,
+  "id": "WEGVIrp6fu4",
+  "ko": "최강의 전사 호킹",
+  "spell": "굴하지 마라! 용기 용!",
+  "cards": [
+   {
+    "ch": "間",
+    "hun": "사이",
+    "eum": "간",
+    "reading": "사이 간",
+    "spell": "사이좋게! 사이 간!",
+    "words": [
+     "시간",
+     "중간"
+    ]
+   },
+   {
+    "ch": "登",
+    "hun": "오를",
+    "eum": "등",
+    "reading": "오를 등",
+    "spell": "올라가라! 오를 등!",
+    "words": [
+     "등산",
+     "등교"
+    ]
+   },
+   {
+    "ch": "浮",
+    "hun": "뜰",
+    "eum": "부",
+    "reading": "뜰 부",
+    "spell": "둥실 떠올라라! 뜰 부!",
+    "words": [
+     "부력",
+     "부표"
+    ]
+   },
+   {
+    "ch": "拳",
+    "hun": "주먹",
+    "eum": "권",
+    "reading": "주먹 권",
+    "spell": "주먹을 쥐어라! 주먹 권!",
+    "words": [
+     "태권도",
+     "권투"
+    ]
+   },
+   {
+    "ch": "勇",
+    "hun": "용기",
+    "eum": "용",
+    "reading": "용기 용",
+    "spell": "용기를 내라! 용기 용!",
+    "words": [
+     "용기",
+     "용감"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 20,
+  "id": "Lj370NroiPA",
+  "ko": "혼세마왕과 호킹의 대격돌",
+  "spell": "터져라! 터질 폭!",
+  "cards": [
+   {
+    "ch": "移",
+    "hun": "옮길",
+    "eum": "이",
+    "reading": "옮길 이",
+    "spell": "옮겨라! 옮길 이!",
+    "words": [
+     "이사",
+     "이동"
+    ]
+   },
+   {
+    "ch": "彈",
+    "hun": "탄알",
+    "eum": "탄",
+    "reading": "탄알 탄",
+    "spell": "튕겨라! 탄알 탄!",
+    "words": [
+     "폭탄",
+     "탄알"
+    ]
+   },
+   {
+    "ch": "影",
+    "hun": "그림자",
+    "eum": "영",
+    "reading": "그림자 영",
+    "spell": "따라와라! 그림자 영!",
+    "words": [
+     "그림자",
+     "영향"
+    ]
+   },
+   {
+    "ch": "電",
+    "hun": "번개",
+    "eum": "전",
+    "reading": "번개 전",
+    "spell": "내리쳐라! 번개 전!",
+    "words": [
+     "전화",
+     "전기"
+    ]
+   },
+   {
+    "ch": "爆",
+    "hun": "터질",
+    "eum": "폭",
+    "reading": "터질 폭",
+    "spell": "터져라! 터질 폭!",
+    "words": [
+     "폭발",
+     "폭죽"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 21,
+  "id": "Gk6XmWHsaEk",
+  "ko": "염라대왕의 무술훈련",
+  "spell": "굳세어져라! 굳셀 무!",
+  "cards": [
+   {
+    "ch": "繃",
+    "hun": "묶을",
+    "eum": "붕",
+    "reading": "묶을 붕",
+    "spell": "묶어라! 묶을 붕!",
+    "words": [
+     "붕대"
+    ]
+   },
+   {
+    "ch": "着",
+    "hun": "붙을",
+    "eum": "착",
+    "reading": "붙을 착",
+    "spell": "붙어라! 붙을 착!",
+    "words": [
+     "착용",
+     "접착제"
+    ]
+   },
+   {
+    "ch": "絶",
+    "hun": "끊을",
+    "eum": "절",
+    "reading": "끊을 절",
+    "spell": "끊어라! 끊을 절!",
+    "words": [
+     "절벽",
+     "거절"
+    ]
+   },
+   {
+    "ch": "武",
+    "hun": "굳셀",
+    "eum": "무",
+    "reading": "굳셀 무",
+    "spell": "굳세어져라! 굳셀 무!",
+    "words": [
+     "무술",
+     "무예"
+    ]
+   },
+   {
+    "ch": "術",
+    "hun": "방법",
+    "eum": "술",
+    "reading": "방법 술",
+    "spell": "마법을 펼쳐라! 방법 술!",
+    "words": [
+     "마술",
+     "미술"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 22,
+  "id": "lseXfvOXm7k",
+  "ko": "지식의 현자 킹 드래곤",
+  "spell": "열려라! 구멍 혈!",
+  "cards": [
+   {
+    "ch": "起",
+    "hun": "일어날",
+    "eum": "기",
+    "reading": "일어날 기",
+    "spell": "일어나라! 일어날 기!",
+    "words": [
+     "기상",
+     "기원"
+    ]
+   },
+   {
+    "ch": "穴",
+    "hun": "구멍",
+    "eum": "혈",
+    "reading": "구멍 혈",
+    "spell": "열려라! 구멍 혈!",
+    "words": [
+     "혈액",
+     "혈관"
+    ]
+   },
+   {
+    "ch": "房",
+    "hun": "방",
+    "eum": "방",
+    "reading": "방 방",
+    "spell": "방으로! 방 방!",
+    "words": [
+     "주방",
+     "방문"
+    ]
+   },
+   {
+    "ch": "時",
+    "hun": "때",
+    "eum": "시",
+    "reading": "때 시",
+    "spell": "지금이 때다! 때 시!",
+    "words": [
+     "시간",
+     "시계"
+    ]
+   },
+   {
+    "ch": "計",
+    "hun": "계산",
+    "eum": "계",
+    "reading": "계산 계",
+    "spell": "세어 봐라! 계산 계!",
+    "words": [
+     "계산",
+     "시계"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 23,
+  "id": "tEpC-zi0Q_0",
+  "ko": "획득! 지식의 천자 탄",
+  "spell": "배워라! 배울 학!",
+  "cards": [
+   {
+    "ch": "學",
+    "hun": "배울",
+    "eum": "학",
+    "reading": "배울 학",
+    "spell": "배워라! 배울 학!",
+    "words": [
+     "학교",
+     "학생"
+    ]
+   },
+   {
+    "ch": "出",
+    "hun": "날",
+    "eum": "출",
+    "reading": "날 출",
+    "spell": "밖으로 나와라! 날 출!",
+    "words": [
+     "출구",
+     "외출"
+    ]
+   },
+   {
+    "ch": "寫",
+    "hun": "베낄",
+    "eum": "사",
+    "reading": "베낄 사",
+    "spell": "옮겨 써라! 베낄 사!",
+    "words": [
+     "사진",
+     "복사"
+    ]
+   },
+   {
+    "ch": "反",
+    "hun": "되돌릴",
+    "eum": "반",
+    "reading": "되돌릴 반",
+    "spell": "되돌려라! 되돌릴 반!",
+    "words": [
+     "반대",
+     "반복"
+    ]
+   },
+   {
+    "ch": "解",
+    "hun": "풀",
+    "eum": "해",
+    "reading": "풀 해",
+    "spell": "풀려라! 풀 해!",
+    "words": [
+     "이해",
+     "해결"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 24,
+  "id": "5d860QrTL-U",
+  "ko": "서생원의 기갑충 군단",
+  "spell": "서로 돕는 마음! 도울 협!",
+  "cards": [
+   {
+    "ch": "合",
+    "hun": "합",
+    "eum": "합",
+    "reading": "합 합",
+    "spell": "하나로 모여라! 합할 합!",
+    "words": [
+     "합계",
+     "합체"
+    ]
+   },
+   {
+    "ch": "體",
+    "hun": "몸",
+    "eum": "체",
+    "reading": "몸 체",
+    "spell": "튼튼해져라! 몸 체!",
+    "words": [
+     "체육",
+     "신체"
+    ]
+   },
+   {
+    "ch": "土",
+    "hun": "흙",
+    "eum": "토",
+    "reading": "흙 토",
+    "spell": "단단해져라! 흙 토!",
+    "words": [
+     "토양",
+     "국토"
+    ]
+   },
+   {
+    "ch": "充",
+    "hun": "찰",
+    "eum": "충",
+    "reading": "찰 충",
+    "spell": "가득 채워라! 찰 충!",
+    "words": [
+     "충전",
+     "보충"
+    ]
+   },
+   {
+    "ch": "協",
+    "hun": "도울",
+    "eum": "협",
+    "reading": "도울 협",
+    "spell": "서로 도와라! 도울 협!",
+    "words": [
+     "협동",
+     "협력"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 25,
+  "id": "BEywz0Gy3-Q",
+  "ko": "대마왕의 부활",
+  "spell": "거듭나라! 다시 부!",
+  "cards": [
+   {
+    "ch": "自",
+    "hun": "스스로",
+    "eum": "자",
+    "reading": "스스로 자",
+    "spell": "스스로! 스스로 자!",
+    "words": [
+     "자전거",
+     "자유"
+    ]
+   },
+   {
+    "ch": "爆",
+    "hun": "터질",
+    "eum": "폭",
+    "reading": "터질 폭",
+    "spell": "터져라! 터질 폭!",
+    "words": [
+     "폭발",
+     "폭죽"
+    ]
+   },
+   {
+    "ch": "復",
+    "hun": "다시",
+    "eum": "부",
+    "reading": "다시 부",
+    "spell": "거듭나라! 다시 부!",
+    "words": [
+     "복습",
+     "회복"
+    ]
+   },
+   {
+    "ch": "活",
+    "hun": "살",
+    "eum": "활",
+    "reading": "살 활",
+    "spell": "살아나라! 살 활!",
+    "words": [
+     "생활",
+     "활동"
+    ]
+   },
+   {
+    "ch": "生",
+    "hun": "날",
+    "eum": "생",
+    "reading": "날 생",
+    "spell": "살아나라! 날 생!",
+    "words": [
+     "생일",
+     "학생"
+    ]
+   }
+  ]
+ },
+ {
+  "no": 26,
+  "id": "44wzKUn-qJY",
+  "ko": "손오공! 최후의 결전",
+  "spell": "서로를 이어주는 마음! 사랑 애!",
+  "cards": [
+   {
+    "ch": "永",
+    "hun": "길",
+    "eum": "영",
+    "reading": "길 영",
+    "spell": "영원히! 길 영!",
+    "words": [
+     "영원",
+     "영구"
+    ]
+   },
+   {
+    "ch": "眠",
+    "hun": "잠들",
+    "eum": "면",
+    "reading": "잠들 면",
+    "spell": "쿨쿨! 잠들 면!",
+    "words": [
+     "동면",
+     "수면"
+    ]
+   },
+   {
+    "ch": "封",
+    "hun": "봉할",
+    "eum": "봉",
+    "reading": "봉할 봉",
+    "spell": "봉해라! 봉할 봉!",
+    "words": [
+     "봉인",
+     "봉투"
+    ]
+   },
+   {
+    "ch": "愛",
+    "hun": "사랑",
+    "eum": "애",
+    "reading": "사랑 애",
+    "spell": "서로를 이어주는 마음! 사랑 애!",
+    "words": [
+     "애교",
+     "사랑"
+    ]
+   }
+  ]
+ }
+];
+
+/* ───── helpers ───── */
+function shuffle(arr){
+  for(let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function lev(a, b){
+  const m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for(let j = 0; j <= n; j++) prev[j] = j;
+  for(let i = 1; i <= m; i++){
+    cur[0] = i;
+    for(let j = 1; j <= n; j++){
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const tmp = prev; prev = cur; cur = tmp;
+  }
+  return prev[n];
+}
+function sim(a, b){
+  if(!a && !b) return 1;
+  if(!a || !b) return 0;
+  return 1 - lev(a, b) / Math.max(a.length, b.length);
+}
+function koNorm(s){
+  return String(s || '').replace(/[^\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/g, '');
+}
+/* 7세 발음 관대 판정: "불화", "불 화", "타올라라 불화", "불과"(인식 오차) 모두 정답 */
+function koreanSpeechMatch(card, alts){
+  const hun = koNorm(card.hun), eum = koNorm(card.eum);
+  const target = hun + eum;
+  if(!target) return false;
+  for(let i = 0; i < alts.length; i++){
+    const raw = String(alts[i] || '').trim();
+    const t = koNorm(raw);
+    if(!t) continue;
+    if(t === target) return true;
+    if(t.length >= 2 && t.indexOf(target) >= 0) return true;
+    if(t.indexOf(hun) >= 0 && t.indexOf(eum) >= 0) return true;
+    const toks = raw.split(/\s+/).map(koNorm).filter(Boolean);
+    for(let k = 0; k < toks.length; k++){
+      const tok = toks[k];
+      if(tok === hun || tok === eum) return true;
+      if(tok.length >= 2 && target.length >= 2 && lev(tok, target) <= 1) return true;
+    }
+    if(t.length <= 4 && target.length >= 2 && sim(t, target) >= 0.5) return true;
+  }
+  return false;
+}
+function buildReadingChoices(card){
+  const correct = String(card.reading);
+  const seen = {}; seen[correct] = 1;
+  const pool = [];
+  EPISODES.forEach(function(e){ e.cards.forEach(function(c){ if(c.reading && !seen[c.reading]) pool.push(String(c.reading)); }); });
+  shuffle(pool);
+  const wrong = [];
+  for(let i = 0; i < pool.length && wrong.length < 2; i++){
+    if(!seen[pool[i]]){ seen[pool[i]] = 1; wrong.push(pool[i]); }
+  }
+  return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
+}
+function buildHanjaChoices(card){
+  const correct = String(card.ch);
+  const seen = {}; seen[correct] = 1;
+  const pool = [];
+  EPISODES.forEach(function(e){ e.cards.forEach(function(c){ if(c.ch && !seen[c.ch]) pool.push(String(c.ch)); }); });
+  shuffle(pool);
+  const wrong = [];
+  for(let i = 0; i < pool.length && wrong.length < 2; i++){
+    if(!seen[pool[i]]){ seen[pool[i]] = 1; wrong.push(pool[i]); }
+  }
+  return shuffle([{ok: true, text: correct}].concat(wrong.map(function(w){ return {ok: false, text: w}; })));
+}
+
+/* ───── storage ───── */
+const KEY = 'magic_hanja_theater_v1';
+let state = loadState();
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if(!s || typeof s !== 'object') return {eps:{}, mastery:{}, missed:{}, revCount:0};
+    if(!s.eps) s.eps = {};
+    if(!s.mastery || typeof s.mastery !== 'object') s.mastery = {};
+    if(!s.missed || typeof s.missed !== 'object') s.missed = {};
+    if(typeof s.revCount !== 'number') s.revCount = 0;
+    return s;
+  }
+  catch(e){ return {eps:{}, mastery:{}, missed:{}, revCount:0}; }
+}
+function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function rec(id){
+  if(!state.eps[id]) state.eps[id] = {w:false, c:false, r:false};
+  return state.eps[id];
+}
+function isDone(id){ const r = state.eps[id]; return !!(r && r.w && r.c && r.r); }
+
+/* ───── mastery & missed (반복 학습 기록) ───── */
+function kkey(it){ return EPISODES[it.epIndex].id + ':' + it.idx; }
+function masteryOf(key){
+  const m = state.mastery ? state.mastery[key] : 0;
+  return (typeof m === 'number' && m > 0) ? Math.min(3, Math.floor(m)) : 0;
+}
+function bumpMastery(key, delta){
+  if(!state.mastery) state.mastery = {};
+  const v = Math.max(0, Math.min(3, masteryOf(key) + delta));
+  state.mastery[key] = v;
+  saveState();
+  return v;
+}
+function markMissedKey(key){ if(!state.missed) state.missed = {}; state.missed[key] = 1; saveState(); }
+function clearMissedKey(key){ if(state.missed && state.missed[key]){ delete state.missed[key]; saveState(); } }
+function cardsFromKeys(keys){
+  const out = [];
+  (keys || []).forEach(function(k){
+    const p = String(k).split(':');
+    if(p.length !== 2) return;
+    const idx = parseInt(p[1], 10);
+    const ei = EPISODES.findIndex(function(e){ return e.id === p[0]; });
+    if(ei < 0 || !EPISODES[ei].cards[idx]) return;
+    out.push({epIndex: ei, idx: idx});
+  });
+  return out;
+}
+function missedCards(){ return cardsFromKeys(Object.keys(state.missed || {})); }
+
+/* ───── dom ───── */
+const $ = id => document.getElementById(id);
+const els = {
+  doneCount:$('doneCount'), totalCount:$('totalCount'), starCount:$('starCount'), bar:$('bar'), barLabel:$('barLabel'),
+  cntAll:$('cntAll'), cntTodo:$('cntTodo'), cntDone:$('cntDone'), grid:$('grid'),
+  reviewDeckBanner:$('reviewDeckBanner'), deckBannerTitle:$('deckBannerTitle'), deckBannerSub:$('deckBannerSub'), revCountBadge:$('revCountBadge'),
+  deckBar:$('deckBar'), retryBadge:$('retryBadge'), masteryDots:$('masteryDots'), masteryText:$('masteryText'), cardNote:$('cardNote'),
+  btnSlow:$('btnSlow'), btnTwice:$('btnTwice'), softControls:$('softControls'), doneMastery:$('doneMastery'), repeatBox:$('repeatBox'),
+  btnRepeatAgain:$('btnRepeatAgain'), btnRetryMissed:$('btnRetryMissed'), btnReverseRound:$('btnReverseRound'),
+  modal:$('modal'), backdrop:$('backdrop'), mClose:$('mClose'), mEp:$('mEp'), mTitle:$('mTitle'), mSub:$('mSub'),
+  stepVideo:$('stepVideo'), stepCards:$('stepCards'), stepReview:$('stepReview'),
+  vFrame:$('vFrame'), rFrame:$('rFrame'), vLead:$('vLead'), btnWatched:$('btnWatched'), watchedNote:$('watchedNote'),
+  cardPlay:$('cardPlay'), cardDone:$('cardDone'),
+  cardCount:$('cardCount'), timer:$('timer'), timerNum:$('timerNum'), timerFill:$('timerFill'),
+  flip:$('flip'), flipTip:$('flipTip'), kickerFront:$('kickerFront'), frontWord:$('frontWord'), frontSpell:$('frontSpell'),
+  kickerBack:$('kickerBack'), backMain:$('backMain'), backWords:$('backWords'), backSpell:$('backSpell'),
+  answerSwitch:$('answerSwitch'), quizPanel:$('quizPanel'), quizMsg:$('quizMsg'), quizOpts:$('quizOpts'), btnQuizNext:$('btnQuizNext'),
+  micPanel:$('micPanel'), btnMic:$('btnMic'), micBtnText:$('micBtnText'), micBubble:$('micBubble'), micHeard:$('micHeard'),
+  micMsg:$('micMsg'), micFallback:$('micFallback'), btnMicNext:$('btnMicNext'),
+  btnListen:$('btnListen'), btnReveal:$('btnReveal'), btnGot:$('btnGot'), btnAgain:$('btnAgain'),
+  doneEmoji:$('doneEmoji'), doneTitle:$('doneTitle'), doneSub:$('doneSub'), btnGoReview:$('btnGoReview'),
+  btnReviewDone:$('btnReviewDone'), reviewDoneBox:$('reviewDoneBox'), bigStar:$('bigStar'),
+  reviewDoneText:$('reviewDoneText'), reviewDoneSub:$('reviewDoneSub'), btnNextEp:$('btnNextEp')
+};
+const stepTabs = Array.prototype.slice.call(document.querySelectorAll('.step-tab'));
+const filterTabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+const answerBtns = Array.prototype.slice.call(document.querySelectorAll('.am'));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+/* ───── sound effects (WebAudio, guarded) ───── */
+let ac = null;
+function audioCtx(){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    if(!ac) ac = new C();
+    if(ac.state === 'suspended') ac.resume();
+    return ac;
+  }catch(e){ return null; }
+}
+function tone(freq, at, dur, type, vol){
+  const a = audioCtx(); if(!a) return;
+  try{
+    const t = a.currentTime + at;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+const SFX = {
+  flip(){ tone(520, 0, .12, 'triangle', .07); tone(700, .06, .14, 'triangle', .06); },
+  good(){ tone(660, 0, .1, 'sine', .09); tone(990, .09, .16, 'sine', .09); },
+  oops(){ tone(300, 0, .16, 'sine', .06); tone(230, .13, .2, 'sine', .05); },
+  stamp(){ tone(440, 0, .11, 'sine', .09); tone(660, .1, .2, 'sine', .08); },
+  fanfare(){ [523, 659, 784, 1047, 1319].forEach((f,i)=>tone(f, i*.11, .3, 'triangle', .11)); tone(1568, .6, .5, 'triangle', .09); }
+};
+
+/* ───── speech (ko-KR) with iOS-safe guard ───── */
+const speechOK = ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance !== 'undefined');
+let voices = [];
+function loadVoices(){ try{ voices = speechOK ? (window.speechSynthesis.getVoices() || []) : []; }catch(e){ voices = []; } }
+if(speechOK){
+  loadVoices();
+  try{ window.speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+}
+function pickVoice(){
+  if(!voices.length) loadVoices();
+  if(!voices.length) return null;
+  const ko = voices.filter(v => /^ko/i.test(v.lang || ''));
+  const list = ko.length ? ko : voices;
+  const prefers = [/Yuna/i, /Google 한국의/i, /Google Korean/i, /Sora/i, /ko[-_]KR/i];
+  for(const re of prefers){ const v = list.find(v => re.test(v.name || '') || re.test(v.lang || '')); if(v) return v; }
+  return list[0] || null;
+}
+let slowMode = !!state.slow;
+function speakRate(){ return slowMode ? 0.72 : 0.95; }
+function makeUtterance(text, rate){
+  const u = new window.SpeechSynthesisUtterance(text);
+  u.lang = 'ko-KR'; u.rate = rate; u.pitch = 1.05; u.volume = 1;
+  const v = pickVoice(); if(v) u.voice = v;
+  return u;
+}
+function speakQueued(list){
+  if(!speechOK) return;
+  try{
+    window.speechSynthesis.cancel();
+    list.forEach(function(it){
+      if(!it || !it.text) return;
+      window.speechSynthesis.speak(makeUtterance(it.text, it.rate));
+    });
+  }catch(e){}
+}
+function speak(text, rate){
+  if(!speechOK || !text) return;
+  speakQueued([{text: text, rate: (typeof rate === 'number') ? rate : speakRate()}]);
+}
+function speakTwice(text){
+  if(!speechOK || !text) return;
+  const r = speakRate();
+  speakQueued([{text: text, rate: r}, {text: text, rate: r}]);
+}
+function stopSpeech(){ try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){} }
+function audioText(card){
+  if(!card) return '';
+  return card.spell + ' ' + card.words.join(', ') + '.';
+}
+
+/* ───── confetti ───── */
+const CONF_COLORS = ['#FF6B4A','#FFC83D','#22B486','#63B9F5','#FF8FB1','#6C5CE7'];
+function confetti(n){
+  n = n || 40;
+  for(let i=0;i<n;i++){
+    const d = document.createElement('i');
+    d.className = 'confetti-piece';
+    const size = 8 + Math.random()*10;
+    d.style.left = (Math.random()*100) + 'vw';
+    d.style.width = size + 'px';
+    d.style.height = (size * (0.6 + Math.random()*0.8)) + 'px';
+    d.style.background = CONF_COLORS[i % CONF_COLORS.length];
+    d.style.borderRadius = Math.random() < .45 ? '50%' : '3px';
+    d.style.setProperty('--dx', ((Math.random()-.5)*160) + 'px');
+    d.style.animation = 'confFall ' + (1.7 + Math.random()*1.3) + 's linear ' + (Math.random()*0.25) + 's forwards';
+    document.body.appendChild(d);
+    setTimeout(function(){ d.remove(); }, 3400);
+  }
+}
+
+/* ───── header & grid ───── */
+let filter = 'all';
+
+function updateHeader(){
+  const n = EPISODES.length;
+  const done = EPISODES.filter(e => isDone(e.id)).length;
+  els.doneCount.textContent = done;
+  els.totalCount.textContent = n;
+  els.starCount.textContent = done;
+  const pct = n ? Math.round(done / n * 100) : 0;
+  els.bar.style.width = pct + '%';
+  els.barLabel.textContent = done === 0 ? '첫 번째 편을 골라 볼까요? 🧙'
+    : (done === n ? '모든 편 완료! 최고예요! 🏆' : done + ' / ' + n + ' 편 완료 · ' + pct + '%');
+  els.cntAll.textContent = n;
+  els.cntTodo.textContent = n - done;
+  els.cntDone.textContent = done;
+}
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function epMissedCount(epId){
+  let n = 0;
+  Object.keys(state.missed || {}).forEach(function(k){ if(k.indexOf(epId + ':') === 0) n++; });
+  return n;
+}
+
+function renderGrid(){
+  const html = [];
+  EPISODES.forEach(function(ep, i){
+    const done = isDone(ep.id);
+    if(filter === 'todo' && done) return;
+    if(filter === 'done' && !done) return;
+    const r = state.eps[ep.id] || {};
+    html.push(
+      '<button class="ep' + (done ? ' done' : '') + '" data-id="' + ep.id + '" data-i="' + i + '" aria-label="EP ' + pad2(ep.no) + ' ' + escapeAttr(ep.ko) + ' ' + escapeAttr(ep.spell) + '">' +
+        '<div class="thumb">' +
+          '<img src="https://i.ytimg.com/vi/' + ep.id + '/hq720.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg\'">' +
+          '<span class="epnum">▶ EP ' + pad2(ep.no) + '</span>' +
+          '<span class="starbadge">⭐</span>' +
+          (epMissedCount(ep.id) ? '<span class="missbadge" title="복습할 한자">🔁 ' + epMissedCount(ep.id) + '</span>' : '') +
+        '</div>' +
+        '<div class="titles">' +
+          '<div class="en">' + escapeHtml(ep.ko) + '</div>' +
+          '<div class="ko">' + escapeHtml(ep.spell) + '</div>' +
+          '<div class="hanja-strip">' + ep.cards.map(function(c){ return '<span>' + escapeHtml(c.ch) + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+        '<div class="stamps">' +
+          '<span class="stamp' + (r.w ? ' on' : '') + '">① 시청</span>' +
+          '<span class="stamp' + (r.c ? ' on' : '') + '">② 카드</span>' +
+          '<span class="stamp' + (r.r ? ' on' : '') + '">③ 다시<span class="hide-sm"> 보기</span></span>' +
+        '</div>' +
+      '</button>'
+    );
+  });
+  if(!html.length){
+    html.push('<div class="empty">' + (filter === 'done' ? '아직 완료한 편이 없어요. 첫 편을 골라 볼까요? 🧙' : '🎉 모든 편을 완료했어요! 최고예요!') + '</div>');
+  }
+  els.grid.innerHTML = html.join('');
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+els.grid.addEventListener('click', function(e){
+  const btn = e.target.closest ? e.target.closest('.ep') : null;
+  if(!btn) return;
+  const i = parseInt(btn.getAttribute('data-i'), 10);
+  if(!isNaN(i)) openEpisode(i);
+});
+
+filterTabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    filter = t.getAttribute('data-filter');
+    filterTabs.forEach(function(x){ x.classList.toggle('on', x === t); });
+    renderGrid();
+  });
+});
+
+/* ───── modal state ───── */
+let cur = null;      // {kind, ep, epIndex, index, step, idx, flipped, answered, answer, dir, items, pos...}
+let timerId = null;
+let timerStart = 0;
+let recog = null, recActive = false, recTimer = null;
+const TIMER_MS = 5000;
+
+function clearTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function prefAnswer(){ return (state.am === 'tap' || state.am === 'mic') ? state.am : 'card'; }
+
+function frameUrl(id){ return 'https://www.youtube.com/embed/' + id + '?rel=0&playsinline=1&enablejsapi=1'; }
+function mountFrame(f, id){
+  const url = frameUrl(id);
+  if(f.getAttribute('data-src') !== url){
+    f.setAttribute('data-src', url);
+    f.src = url;
+  }
+}
+function clearFrame(f){
+  if(f.getAttribute('src') && f.getAttribute('src') !== 'about:blank'){
+    f.setAttribute('data-src', '');
+    f.src = 'about:blank';
+  }
+}
+
+function openEpisode(i){
+  cur = { kind: 'ep', ep: EPISODES[i], index: i, epIndex: i, step: null, idx: 0, flipped: false, answered: false, answer: prefAnswer(), dir: 'h2r',
+         items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false };
+  els.modal.classList.remove('deck');
+  els.deckBar.hidden = true;
+  els.cardNote.textContent = '이번 편 마법 한자 ' + cur.ep.cards.length + '자';
+  els.mEp.textContent = 'EP ' + pad2(cur.ep.no);
+  els.mTitle.textContent = cur.ep.ko;
+  els.mSub.textContent = cur.ep.spell;
+  els.modal.classList.add('open');
+  els.modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  updateStepTabs();
+  const r = state.eps[cur.ep.id] || {};
+  let step = 'video';
+  if(r.w && !r.c) step = 'cards';
+  else if(r.w && r.c && !r.r) step = 'review';
+  setStep(step);
+}
+function closeModal(){
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  clearFrame(els.vFrame); clearFrame(els.rFrame);
+  els.modal.classList.remove('open', 'deck');
+  els.modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked');
+  els.deckBar.hidden = true;
+  cur = null;
+  updateDeckBanner();
+}
+els.mClose.addEventListener('click', closeModal);
+els.backdrop.addEventListener('click', closeModal);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && cur) closeModal(); });
+
+function updateStepTabs(){
+  if(!cur || cur.kind === 'deck' || !cur.ep) return;
+  const r = state.eps[cur.ep.id] || {};
+  stepTabs.forEach(function(t){
+    const s = t.getAttribute('data-step');
+    t.classList.toggle('on', s === cur.step);
+    t.classList.toggle('done', s === 'video' ? !!r.w : s === 'cards' ? !!r.c : !!r.r);
+  });
+}
+stepTabs.forEach(function(t){
+  t.addEventListener('click', function(){ if(cur) setStep(t.getAttribute('data-step')); });
+});
+
+function setStep(step){
+  if(!cur) return;
+  cur.step = step;
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  els.stepVideo.classList.toggle('active', step === 'video');
+  els.stepCards.classList.toggle('active', step === 'cards');
+  els.stepReview.classList.toggle('active', step === 'review');
+  updateStepTabs();
+  if(step === 'video'){
+    clearFrame(els.rFrame);
+    enterVideo();
+  } else if(step === 'cards'){
+    clearFrame(els.vFrame); clearFrame(els.rFrame);
+    enterCards();
+  } else {
+    clearFrame(els.vFrame);
+    enterReview();
+  }
+}
+
+/* ───── ① video ───── */
+function enterVideo(){
+  mountFrame(els.vFrame, cur.ep.id);
+  const r = state.eps[cur.ep.id] || {};
+  els.watchedNote.hidden = !r.w;
+  els.btnWatched.textContent = r.w ? '한 번 더 봤어요! → 5초 마법 카드 시작 🃏' : '다 봤어요! → 5초 마법 카드 시작 🃏';
+}
+els.btnWatched.addEventListener('click', function(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  if(!r.w){ r.w = true; saveState(); SFX.stamp(); updateAll(); }
+  setStep('cards');
+});
+
+/* ───── ② cards ───── */
+function enterCards(){
+  els.deckBar.hidden = true;
+  els.cardNote.textContent = '이번 편 마법 한자 ' + cur.ep.cards.length + '자';
+  startEpRound({shuffle: false, dir: 'h2r'});
+}
+
+/* ── 라운드 큐(자동 다시 풀기 · 반복 라운드) ── */
+function curItem(){ return (cur && cur.items) ? (cur.items[cur.pos] || null) : null; }
+function currentCard(){
+  const it = curItem();
+  return it ? EPISODES[it.epIndex].cards[it.idx] : null;
+}
+
+function startEpRound(opts){
+  opts = opts || {};
+  const full = cur.ep.cards.map(function(_, i){ return {epIndex: cur.epIndex, idx: i}; });
+  const cards = (opts.subset && opts.subset.length) ? opts.subset : full;
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || 'h2r'});
+}
+function startDeckRound(cards, opts){
+  opts = opts || {};
+  startRound(cards, {shuffle: !!opts.shuffle, dir: opts.dir || (cur && cur.dir) || 'h2r'});
+}
+function startRound(cards, opts){
+  if(!cur) return;
+  opts = opts || {};
+  const list = cards.slice();
+  if(opts.shuffle) shuffle(list);
+  cur.dir = (opts.dir === 'r2h') ? 'r2h' : 'h2r';
+  cur.roundCards = list.slice();
+  cur.items = list.map(function(c){ return {epIndex: c.epIndex, idx: c.idx, retry: false}; });
+  cur.baseTotal = cur.items.length;
+  cur.pos = 0;
+  cur.retryAdded = {};
+  cur.missedRound = {};
+  cur.firstTry = true;
+  cur.succeeded = false;
+  els.cardDone.hidden = true;
+  els.cardPlay.style.display = 'flex';
+  renderDeckBar();
+  showItem();
+}
+function showItem(){
+  const it = curItem();
+  if(!it) return;
+  cur.idx = it.idx;
+  cur.epIndex = it.epIndex;
+  cur.firstTry = true;
+  cur.succeeded = false;
+  showCard();
+}
+
+/* ── answer method: 🃏 5초 카드 · 👆 눌러서 맞추기 · 🎤 말해서 맞추기 ── */
+function renderAnswerSwitch(){
+  if(!cur) return;
+  const r2h = cur.dir === 'r2h';
+  answerBtns.forEach(function(b){
+    const on = b.getAttribute('data-am') === cur.answer;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  els.quizPanel.hidden = cur.answer !== 'tap';
+  els.micPanel.hidden = cur.answer !== 'mic';
+  els.cardPlay.setAttribute('data-answer', cur.answer);
+  els.flipTip.textContent = cur.answer === 'card'
+    ? (r2h ? '5초 뒤 한자가 보여요 · 탭해도 돼요!' : '5초 뒤 저절로 뒤집혀요 · 탭해도 돼요!')
+    : cur.answer === 'tap' ? (r2h ? '아래에서 맞는 한자를 골라 봐요!' : '아래에서 맞는 훈·음을 골라 봐요!')
+    : (r2h ? '🎤를 누르고 한자 이름을 말해 봐요!' : '🎤를 누르고 훈·음을 말해 봐요!');
+  els.flip.setAttribute('aria-label', cur.answer === 'card' ? '카드를 눌러 정답 보기' : '카드 앞면');
+}
+
+function renderControls(){
+  if(!cur) return;
+  const classic = cur.answer === 'card';
+  const back = classic && cur.flipped;
+  els.btnListen.hidden = back;
+  els.btnReveal.hidden = !classic || back;
+  els.btnGot.hidden = !back;
+  els.btnAgain.hidden = !back;
+  if(els.softControls) els.softControls.hidden = false;
+}
+
+function setAnswerMode(m){
+  if(!cur) return;
+  if(m !== 'tap' && m !== 'mic') m = 'card';
+  if(cur.answer === m) return;
+  stopRecognition(true);
+  cur.answer = m;
+  state.am = m;
+  saveState();
+  showCard();
+}
+
+function pauseTimerForAnswer(){
+  clearTimer();
+  els.timerNum.textContent = '⏸';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.remove('done');
+  els.timer.classList.add('paused');
+  els.timer.classList.remove('answered');
+}
+
+function dotsHtml(n){
+  let s = '';
+  for(let i = 0; i < 3; i++) s += '<i class="dot' + (i < n ? ' on' : '') + '"></i>';
+  return s;
+}
+function renderCardCount(){
+  const it = curItem(); if(!it) return;
+  if(it.retry){
+    els.cardCount.textContent = (cur.pos + 1) + ' / ' + cur.items.length;
+  } else {
+    let basePos = 0;
+    for(let k = 0; k <= cur.pos; k++) if(!cur.items[k].retry) basePos++;
+    els.cardCount.textContent = basePos + ' / ' + cur.baseTotal;
+  }
+}
+function renderRetryBadge(){
+  const it = curItem();
+  const on = !!(it && it.retry);
+  els.retryBadge.hidden = !on;
+  els.retryBadge.classList.remove('retry-anim');
+  if(on){ void els.retryBadge.offsetWidth; els.retryBadge.classList.add('retry-anim'); }
+}
+function renderMastery(){
+  const it = curItem();
+  if(!it){ els.masteryDots.hidden = true; return; }
+  els.masteryDots.hidden = false;
+  const n = masteryOf(kkey(it));
+  const dotWrap = els.masteryDots.querySelector('.dots');
+  if(dotWrap) dotWrap.innerHTML = dotsHtml(n);
+  els.masteryText.textContent = '반복 ' + n + '/3';
+  els.masteryDots.setAttribute('aria-label', '반복 학습 ' + n + '/3');
+  els.masteryDots.setAttribute('data-mastery', String(n));
+  els.masteryDots.classList.toggle('full', n >= 3);
+  els.masteryDots.classList.remove('bump');
+  if(n > 0){ void els.masteryDots.offsetWidth; els.masteryDots.classList.add('bump'); }
+}
+
+function showCard(){
+  const card = currentCard();
+  const it = curItem();
+  if(!card || !it) return;
+  stopRecognition(true);
+  cur.flipped = false;
+  cur.answered = false;
+  const r2h = cur.dir === 'r2h';
+  els.flip.classList.remove('flipped');
+  els.kickerFront.textContent = r2h ? '뜻 (훈·음)' : '마법 한자';
+  if(r2h){
+    els.frontWord.textContent = card.reading;
+    els.frontWord.className = 'word text';
+  } else {
+    els.frontWord.textContent = card.ch;
+    els.frontWord.className = 'word hanja-big';
+  }
+  els.frontSpell.textContent = card.spell;
+  els.kickerBack.textContent = r2h ? '마법 한자' : '뜻 (훈·음)';
+  if(r2h){
+    els.backMain.textContent = card.ch;
+    els.backMain.className = 'backMain hanja-big';
+  } else {
+    els.backMain.textContent = card.reading;
+    els.backMain.className = 'backMain reading';
+  }
+  els.backWords.innerHTML = card.words.map(function(w){ return '<span class="word-chip">' + escapeHtml(w) + '</span>'; }).join('');
+  els.backSpell.textContent = card.spell;
+  renderCardCount();
+  renderRetryBadge();
+  renderMastery();
+  els.timerFill.classList.remove('done');
+  els.timer.classList.remove('paused', 'answered');
+  renderAnswerSwitch();
+  if(cur.answer === 'tap'){
+    renderQuiz();
+    pauseTimerForAnswer();
+  } else if(cur.answer === 'mic'){
+    renderMic();
+    pauseTimerForAnswer();
+  } else {
+    startTimer();
+  }
+  renderControls();
+  if(!r2h) speak(audioText(card));
+}
+
+function startTimer(){
+  clearTimer();
+  if(!cur || cur.answer !== 'card' || cur.flipped || cur.answered) return;
+  timerStart = (window.performance && performance.now) ? performance.now() : Date.now();
+  els.timerNum.textContent = '5';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.remove('done');
+  els.timer.classList.remove('paused', 'answered');
+  timerId = setInterval(function(){
+    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+    const left = Math.max(0, TIMER_MS - (now - timerStart));
+    els.timerFill.style.width = (left / TIMER_MS * 100) + '%';
+    els.timerNum.textContent = left > 0 ? String(Math.ceil(left / 1000)) : '👀';
+    if(left <= 0){ clearTimer(); if(cur && !cur.flipped && cur.answer === 'card') flipCard(); }
+  }, 100);
+}
+
+function flipCard(){
+  if(!cur || cur.flipped) return;
+  cur.flipped = true;
+  clearTimer();
+  els.flip.classList.add('flipped');
+  els.timerNum.textContent = '👀';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.add('done');
+  els.timer.classList.remove('paused', 'answered');
+  renderControls();
+  SFX.flip();
+  if(cur.dir === 'r2h') speak(audioText(currentCard()));
+}
+
+function markAnswered(){
+  if(!cur) return;
+  clearTimer();
+  cur.answered = true;
+  cur.flipped = true;
+  els.flip.classList.add('flipped');
+  els.timerNum.textContent = '✅';
+  els.timerFill.style.width = '100%';
+  els.timerFill.classList.add('done');
+  els.timer.classList.remove('paused');
+  els.timer.classList.add('answered');
+  renderControls();
+}
+
+/* ── 👆 눌러서 맞추기 (3지선다) ── */
+function renderQuiz(){
+  const card = currentCard();
+  const it = curItem(); if(!card || !it) return;
+  const r2h = cur.dir === 'r2h';
+  els.quizMsg.className = 'quiz-msg';
+  els.quizMsg.textContent = r2h ? '이 훈·음에 맞는 한자를 골라 봐요!' : '이 한자의 훈·음을 골라 봐요!';
+  els.btnQuizNext.hidden = true;
+  if(r2h){
+    const opts = buildHanjaChoices(card);
+    els.quizOpts.innerHTML = opts.map(function(o, i){
+      return '<button class="opt hanja" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+    }).join('');
+  } else {
+    const opts = buildReadingChoices(card);
+    els.quizOpts.innerHTML = opts.map(function(o, i){
+      const lg = o.text.length > 6 ? ' long' : '';
+      return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+    }).join('');
+  }
+}
+
+function nextStepLabel(){
+  if(!cur || !cur.items) return '다음 카드 →';
+  if(cur.pos < cur.items.length - 1) return '다음 카드 →';
+  if(cur.kind === 'deck') return '복습 완료! 🎉';
+  return '카드 완료! 🎉';
+}
+function scrollIntoViewSoft(el){
+  try{ if(el && el.scrollIntoView) el.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }catch(e){}
+}
+
+function nextCardAfterAnswer(){
+  if(!cur) return;
+  if(cur.pos < cur.items.length - 1){ cur.pos++; showItem(); }
+  else finishMode();
+}
+
+/* ── 🔁 자동 다시 풀기(requeue) + 마스터리 ── */
+function requeueCurrent(){
+  const it = curItem();
+  if(!cur || !it) return false;
+  const key = kkey(it);
+  const used = cur.retryAdded[key] || 0;
+  if(used >= 2) return false;             // 카드당 최대 2번까지 추가 복습
+  cur.retryAdded[key] = used + 1;
+  cur.items.push({epIndex: it.epIndex, idx: it.idx, retry: true});
+  return true;
+}
+function noteMiss(){
+  if(!cur) return;
+  const it = curItem(); if(!it) return;
+  const key = kkey(it);
+  cur.missedRound[key] = true;
+  if(cur.firstTry){
+    cur.firstTry = false;
+    bumpMastery(key, -1);
+    markMissedKey(key);
+    requeueCurrent();
+    renderMastery();
+    updateDeckBanner();
+  }
+}
+function cardSuccess(){
+  if(!cur || cur.succeeded) return;
+  const it = curItem(); if(!it) return;
+  cur.succeeded = true;
+  const key = kkey(it);
+  if(cur.firstTry){
+    bumpMastery(key, 1);
+    clearMissedKey(key);
+  }
+  renderMastery();
+  updateDeckBanner();
+}
+
+els.quizOpts.addEventListener('click', function(e){
+  if(!cur || cur.answer !== 'tap' || cur.answered) return;
+  const b = e.target.closest ? e.target.closest('.opt') : null;
+  if(!b || b.disabled) return;
+  if(b.getAttribute('data-ok') === '1'){
+    b.classList.add('ok');
+    Array.prototype.forEach.call(els.quizOpts.querySelectorAll('.opt'), function(x){ x.disabled = true; });
+    els.quizMsg.className = 'quiz-msg ok';
+    els.quizMsg.textContent = '정답이에요! 🎉';
+    SFX.good(); confetti(40);
+    markAnswered();
+    cardSuccess();
+    if(cur.dir === 'r2h') speak(audioText(currentCard()));
+    els.btnQuizNext.textContent = nextStepLabel();
+    els.btnQuizNext.hidden = false;
+    scrollIntoViewSoft(els.btnQuizNext);
+  } else {
+    b.classList.add('bad');
+    b.classList.remove('shake');
+    void b.offsetWidth;
+    b.classList.add('shake');
+    b.disabled = true;
+    els.quizMsg.className = 'quiz-msg bad';
+    els.quizMsg.textContent = '아쉬워요! 다시 골라 볼까요?';
+    SFX.oops();
+    noteMiss();
+  }
+});
+els.quizOpts.addEventListener('animationend', function(e){
+  if(e.target && e.target.classList) e.target.classList.remove('shake');
+});
+els.btnQuizNext.addEventListener('click', nextCardAfterAnswer);
+
+/* ── 🎤 말해서 맞추기 (SpeechRecognition, ko-KR) ── */
+function setMicMsg(kind, text){
+  els.micMsg.className = 'mic-msg' + (kind ? ' ' + kind : '');
+  els.micMsg.textContent = text;
+}
+
+function updateMicListeningUI(on){
+  els.btnMic.classList.toggle('listening', !!on);
+  els.btnMic.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if(on) els.micBtnText.textContent = '듣고 있어요… (다시 누르면 멈춤)';
+  else if(cur && cur.answered) els.micBtnText.textContent = '잘했어요! 👏';
+  else els.micBtnText.textContent = '누르고 말해 보세요';
+}
+
+function renderMic(){
+  els.micBubble.hidden = true;
+  els.micHeard.textContent = '';
+  els.micMsg.className = 'mic-msg';
+  els.micMsg.textContent = '';
+  els.btnMicNext.hidden = true;
+  els.btnMic.classList.remove('listening');
+  els.btnMic.setAttribute('aria-pressed', 'false');
+  const r2h = cur.dir === 'r2h';
+  if(SR){
+    els.btnMic.disabled = false;
+    els.micBtnText.textContent = '누르고 말해 보세요';
+    els.micFallback.hidden = true;
+    els.micMsg.textContent = r2h ? '🎤를 누르고 한자 이름을 말해 봐요!' : '🎤를 누르고 이 한자의 훈·음을 말해 봐요!';
+  } else {
+    els.btnMic.disabled = true;
+    els.micBtnText.textContent = '마이크를 쓸 수 없어요';
+    els.micFallback.hidden = false;
+    els.micMsg.className = 'mic-msg bad';
+    els.micMsg.textContent = '이 브라우저에서는 한국어 마이크 인식을 지원하지 않아요. 크롬·사파리를 확인하거나 눌러서 맞춰 보세요!';
+  }
+}
+
+function stopRecognition(abortIt){
+  if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+  const r = recog;
+  if(!r){ recActive = false; return; }
+  if(!abortIt){
+    // 다시 눌러 듣기 멈춤: 마지막 결과는 받아 보고 onend에서 정리
+    recActive = false;
+    try{ r.stop(); }catch(e){}
+    recTimer = setTimeout(function(){
+      if(recog === r) stopRecognition(true);
+    }, 2500);
+    return;
+  }
+  recog = null;
+  recActive = false;
+  r.onstart = null; r.onresult = null; r.onerror = null; r.onend = null;
+  try{ r.abort(); }catch(e){}
+  updateMicListeningUI(false);
+}
+
+function showHeard(text){
+  els.micHeard.textContent = String(text || '').trim();
+  els.micBubble.hidden = false;
+}
+
+function micFriendly(code){
+  if(code === 'not-allowed' || code === 'service-not-allowed'){
+    return '마이크를 쓸 수 없어요. 브라우저 주소창 옆 마이크를 “허용”으로 바꾸거나 👆 눌러서 맞춰 보세요!';
+  }
+  if(code === 'no-speech') return '잘 안 들렸어요. 🎤를 다시 누르고 크게 말해 볼까요?';
+  if(code === 'audio-capture') return '마이크를 찾을 수 없어요. 이 기기에 마이크가 있는지 확인해 주세요.';
+  if(code === 'network') return '인터넷 연결 때문에 마이크 인식을 못 했어요. 잠시 뒤 다시 해 볼까요?';
+  if(code === 'language-not-supported') return '이 브라우저는 한국어 마이크 인식을 지원하지 않아요. 👆 눌러서 맞춰 보세요!';
+  return '마이크로 듣는 데 문제가 있었어요. 다시 해 볼까요? 👆 눌러서 맞추기도 좋아요!';
+}
+
+function handleMicError(code){
+  setMicMsg('bad', micFriendly(code));
+  if(code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture' || code === 'language-not-supported' || code === 'start-failed'){
+    els.micFallback.hidden = false;
+  }
+}
+
+function evaluateSpeech(alts){
+  if(!cur) return;
+  const card = currentCard();
+  const it = curItem(); if(!it || !card) return;
+  const ok = koreanSpeechMatch(card, alts);
+  if(ok){
+    setMicMsg('ok', '우와, 완벽해요! 🌟');
+    SFX.good(); confetti(40);
+    markAnswered();
+    cardSuccess();
+    if(cur.dir === 'r2h') speak(audioText(card));
+    els.btnMic.disabled = true;
+    els.micBtnText.textContent = '잘했어요! 👏';
+    els.btnMicNext.textContent = nextStepLabel();
+    els.btnMicNext.hidden = false;
+    scrollIntoViewSoft(els.btnMicNext);
+  } else {
+    setMicMsg('bad', '거의 다 왔어요! 🔊 다시 듣고 말해 볼까요?');
+    SFX.oops();
+    noteMiss();
+  }
+}
+
+function toggleListening(){
+  if(!cur || cur.answer !== 'mic' || cur.answered) return;
+  if(recActive){ stopRecognition(false); return; }   // 다시 누르면 듣기 멈춤
+  if(!SR) return;
+  stopSpeech();
+  let r;
+  try{ r = new SR(); }
+  catch(e){
+    setMicMsg('bad', '이 브라우저에서는 한국어 마이크 인식을 지원하지 않아요. 크롬·사파리를 확인하거나 눌러서 맞춰 보세요!');
+    els.micFallback.hidden = false;
+    return;
+  }
+  recog = r;
+  recActive = true;
+  let settled = false;
+  try{
+    r.lang = 'ko-KR';
+    r.interimResults = true;
+    r.maxAlternatives = 5;
+    r.continuous = false;
+  }catch(e){}
+  r.onstart = function(){ if(recog === r) updateMicListeningUI(true); };
+  r.onresult = function(ev){
+    if(recog !== r || !cur) return;
+    const fAlts = [], iAlts = [];
+    try{
+      const results = (ev && ev.results) || [];
+      for(let i = 0; i < results.length; i++){
+        const res = results[i];
+        const n = res && typeof res.length === 'number' ? res.length : 0;
+        for(let j = 0; j < n; j++){
+          const tr = (res[j] && res[j].transcript) ? String(res[j].transcript) : '';
+          if(!tr.trim()) continue;
+          if(res.isFinal) fAlts.push(tr); else iAlts.push(tr);
+        }
+      }
+    }catch(e){}
+    const live = fAlts[0] || iAlts[0] || '';
+    if(live && !cur.answered) showHeard(live);
+    if(fAlts.length && !settled){
+      settled = true;
+      stopRecognition(true);
+      evaluateSpeech(fAlts.concat(iAlts));
+    }
+  };
+  r.onerror = function(ev){
+    if(recog !== r) return;
+    const code = (ev && ev.error) ? String(ev.error) : '';
+    if(code === 'aborted') return;
+    settled = true;
+    stopRecognition(true);
+    handleMicError(code);
+  };
+  r.onend = function(){
+    if(recog !== r) return;
+    recog = null; recActive = false;
+    if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+    updateMicListeningUI(false);
+    if(!settled && cur && cur.answer === 'mic' && !cur.answered){
+      settled = true;
+      setMicMsg('', '잘 안 들렸어요. 🎤를 다시 누르고 크게 말해 볼까요?');
+    }
+  };
+  updateMicListeningUI(true);
+  try{ r.start(); }
+  catch(e){
+    recog = null; recActive = false;
+    updateMicListeningUI(false);
+    handleMicError('start-failed');
+    return;
+  }
+  if(recog === r){
+    recTimer = setTimeout(function(){
+      if(recog === r){ try{ r.stop(); }catch(e){} }
+    }, 9000);
+  }
+}
+
+els.btnMic.addEventListener('click', toggleListening);
+els.btnMicNext.addEventListener('click', nextCardAfterAnswer);
+els.micFallback.addEventListener('click', function(){ setAnswerMode('tap'); });
+els.answerSwitch.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('.am') : null;
+  if(!b || !cur) return;
+  setAnswerMode(b.getAttribute('data-am'));
+});
+
+els.flip.addEventListener('click', function(){ if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); });
+els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); } });
+els.btnReveal.addEventListener('click', function(){ if(cur && cur.answer === 'card') flipCard(); });
+els.btnListen.addEventListener('click', function(){ if(cur){ stopRecognition(true); speak(audioText(currentCard())); } });
+
+/* ── 🐢 천천히 토글 · 🔁 2번 연속 듣기 ── */
+function renderSlowBtn(){
+  els.btnSlow.classList.toggle('on', slowMode);
+  els.btnSlow.setAttribute('aria-pressed', slowMode ? 'true' : 'false');
+  els.btnSlow.textContent = slowMode ? '🐢 천천히 ✓' : '🐢 천천히';
+}
+els.btnSlow.addEventListener('click', function(){
+  if(!cur) return;
+  slowMode = !slowMode;
+  state.slow = !!slowMode; saveState();
+  renderSlowBtn();
+  stopRecognition(true);
+  if(slowMode) speak(audioText(currentCard()), 0.72);
+});
+els.btnTwice.addEventListener('click', function(){
+  if(!cur) return;
+  stopRecognition(true);
+  speakTwice(audioText(currentCard()));
+});
+
+els.btnGot.addEventListener('click', function(){
+  if(!cur) return;
+  SFX.good();
+  cardSuccess();
+  nextCardAfterAnswer();
+});
+els.btnAgain.addEventListener('click', function(){
+  if(!cur) return;
+  noteMiss();   // 다시 볼래요 → 이번 라운드 끝에 🔁 복습! 카드로 한 번 더 나와요
+  showCard();   // back to front, timer + voice restart
+});
+
+function renderDoneMastery(){
+  if(!cur || !cur.items){ els.doneMastery.hidden = true; return; }
+  const items = cur.items.filter(function(x){ return !x.retry; });
+  if(!items.length){ els.doneMastery.hidden = true; els.doneMastery.innerHTML = ''; return; }
+  let total = 0;
+  const pills = items.map(function(x){
+    const v = masteryOf(kkey(x));
+    total += v;
+    return '<span class="dm-pill"><span class="dots">' + dotsHtml(v) + '</span></span>';
+  }).join('');
+  els.doneMastery.hidden = false;
+  els.doneMastery.innerHTML = '<span class="dm-label">반복 학습</span>' + pills + '<span class="dm-label">' + total + '/' + (items.length * 3) + '</span>';
+}
+
+function finishMode(){
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  if(!cur) return;
+  const it = curItem(); if(!it) return;
+  const isDeck = cur.kind === 'deck';
+  const n = cur.baseTotal;
+
+  if(isDeck){
+    state.revCount = (state.revCount || 0) + 1;
+    saveState();
+    updateAll();
+  } else {
+    const r = rec(cur.ep.id);
+    r.c = true;
+    saveState();
+    updateAll();
+  }
+
+  els.cardPlay.style.display = 'none';
+  els.cardDone.hidden = false;
+  els.btnGoReview.textContent = isDeck ? '홈으로 돌아가기 →' : '③ 다시 보기로 가기 →';
+  els.btnGoReview.hidden = false;
+
+  const missedKeys = Object.keys(cur.missedRound || {});
+  els.repeatBox.hidden = false;
+  els.btnRepeatAgain.textContent = isDeck ? '🔁 한 번 더 복습하기' : '🔁 한 번 더 반복하기';
+  els.btnRetryMissed.hidden = missedKeys.length === 0;
+  els.btnRetryMissed.textContent = '🎯 헷갈린 카드만 다시 (' + missedKeys.length + '장)';
+  els.btnReverseRound.textContent = cur.dir === 'r2h' ? '↩️ 한자 보고 훈·음 맞추기' : '🔄 뜻 보고 한자 맞추기';
+  els.btnReverseRound.classList.toggle('on', cur.dir === 'r2h');
+  renderDoneMastery();
+
+  if(isDeck){
+    els.doneEmoji.textContent = '⭐';
+    els.doneTitle.textContent = '복습 완료! ⭐';
+    els.doneSub.textContent = '복습 ' + state.revCount + '번째 완료! 마법 한자가 더 튼튼해졌어요.';
+    SFX.fanfare(); confetti(60);
+    updateStepTabs();
+  } else {
+    const r = cur.ep ? state.eps[cur.ep.id] : null;
+    const doneAll = !!(r && r.w && r.c && r.r);
+    if(doneAll){
+      els.doneEmoji.textContent = '🏆';
+      els.doneTitle.textContent = '마법 한자 완료! 모든 단계를 마쳤어요!';
+      els.doneSub.textContent = '이제 ③ 다시 보기로 가서 손오공을 한 번 더 만나요!';
+      SFX.fanfare(); confetti(70);
+    } else {
+      els.doneEmoji.textContent = '🎉';
+      els.doneTitle.textContent = (cur.dir === 'r2h' ? '뜻 보고 한자 ' : '마법 한자 ') + n + '자 완벽해요!';
+      els.doneSub.textContent = '이제 ③ 다시 보기로 가서 손오공을 한 번 더 만나요!';
+      SFX.fanfare(); confetti(36);
+    }
+    updateStepTabs();
+  }
+}
+els.btnGoReview.addEventListener('click', function(){
+  if(!cur) return;
+  if(cur.kind === 'deck'){ closeModal(); return; }
+  setStep('review');
+});
+els.btnRepeatAgain.addEventListener('click', function(){
+  if(!cur) return;
+  if(cur.kind === 'deck') startDeckRound(cur.roundCards, {shuffle: true, dir: cur.dir});
+  else startEpRound({subset: cur.roundCards, shuffle: true, dir: cur.dir});
+});
+els.btnRetryMissed.addEventListener('click', function(){
+  if(!cur) return;
+  const cards = cardsFromKeys(Object.keys(cur.missedRound || {}));
+  if(!cards.length) return;
+  if(cur.kind === 'deck') startDeckRound(cards, {shuffle: true, dir: cur.dir});
+  else startEpRound({subset: cards, shuffle: true, dir: cur.dir});
+});
+els.btnReverseRound.addEventListener('click', function(){
+  if(!cur) return;
+  const nd = cur.dir === 'r2h' ? 'h2r' : 'r2h';
+  if(cur.kind === 'deck') startDeckRound(cur.roundCards, {shuffle: true, dir: nd});
+  else startEpRound({subset: cur.roundCards, shuffle: true, dir: nd});
+});
+
+/* ───── 🔁 마법 한자 복습 덱 (홈) ───── */
+function pickRandomReviewCards(n){
+  const touched = EPISODES.filter(function(e){
+    const r = state.eps[e.id];
+    return r && (r.w || r.c || r.r);
+  });
+  const src = touched.length ? touched : EPISODES;
+  const pool = [];
+  src.forEach(function(e){
+    const ei = EPISODES.indexOf(e);
+    e.cards.forEach(function(_, idx){ pool.push({epIndex: ei, idx: idx}); });
+  });
+  shuffle(pool);
+  return pool.slice(0, Math.min(n || 5, pool.length));
+}
+function updateDeckBanner(){
+  if(!els.reviewDeckBanner) return;
+  const miss = missedCards();
+  const has = miss.length > 0;
+  els.reviewDeckBanner.classList.toggle('has-missed', has);
+  els.deckBannerTitle.textContent = has ? ('🔁 복습할 한자 ' + miss.length + '자') : '🎲 랜덤 복습 5자';
+  els.deckBannerSub.textContent = has ? '헷갈린 한자를 다시 풀어 봐요!' : '마법 한자를 골고루 다시 풀어 봐요!';
+  const rc = state.revCount || 0;
+  els.revCountBadge.hidden = rc <= 0;
+  els.revCountBadge.textContent = '복습 완료 ⭐ ' + rc + '번';
+  els.reviewDeckBanner.setAttribute('data-missed', String(miss.length));
+  els.reviewDeckBanner.setAttribute('aria-label', els.deckBannerTitle.textContent + ' · ' + els.deckBannerSub.textContent);
+}
+function renderDeckBar(){
+  if(!cur) return;
+  const isDeck = cur.kind === 'deck';
+  els.deckBar.hidden = !isDeck;
+  if(!isDeck) return;
+  Array.prototype.forEach.call(els.deckBar.querySelectorAll('.deck-dir-btn'), function(b){
+    const on = b.getAttribute('data-dir') === cur.dir;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function openDeck(){
+  if(cur) return;
+  const miss = missedCards();
+  let cards, title, sub;
+  if(miss.length){
+    cards = shuffle(miss.slice());
+    title = '헷갈린 한자 ' + cards.length + '자';
+    sub = '다시 한 번 꼭 풀어 봐요!';
+  } else {
+    cards = pickRandomReviewCards(5);
+    title = '랜덤 복습 ' + cards.length + '자';
+    sub = '마법 한자를 골고루 다시 풀어 봐요!';
+  }
+  if(!cards.length) return;
+  cur = { kind: 'deck', step: 'cards', dir: 'h2r', answer: prefAnswer(), ep: null, epIndex: 0, idx: 0, flipped: false, answered: false,
+          items: [], pos: 0, baseTotal: 0, roundCards: [], retryAdded: {}, missedRound: {}, firstTry: true, succeeded: false };
+  els.modal.classList.add('open', 'deck');
+  els.modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  els.mEp.textContent = '🔁 복습 덱';
+  els.mTitle.textContent = title;
+  els.mSub.textContent = sub;
+  els.stepVideo.classList.remove('active');
+  els.stepReview.classList.remove('active');
+  els.stepCards.classList.add('active');
+  clearFrame(els.vFrame); clearFrame(els.rFrame);
+  clearTimer(); stopSpeech(); stopRecognition(true);
+  els.deckBar.hidden = false;
+  els.cardNote.textContent = '🔁 복습 덱';
+  updateStepTabs();
+  startDeckRound(cards, {shuffle: false, dir: 'h2r'});
+}
+els.reviewDeckBanner.addEventListener('click', openDeck);
+els.deckBar.addEventListener('click', function(e){
+  const b = e.target.closest ? e.target.closest('.deck-dir-btn') : null;
+  if(!b || !cur || cur.kind !== 'deck') return;
+  const dir = b.getAttribute('data-dir');
+  if(cur.dir === dir) return;
+  stopRecognition(true); stopSpeech(); clearTimer();
+  startDeckRound(cur.roundCards, {shuffle: false, dir: dir});
+});
+
+/* ───── ③ review ───── */
+function enterReview(){
+  mountFrame(els.rFrame, cur.ep.id);
+  renderReview();
+}
+function renderReview(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  els.btnReviewDone.hidden = false;
+  els.reviewDoneBox.hidden = true;
+  if(r.r){
+    els.btnReviewDone.hidden = true;
+    renderReviewBox();
+  }
+}
+function renderReviewBox(){
+  const r = rec(cur.ep.id);
+  els.btnReviewDone.hidden = true;
+  els.reviewDoneBox.hidden = false;
+  if(isDone(cur.ep.id)){
+    els.bigStar.style.display = 'block';
+    els.reviewDoneText.textContent = '⭐ 별 스티커를 받았어요!';
+    els.reviewDoneSub.textContent = cur.ep.ko + ' 편을 모두 마쳤어요! 대단해요!';
+  } else if(!r.w || !r.c){
+    els.bigStar.style.display = 'none';
+    els.reviewDoneText.textContent = '✅ 복습 완료!';
+    els.reviewDoneSub.textContent = '영상 보기와 마법 카드를 마치면 별 스티커를 받아요.';
+  } else {
+    els.bigStar.style.display = 'block';
+    els.reviewDoneText.textContent = '⭐ 별 스티커를 받았어요!';
+    els.reviewDoneSub.textContent = cur.ep.ko + ' 편을 모두 마쳤어요! 대단해요!';
+  }
+  const last = cur.index === EPISODES.length - 1;
+  els.btnNextEp.textContent = last ? '첫 번째 편으로 돌아가기 →' : '다음 편 보러 가기 →';
+}
+els.btnReviewDone.addEventListener('click', function(){
+  if(!cur) return;
+  const r = rec(cur.ep.id);
+  const wasDone = isDone(cur.ep.id);
+  const hadR = !!r.r;
+  r.r = true;
+  const nowDone = isDone(cur.ep.id);
+  saveState();
+  updateAll();
+  renderReviewBox();
+  if(wasDone || hadR) return;
+  if(nowDone){
+    SFX.fanfare(); confetti(80);
+    els.bigStar.style.animation = 'none';
+    void els.bigStar.offsetWidth;
+    els.bigStar.style.animation = '';
+    els.bigStar.style.display = 'block';
+  } else {
+    SFX.stamp();
+    els.bigStar.style.display = 'none';
+  }
+});
+els.btnNextEp.addEventListener('click', function(){
+  if(!cur) return;
+  const next = (cur.index + 1) % EPISODES.length;
+  closeModal();
+  setTimeout(function(){ openEpisode(next); }, 60);
+});
+
+/* ───── global update ───── */
+function updateAll(){
+  updateHeader();
+  renderGrid();
+  updateStepTabs();
+  updateDeckBanner();
+}
+
+/* ───── init ───── */
+renderSlowBtn();
+updateAll();
+})();
+</script>
+</body>
+</html>
