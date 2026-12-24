@@ -360,7 +360,10 @@ button{font-family:inherit; color:inherit}
 .cards-view:not([data-answer="card"]) .flip{cursor:default}
 .cards-view:not([data-answer="card"]) .flip-tip{display:none}
 .cards-view:not([data-answer="card"]) .face{padding:10px 14px; gap:6px}
+.cards-view.q-mode .flip{height:clamp(300px, 34vh, 370px)}
 .cards-view[data-answer="tap"] .flip, .cards-view[data-answer="mic"] .flip{height:clamp(110px, 16vh, 210px)}
+.cards-view[data-answer="tap"] .timer, .cards-view[data-answer="mic"] .timer{display:none}
+.cards-view.answered .flip{height:clamp(276px, 36vh, 370px)}
 @media(max-width:600px){
   .flip{height:clamp(180px, 25vh, 300px)}
   .btn{min-height:54px}
@@ -378,6 +381,21 @@ button{font-family:inherit; color:inherit}
 .quiz-msg.ok, .mic-msg.ok{color:#178A5C; border-color:#7FDDBA; border-style:solid; background:#E6FAF1}
 .quiz-msg.bad, .mic-msg.bad{color:#C24A2B; border-color:#FFC2A8; border-style:solid; background:#FFF1EC}
 .quiz-opts{display:flex; flex-direction:column; gap:10px}
+.quiz-head{display:flex; gap:8px; align-items:stretch}
+.quiz-head .quiz-msg{flex:1 1 auto; min-width:0}
+.quiz-head .say-btn{min-height:48px; min-width:64px; border-radius:15px; font-size:24px; padding:0 10px}
+.opt-row{display:flex; gap:8px; align-items:stretch}
+.opt-row .opt{flex:1 1 auto; min-width:0}
+.say-btn{
+  min-width:60px; min-height:64px; border-radius:20px; border:3px solid #FFD98A; background:#FFF8E1; color:#7A4A00;
+  font-size:27px; line-height:1; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  cursor:pointer; box-shadow:0 4px 0 #F0CF87; padding:0 10px; flex:0 0 auto;
+  transition:transform .08s, box-shadow .08s, background .15s;
+}
+.say-btn:active{transform:translateY(2px); box-shadow:0 2px 0 #F0CF87}
+.say-btn.playing{background:linear-gradient(180deg,#FFE58F 0%, #FFC94D 100%); border-color:#E8A200; box-shadow:0 4px 0 #C88400}
+.say-btn .say-t{font-size:15.5px; font-weight:600; white-space:nowrap}
+.ans-say{min-height:46px; min-width:0; padding:0 14px; border-radius:14px; font-size:21px; margin-top:2px; align-self:center}
 .opt{
   width:100%; min-height:64px; border-radius:20px; border:3px solid #B9E0FF; background:#fff;
   font-size:clamp(20px,2.4vw,24px); line-height:1.18; padding:10px 14px; cursor:pointer; text-align:center;
@@ -385,13 +403,10 @@ button{font-family:inherit; color:inherit}
   box-shadow:0 4px 0 #D6ECFF; overflow-wrap:anywhere;
   transition:transform .08s, background .2s, border-color .2s;
 }
-.opt small{font-size:.72em; color:#6B7A89; display:block; line-height:1.2}
 .opt .opt-en{display:block}
 .opt:active{transform:translateY(2px); box-shadow:0 2px 0 #D6ECFF}
 .opt.ok{background:linear-gradient(180deg,#4BD8A3 0%, #2EB886 100%); border-color:#1E9E72; color:#fff; box-shadow:0 4px 0 #1A8861}
-.opt.ok small{color:#E3FFF5}
 .opt.bad{background:#FFF1EC; border-color:#FFB39A; color:#B8442A; opacity:.72}
-.opt.bad small{color:#C97B66}
 .opt:disabled{cursor:default}
 .opt.shake{animation:shakeX .42s ease}
 @keyframes shakeX{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}36%{transform:translateX(7px)}54%{transform:translateX(-5px)}72%{transform:translateX(3px)}}
@@ -544,6 +559,7 @@ button{font-family:inherit; color:inherit}
               <div class="ansWrap" id="ansWrap" hidden>
                 <span class="ansLabel">예시 답변</span>
                 <p class="ansText" id="ansText"></p>
+                <button class="say-btn ans-say" id="btnAnsSay" type="button">🔊<span class="say-t">예시 답변 듣기</span></button>
               </div>
             </div>
           </div>
@@ -556,7 +572,10 @@ button{font-family:inherit; color:inherit}
         </div>
 
         <div class="quiz" id="quizPanel" hidden>
-          <div class="quiz-msg" id="quizMsg" role="status" aria-live="polite">맞는 뜻을 골라 봐요!</div>
+          <div class="quiz-head">
+            <div class="quiz-msg" id="quizMsg" role="status" aria-live="polite">맞는 뜻을 골라 봐요!</div>
+            <button class="say-btn" id="btnQuizSay" type="button" aria-label="영어 문제 듣기">🔊<span class="say-t">듣기</span></button>
+          </div>
           <div class="quiz-opts" id="quizOpts"></div>
           <button class="cta mint next-card" type="button" id="btnQuizNext" hidden>다음 카드 →</button>
         </div>
@@ -1960,8 +1979,8 @@ const els = {
   modeChips:$('modeChips'), cardPlay:$('cardPlay'), cardDone:$('cardDone'),
   cardCount:$('cardCount'), timer:$('timer'), timerNum:$('timerNum'), timerFill:$('timerFill'),
   flip:$('flip'), flipTip:$('flipTip'), kickerFront:$('kickerFront'), frontWord:$('frontWord'), kickerBack:$('kickerBack'),
-  backMain:$('backMain'), backHint:$('backHint'), ansWrap:$('ansWrap'), ansText:$('ansText'),
-  answerSwitch:$('answerSwitch'), quizPanel:$('quizPanel'), quizMsg:$('quizMsg'), quizOpts:$('quizOpts'), btnQuizNext:$('btnQuizNext'),
+  backMain:$('backMain'), backHint:$('backHint'), ansWrap:$('ansWrap'), ansText:$('ansText'), btnAnsSay:$('btnAnsSay'),
+  answerSwitch:$('answerSwitch'), quizPanel:$('quizPanel'), quizMsg:$('quizMsg'), btnQuizSay:$('btnQuizSay'), quizOpts:$('quizOpts'), btnQuizNext:$('btnQuizNext'),
   micPanel:$('micPanel'), btnMic:$('btnMic'), micBtnText:$('micBtnText'), micBubble:$('micBubble'), micHeard:$('micHeard'),
   micMsg:$('micMsg'), micFallback:$('micFallback'), btnMicNext:$('btnMicNext'),
   btnListen:$('btnListen'), btnReveal:$('btnReveal'), btnGot:$('btnGot'), btnAgain:$('btnAgain'),
@@ -2006,20 +2025,43 @@ const SFX = {
   fanfare(){ [523, 659, 784, 1047, 1319].forEach((f,i)=>tone(f, i*.11, .3, 'triangle', .11)); tone(1568, .6, .5, 'triangle', .09); }
 };
 
-/* ───── speech (en-US) with iOS-safe guard ───── */
-const speechOK = ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance !== 'undefined');
-let voices = [];
-function loadVoices(){ try{ voices = speechOK ? (window.speechSynthesis.getVoices() || []) : []; }catch(e){ voices = []; } }
-if(speechOK){
-  loadVoices();
-  try{ window.speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
+/* ───── audio map: neural MP3 (edge-tts en-GB-SoniaNeural) for every English word · sentence · question · answer ───── */
+const AUDIO_HASH = {"Dino Egg Hunt":"25b90f43429c","dinosaur":"dd28db90cbdc","egg":"4fa6024f1249","hunt":"8c72b58e547c","Look! I found a dino egg!":"349b3e893b45","This egg is big and green.":"fb0892e59a00","What is inside the egg?":"a96c8fa58044","Maybe a baby dinosaur!":"e24b79cf6296","Whose egg is it?":"60728d0fe28c","It's a dinosaur's egg!":"b783989ab2d1","Puddle Twins":"fef05ce6089a","puddle":"bce302f015d5","rain":"fbec17cb2fcb","boots":"bb6edd252117","It's raining today.":"12564c3a9307","We splash in the puddles!":"7093021c91f5","What do you wear in the rain?":"9c00be3b25cc","I wear rain boots!":"adc3872e1320","Do you like rainy days?":"b63e374ceccc","Yes, I like puddles!":"1b64d14a2e20","Pancake Pals":"8ddc05eb1d08","pancake":"66b03f0b078b","flip":"40f924d802a7","plate":"9012c45d7bd5","Let's make pancakes!":"b300582d3341","My pancake is very big.":"ede98e41e2a2","What do you put on a pancake?":"f8527b978d9e","I put honey on my pancake!":"b5c8f47fd56e","Can you flip a pancake?":"e7fee31b5faf","Yes, I can! Up and flip!":"d57896a56ce1","Snow Thanks":"c9717841280e","snow":"b94e9f3d7e00","snowman":"d1be1d05fa01","cold":"424fa43965bd","It's snowing outside!":"b12e982fa13c","Thank you, snow!":"5b38a5129ce6","What can you make with snow?":"ade01d43cfbb","I can make a snowman!":"8c7473a36651","How is the weather?":"0171e8d98bf1","It's cold and snowy!":"f71f9995d313","Bob Balloon":"2636be09ee1b","balloon":"326de722b35a","blow":"a6ffe720c9ca","float":"685e80366130","Hold the balloon tight!":"abaf81db2052","Oh no! The balloon is flying away!":"d55f6e9fe31d","What color is your balloon?":"b3cdd4c3b7bf","My balloon is blue!":"653fa6970c62","What goes up in the sky?":"92d61171d66e","A balloon goes up!":"0f87ee843313","Star Search":"b551da78c1ae","star":"4e3e01b9af84","sky":"5737ef08a3ec","bright":"0570b92fa1d6","I see a shiny star.":"1180f815142a","Can you find the star?":"deeaf7fbf693","Where are the stars?":"95b19d5b30c9","They are in the night sky!":"e02e9848ddfe","What shines in the sky at night?":"c162bf1eba89","The stars shine!":"9f900335a0c0","Silly Hats":"7521f8f3908d","hat":"10e5866050d2","silly":"e891b554dd52","wear":"a19e31d69f08","Ha ha! Look at my silly hat!":"a97facf99220","Whose hat is this?":"438858f92e99","What do you wear on your head?":"33782d99b9b8","I wear a hat on my head!":"360b2b25234b","Do you like silly hats?":"1b498e51dd70","Yes, silly hats are funny!":"6c27121752ed","Bug Hotel":"420469629205","bug":"6885858486f3","ladybug":"e6d9f1c2e223","ant":"64bd05d89142","Let's build a bug hotel!":"c7de552776bb","The bugs live in the hotel.":"0adc52de3a71","Where do bugs live?":"ecfce3b130b4","They live in a bug hotel!":"f91b29518740","How many legs does an ant have?":"2ac6c4c70796","An ant has six legs!":"a939c6ddd03b","Roller Skates":"7794ea0e70e5","skate":"71701bcaa4d7","roll":"7f7889bab81b","fast":"0afde56699db","Put on your roller skates.":"38a99dd34628","I can roll really fast!":"0839b44d3f19","What do roller skates have?":"76f304afc729","They have wheels!":"4a6804b4130d","Is it easy to roller skate?":"fa08c77306d4","Not at first. But I can practice!":"eb61d06053d0","The Winter Show":"6bcb0d9155d5","winter":"1ef41af4175f","show":"9fb29051f221","stage":"ac5d84bfae72","The winter show is today!":"eb601fe39032","Welcome to our show!":"fa9f721fea64","What season is it?":"f5a0d08afb25","It's winter!":"7fcc87ac059d","Who is on the stage?":"d4cbfa2431b2","Pip and Posy are on the stage!":"2ba483830b8a","Save the Worms":"b641f666ea0d","worm":"d3bd1eb71f1f","save":"13a4a11319d3","wet":"c8e275e6d188","Oh no! The worms are in the rain!":"69bdda770413","Let's save them together!":"8380d437851b","Where do worms live?":"c3e0f676fff6","They live in the soil!":"8e1d09c504c8","What is long and wiggly?":"8414620603ad","A worm is long and wiggly!":"28f7795efa33","Swapsies":"b365424879ec","swap":"ade3217578be","share":"aab90dfe8c6f","mine":"8034c43d15bb","Can I swap this for that?":"c941f8030010","Sharing is more fun!":"4c534a7a3a6f","Do you share your toys?":"d7d716fe8bca","Yes, I share with my friends!":"10fa970a42d0","What does 'swap' mean?":"9dff27c86020","Swap means trade!":"061792c3d02d","The Present":"0beb726cae79","present":"50644481c7cd","box":"c7d8a6d722a1","ribbon":"26b2cc3c943c","I have a present for you!":"2f25670942c0","Thank you so much!":"093766b9f406","What is in the box?":"fa61f2d7b017","Maybe a toy car!":"9cf995a5394b","What do you say when you get a gift?":"85aa12455c27","Thank you!":"184eb63a906e","Fishy Birthday":"06231aa2b647","birthday":"d98f2c581b10","cake":"5ddc2ae17d5b","candle":"7aa020f7ef6a","Happy birthday to you!":"494099b6451e","Let's make a wish!":"c9cb11eeae09","How old are you?":"c0dcba11d4cf","I am seven years old!":"5529ba2f9c10","What do we blow out on a birthday?":"c509cbd86a31","We blow out the candles!":"abfefc6908d8","Mega Den":"b78ce7e159dc","den":"0e1ddfe761f4","blanket":"607919897b07","build":"80754af91bfb","This is our secret den!":"eb518769b179","Put the blanket over the chairs.":"2b1cfab8dc57","What can you use to make a den?":"e0b6174117ad","Chairs and blankets!":"0e12df523e3d","Who is in the den?":"8226e92b7f51","Pip and Posy are in the den!":"bf57970cbac9","Robo Posy":"115c025eab84","robot":"b232ae125d1a","beep":"38d8fe5c3796","machine":"7817c52b2560","Robo Posy is ready!":"e5790a3cf6b9","Beep, beep! I am a robot.":"709a483fe161","What does a robot say?":"42236e7805aa","Beep, beep!":"a7698c158cee","What can a robot do?":"b49858496458","A robot can walk and talk!":"e7a7769d0835","Midnight Snack":"57d1425e8b3d","snack":"1ba61a115400","midnight":"62b487bc8482","hungry":"eff2146bfbc0","I'm hungry in the night.":"798afead82bb","Let's find a snack!":"041df8dff3df","What do you eat when you are hungry?":"f1a36cbd5b38","I eat an apple!":"f011c3705708","What do we call a snack you eat at night?":"22c2d6c41b03","A midnight snack!":"45aefe24fbb2","Mystery Artist!":"e9c5f0a3032c","paint":"039f7bd6bc6c","brush":"0f4451057240","picture":"0e66b49d04a4","Who painted this picture?":"4f992e2809cf","It's a mystery!":"0745c7af9c96","What colors do you like?":"53f63492309a","I like red and blue!":"cc4aaa824a77","What do you need to paint?":"6186d6bd498e","I need paint and a brush!":"a0e5c56060ad","Witches Potion":"a511b4696dc1","potion":"54f74e2d14d6","witch":"f2902b9eaa13","magic":"b40981aab759","Stir, stir the potion!":"dfb43b986c8a","What is in the pot?":"f1a7c23ef8cc","What color is your potion?":"209e5123f190","It's green and purple!":"e36f01a3d1bf","What do you say when you do magic?":"0bd50103007c","Abracadabra!":"854ad3d1f871","Croc Attack":"f507d793e40c","crocodile":"c1673dcace52","teeth":"a81fecb038e8","brave":"9fc1aa648fa1","Watch out! It's a crocodile!":"73755148adb0","Don't be scared. Let's be brave!":"f612a5d985d2","Where do crocodiles live?":"cbefaa85c3fe","They live near the river!":"5d607363fda1","What does a crocodile have?":"aa518fa7cb39","It has big teeth!":"b75b70aa3ed7","Picture Perfect":"53cbae42c70b","photo":"eeb35d331bdd","camera":"251e382f7635","smile":"26f580ae0efc","Say cheese! Take a picture!":"6e583970499b","It's picture perfect!":"59e837f66f36","What do you say for a photo?":"b9bd627caac4","Say cheese!":"0c75738d9436","What do you take a photo with?":"2e49cac5f32d","With a camera!":"d2705766886c","Dragon Tale":"36f12e1707b3","dragon":"af8978b1797b","story":"d01593a7b391","roar":"e06234898203","Once upon a time, there was a dragon.":"bc90fe0c34e0","The dragon is my friend.":"4afd7b9d01bb","What is your favorite story?":"ddb1dcd17444","My favorite story is about a dragon!":"5adbc36c0de9","What sound does a dragon make?":"8921129708f8","Roar!":"31afae9d4a7f","The Lost Frog":"1fbd3bba1dcc","frog":"b3e0f62fa104","lost":"2010281d5053","find":"ded8dae5786f","Where is my frog?":"8d30a85212da","Don't worry. We can find it.":"47158802f7b9","What does a frog do?":"8909ebe24235","It hops and jumps!":"d2aa29dd5e1b","Where might the frog be?":"5ff32a75630c","Maybe in the pond!":"eb4930506564","Boat Buddies!":"0dcd52f2fedc","boat":"2a50ddf9299c","sail":"df8c165555a5","water":"6d5a45920a15","Let's sail on the water!":"e01deec32014","Row, row, row your boat!":"4a9cd024127f","What floats on the water?":"1b1e2c8e016c","A boat floats on the water!":"e872015f3574","Who is in the boat?":"3eb6b39d342d","Pip and Posy are in the boat!":"d4887bc33650"};
+/* ───── speech: natural neural MP3 first, speechSynthesis fallback (Android WebView-safe) ───── */
+function audioUrlFor(text){
+  if(!text) return '';
+  const h = AUDIO_HASH[String(text).trim()];
+  return h ? ('audio/' + h + '.mp3') : '';
 }
+function canSynth(){
+  try{
+    return (typeof window.speechSynthesis !== 'undefined') && (typeof window.SpeechSynthesisUtterance !== 'undefined');
+  }catch(e){ return false; }
+}
+let voices = [];
+let voicesHooked = false;
+function loadVoices(){
+  try{ voices = (canSynth() && typeof window.speechSynthesis.getVoices === 'function') ? (window.speechSynthesis.getVoices() || []) : []; }
+  catch(e){ voices = []; }
+}
+function hookVoices(){
+  if(voicesHooked || !canSynth()) return;
+  voicesHooked = true;
+  try{
+    if(typeof window.speechSynthesis.addEventListener === 'function'){
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    }
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }catch(e){}
+}
+loadVoices();
+hookVoices();
 function pickVoice(){
   if(!voices.length) loadVoices();
   if(!voices.length) return null;
   const en = voices.filter(v => /^en/i.test(v.lang || ''));
   const list = en.length ? en : voices;
-  const prefers = [/Samantha/i, /Google US English/i, /Microsoft (Aria|Jenny|Guy|Ana)/i, /Ava/i, /Allison/i, /en[-_]US/i];
+  const prefers = [/Google US English/i, /Google UK English Female/i, /Samantha/i, /Microsoft (Aria|Jenny|Guy|Ana)/i, /Ava/i, /Allison/i, /en[-_]US/i, /en[-_]GB/i];
   for(const re of prefers){ const v = list.find(v => re.test(v.name || '') || re.test(v.lang || '')); if(v) return v; }
   return list[0] || null;
 }
@@ -2031,26 +2073,109 @@ function makeUtterance(text, rate){
   const v = pickVoice(); if(v) u.voice = v;
   return u;
 }
-function speakQueued(list){
-  if(!speechOK) return;
+
+let playToken = 0, curAudio = null, synthTimer = null, synthToken = 0, activeSayBtn = null;
+const audioPreload = {};
+function setSpeaking(btn){
+  if(activeSayBtn && activeSayBtn !== btn){ try{ activeSayBtn.classList.remove('playing'); }catch(e){} }
+  activeSayBtn = btn || null;
+  if(activeSayBtn){ try{ activeSayBtn.classList.add('playing'); }catch(e){} }
+}
+function preloadAudio(texts){
   try{
-    window.speechSynthesis.cancel();
-    list.forEach(function(it){
-      if(!it || !it.text) return;
-      window.speechSynthesis.speak(makeUtterance(it.text, it.rate));
+    (texts || []).forEach(function(t){
+      const url = audioUrlFor(t);
+      if(!url || audioPreload[url]) return;
+      const a = new Audio();
+      a.preload = 'auto';
+      a.src = url;
+      audioPreload[url] = a;
     });
+    const keys = Object.keys(audioPreload);
+    if(keys.length > 60){ for(let i = 0; i < keys.length - 40; i++) delete audioPreload[keys[i]]; }
   }catch(e){}
 }
-function speak(text, rate){
-  if(!speechOK || !text) return;
-  speakQueued([{text: text, rate: (typeof rate === 'number') ? rate : speakRate()}]);
+function stopAudioFile(){
+  if(curAudio){
+    try{ curAudio.onended = null; curAudio.onerror = null; curAudio.pause(); }catch(e){}
+    curAudio = null;
+  }
 }
-function speakTwice(text){
-  if(!speechOK || !text) return;
+function stopSynth(){
+  synthToken++;
+  if(synthTimer){ clearTimeout(synthTimer); synthTimer = null; }
+  try{ if(canSynth()) window.speechSynthesis.cancel(); }catch(e){}
+}
+function stopSpeech(){ playToken++; stopAudioFile(); stopSynth(); setSpeaking(null); }
+function synthQueue(items, tok){
+  if(!canSynth() || !items.length) return;
+  loadVoices(); hookVoices();
+  const st = ++synthToken;
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  if(synthTimer){ clearTimeout(synthTimer); synthTimer = null; }
+  synthTimer = setTimeout(function(){
+    synthTimer = null;
+    if(st !== synthToken || tok !== playToken || !canSynth()) return;
+    try{
+      items.forEach(function(it){
+        window.speechSynthesis.speak(makeUtterance(it.text, (typeof it.rate === 'number') ? it.rate : speakRate()));
+      });
+    }catch(e){}
+  }, 90);
+}
+function speakQueued(list, btn){
+  const items = (list || []).filter(function(it){ return it && it.text; }).slice(0, 4);
+  if(!items.length) return;
+  playToken++; stopAudioFile(); stopSynth();
+  const tok = playToken;
+  setSpeaking(btn || null);
+  let i = 0;
+  function next(){
+    if(tok !== playToken) return;
+    if(i >= items.length){ setSpeaking(null); return; }
+    const it = items[i];
+    const url = audioUrlFor(it.text);
+    if(!url){ synthQueue(items.slice(i), tok); setSpeaking(null); return; }
+    let a;
+    try{ a = new Audio(url); }
+    catch(e){ synthQueue(items.slice(i), tok); setSpeaking(null); return; }
+    curAudio = a;
+    let finished = false;
+    function done(ok){
+      if(finished) return; finished = true;
+      if(curAudio === a) curAudio = null;
+      if(tok !== playToken) return;
+      if(!ok){ synthQueue(items.slice(i), tok); setSpeaking(null); return; }
+      i++;
+      next();
+    }
+    a.onended = function(){ done(true); };
+    a.onerror = function(){ done(false); };
+    try{
+      const rate = (typeof it.rate === 'number') ? it.rate : speakRate();
+      a.playbackRate = Math.max(0.6, Math.min(1.6, rate / 0.95));
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    }catch(e){}
+    try{
+      const p = a.play();
+      if(p && typeof p.then === 'function'){
+        p.then(function(){ if(tok !== playToken){ try{ a.pause(); }catch(e){} } })
+         .catch(function(){ done(false); });
+      }
+    }catch(e){ done(false); }
+  }
+  next();
+}
+function speak(text, rate, btn){
+  if(!text) return;
+  speakQueued([{text: text, rate: (typeof rate === 'number') ? rate : speakRate()}], btn);
+}
+function speakTwice(text, btn){
+  if(!text) return;
   const r = speakRate();
-  speakQueued([{text: text, rate: r}, {text: text, rate: r}]);
+  speakQueued([{text: text, rate: r}, {text: text, rate: r}], btn);
 }
-function stopSpeech(){ try{ if(speechOK) window.speechSynthesis.cancel(); }catch(e){} }
 
 /* ───── confetti ───── */
 const CONF_COLORS = ['#FF7A59','#FFC94D','#2EB886','#63B9F5','#FF8FB1','#9C7BF0'];
@@ -2377,8 +2502,9 @@ function renderControls(){
   const it = curItem();
   const classic = cur.answer === 'card';
   const back = classic && cur.flipped;
+  const ko2en = cur.dir === 'ko2en' && it && it.mode !== 'questions';
   const trackable = !!it && it.mode !== 'questions';
-  els.btnListen.hidden = back;
+  els.btnListen.hidden = (cur.answer === 'tap') || (back && !ko2en);
   els.btnReveal.hidden = !classic || back;
   els.btnGot.hidden = !back;
   els.btnAgain.hidden = !back;
@@ -2458,6 +2584,8 @@ function showCard(){
   cur.answered = false;
   const ko2en = cur.dir === 'ko2en' && it.mode !== 'questions';
   els.flip.classList.remove('flipped');
+  els.cardPlay.classList.remove('answered');
+  els.cardPlay.classList.toggle('q-mode', it.mode === 'questions');
   els.kickerFront.textContent = ko2en ? '뜻' : meta.label;
   els.frontWord.textContent = ko2en ? card.ko : card.en;
   els.frontWord.className = 'word ' + sizeClass(ko2en ? card.ko : card.en);
@@ -2467,6 +2595,7 @@ function showCard(){
   if(it.mode === 'questions'){
     els.backHint.hidden = true; els.backHint.textContent = '';
     els.ansWrap.hidden = false; els.ansText.textContent = card.answer || '';
+    els.btnAnsSay.hidden = !splitAnswer(card.answer || '').en;
   } else {
     els.backHint.hidden = false; els.backHint.textContent = card.hint || '';
     els.ansWrap.hidden = true; els.ansText.textContent = '';
@@ -2487,6 +2616,7 @@ function showCard(){
     startTimer();
   }
   renderControls();
+  preloadAudio([card.en, splitAnswer(card.answer || '').en]);
   if(!ko2en) speak(card.en);
 }
 
@@ -2528,6 +2658,7 @@ function markAnswered(){
   cur.answered = true;
   cur.flipped = true;
   els.flip.classList.add('flipped');
+  els.cardPlay.classList.add('answered');
   els.timerNum.textContent = '✅';
   els.timerFill.style.width = '100%';
   els.timerFill.classList.add('done');
@@ -2537,6 +2668,10 @@ function markAnswered(){
 }
 
 /* ── 👆 눌러서 맞추기 (3지선다) ── */
+function sayBtnHtml(text, label){
+  return '<button class="say-btn opt-say" type="button" data-say="' + escapeAttr(text) + '" aria-label="' +
+    escapeAttr(label || ('영어로 듣기: ' + text)) + '">🔊</button>';
+}
 function renderQuiz(){
   const card = currentCard();
   const it = curItem(); if(!card || !it) return;
@@ -2544,26 +2679,34 @@ function renderQuiz(){
   els.quizMsg.className = 'quiz-msg';
   els.quizMsg.textContent = it.mode === 'questions' ? '맞는 대답을 골라 봐요!'
     : ko2en ? '맞는 영어를 골라 봐요!' : '맞는 뜻을 골라 봐요!';
+  els.btnQuizSay.hidden = ko2en;   // 한→영은 문제가 한글이라 정답 노출 방지를 위해 영어 문제 듣기 버튼을 숨겨요
   els.btnQuizNext.hidden = true;
   if(it.mode === 'questions'){
     const opts = buildAnswerChoices(it.epIndex, it.idx);
     els.quizOpts.innerHTML = opts.map(function(o, i){
-      return '<button class="opt" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' +
-        '<span class="opt-en">' + escapeHtml(o.en) + '</span>' +
-        (o.ko ? '<small>' + escapeHtml(o.ko) + '</small>' : '') + '</button>';
+      const lg = o.en.length > 20 ? ' long' : '';
+      return '<div class="opt-row">' +
+        '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' +
+          '<span class="opt-en">' + escapeHtml(o.en) + '</span>' +
+        '</button>' + sayBtnHtml(o.en) + '</div>';
     }).join('');
+    preloadAudio([card.en].concat(opts.map(function(o){ return o.en; })));
   } else if(ko2en){
     const opts = buildEnglishChoices(card, it.mode);
     els.quizOpts.innerHTML = opts.map(function(o, i){
       const lg = o.text.length > 22 ? ' long' : '';
-      return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
+      return '<div class="opt-row">' +
+        '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>' +
+        sayBtnHtml(o.text) + '</div>';
     }).join('');
+    preloadAudio(opts.map(function(o){ return o.text; }));
   } else {
     const opts = buildMeaningChoices(card, it.mode);
     els.quizOpts.innerHTML = opts.map(function(o, i){
       const lg = o.text.length > 22 ? ' long' : '';
       return '<button class="opt' + lg + '" type="button" data-i="' + i + '" data-ok="' + (o.ok ? '1' : '0') + '">' + escapeHtml(o.text) + '</button>';
     }).join('');
+    preloadAudio([card.en]);
   }
 }
 
@@ -2625,7 +2768,16 @@ function cardSuccess(){
 }
 
 els.quizOpts.addEventListener('click', function(e){
-  if(!cur || cur.answer !== 'tap' || cur.answered) return;
+  if(!cur) return;
+  const say = e.target.closest ? e.target.closest('.opt-say') : null;
+  if(say){
+    e.stopPropagation();
+    const txt = say.getAttribute('data-say');
+    stopRecognition(true);
+    speak(txt, undefined, say);
+    return;
+  }
+  if(cur.answer !== 'tap' || cur.answered) return;
   const b = e.target.closest ? e.target.closest('.opt') : null;
   if(!b || b.disabled) return;
   if(b.getAttribute('data-ok') === '1'){
@@ -2858,7 +3010,22 @@ els.answerSwitch.addEventListener('click', function(e){
 els.flip.addEventListener('click', function(){ if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); });
 els.flip.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(cur && cur.answer === 'card' && !cur.flipped) flipCard(); } });
 els.btnReveal.addEventListener('click', function(){ if(cur && cur.answer === 'card') flipCard(); });
-els.btnListen.addEventListener('click', function(){ if(cur){ stopRecognition(true); speak(currentCard().en); } });
+els.btnListen.addEventListener('click', function(){ if(cur){ const card = currentCard(); if(!card) return; stopRecognition(true); speak(card.en, undefined, els.btnListen); } });
+els.btnQuizSay.addEventListener('click', function(){
+  if(!cur) return;
+  const card = currentCard(); if(!card) return;
+  stopRecognition(true);
+  speak(card.en, undefined, els.btnQuizSay);
+});
+els.btnAnsSay.addEventListener('click', function(e){
+  if(!cur) return;
+  e.stopPropagation();
+  const card = currentCard(); if(!card) return;
+  const en = splitAnswer(card.answer || '').en;
+  if(!en) return;
+  stopRecognition(true);
+  speak(en, undefined, els.btnAnsSay);
+});
 
 /* ── 🐢 천천히 토글 · 🔁 2번 연속 듣기 ── */
 function renderSlowBtn(){
@@ -2872,12 +3039,13 @@ els.btnSlow.addEventListener('click', function(){
   state.slow = !!slowMode; saveState();
   renderSlowBtn();
   stopRecognition(true);
-  if(slowMode) speak(currentCard().en, 0.72);
+  if(slowMode){ const card = currentCard(); if(card) speak(card.en, 0.72); }
 });
 els.btnTwice.addEventListener('click', function(){
   if(!cur) return;
   stopRecognition(true);
-  speakTwice(currentCard().en);
+  const card = currentCard(); if(!card) return;
+  speakTwice(card.en, els.btnTwice);
 });
 
 els.btnGot.addEventListener('click', function(){
