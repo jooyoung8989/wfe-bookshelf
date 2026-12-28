@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e6">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<link rel="icon" href="data:,">
+<title>그림으로 개념 잡는 초등수학 1-2 영상 보드 · 해율이</title>
+<style>
+  :root{color-scheme:light only}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 400px at 20% -10%, #fff3d6 0%, rgba(255,243,214,0) 70%),
+      radial-gradient(900px 400px at 90% 0%, #e8f3ff 0%, rgba(232,243,255,0) 70%),
+      #fffaf0;
+    color:#22201d;
+    -webkit-text-size-adjust:100%;
+    touch-action:manipulation;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:30;
+    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+    background:rgba(255,250,240,.95);
+    backdrop-filter:saturate(150%) blur(10px);
+    -webkit-backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid #f0e3cc;
+  }
+  .hrow{display:flex;align-items:center;gap:10px;max-width:1400px;margin:0 auto}
+  h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:900}
+  h1 span{font-size:13px;font-weight:700;color:#8a7f6c;display:block;margin-top:3px;letter-spacing:0}
+  .nextup{
+    margin-left:auto;flex:0 0 auto;
+    border:0;border-radius:999px;background:#22201d;color:#fff;
+    font-size:16px;font-weight:900;padding:11px 16px;min-height:48px;
+    box-shadow:0 6px 14px rgba(0,0,0,.16);cursor:pointer;white-space:nowrap;
+  }
+  .nextup:active{transform:scale(.97)}
+  .semtabs{display:flex;gap:8px;max-width:1400px;margin:8px auto 0}
+  .semtab{
+    flex:1;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:16px;min-height:54px;font-size:19px;font-weight:900;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .semtab small{font-size:14px;font-weight:800;opacity:.72}
+  .semtab.on{color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.14)}
+  .semtab.on small{opacity:.92}
+  .semtab[data-sem="1-2"].on{background:#7c3aed}
+  .progwrap{display:flex;align-items:center;gap:10px;max-width:1400px;margin:8px auto 0}
+  .pbar{flex:1;height:12px;border-radius:999px;background:#efe4cf;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#e8402f,#f5821f,#f0b400,#2fae46,#2f7de1);
+    transition:width .35s ease}
+  #ptext{font-size:14px;font-weight:800;color:#6d6353;white-space:nowrap}
+
+  /* ---------- quick page jump ---------- */
+  #quick{max-width:1400px;margin:10px auto 0;padding:0 14px}
+  .qcard{background:#fff;border:1px solid #f1e7d5;border-radius:18px;padding:12px 12px 8px;
+    box-shadow:0 4px 16px rgba(94,75,42,.08)}
+  .qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .qtop h2{font-size:17px;margin:0;font-weight:900;color:#5c5346;letter-spacing:-.01em}
+  .qform{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .qform input{width:108px;font-size:17px;font-weight:800;padding:8px 10px;border-radius:12px;
+    border:2px solid #e7dccb;min-height:46px;text-align:center;color:#22201d;background:#fffaf0}
+  .qform input:focus{outline:2px solid #f5821f;outline-offset:1px}
+  .qform button{border:0;border-radius:12px;background:#22201d;color:#fff;font-size:15px;font-weight:900;
+    min-height:46px;padding:0 14px;cursor:pointer;white-space:nowrap}
+  .qmsg{margin:4px 2px 0;font-size:14px;font-weight:800;color:#a4530f}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#5c5346;
+    border-radius:999px;padding:9px 14px;font-size:16px;font-weight:900;min-height:46px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .chip.done{border-color:#bfe6c8;background:#e7f7ea;color:#1f7a3a}
+  .chip:active{transform:scale(.97)}
+  .unav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .unav::-webkit-scrollbar{display:none}
+  .uchip{
+    flex:0 0 auto;border:2px solid #e7dccb;background:#fff;color:#3f3a33;
+    border-radius:999px;padding:8px 14px;font-size:15px;font-weight:900;min-height:44px;
+    cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;
+  }
+  .udot{width:12px;height:12px;border-radius:50%;background:var(--c,#888);flex:0 0 auto}
+
+  /* ---------- unit sections ---------- */
+  main{max-width:1400px;margin:6px auto 0;padding:0 14px}
+  .unit{margin-top:20px;scroll-margin-top:215px}
+  .uhead{display:flex;align-items:center;gap:10px;padding:0 2px 7px}
+  .unum{font-size:14px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .uhead h2{font-size:21px;font-weight:900;margin:0;letter-spacing:-.02em;line-height:1.2}
+  .ucount{margin-left:auto;font-size:14px;font-weight:800;color:#6d6353;white-space:nowrap}
+  .ubar{height:8px;border-radius:999px;background:#efe4cf;overflow:hidden;margin:0 2px 10px}
+  .ubar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width .3s}
+  .cards{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .card{
+    flex:0 0 auto;width:clamp(232px, 72vw, 270px);
+    background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 4px 16px rgba(94,75,42,.10);
+    border:1px solid #f1e7d5;
+    display:flex;flex-direction:column;scroll-snap-align:start;
+  }
+  .card.watched{background:#fbfaf6}
+  .thumb{
+    position:relative;display:block;width:100%;padding:0;border:0;background:#111;
+    aspect-ratio:16/9;overflow:hidden;cursor:pointer;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .card.watched .thumb img{opacity:.62}
+  .pg{
+    position:absolute;left:10px;top:10px;z-index:2;
+    font-size:19px;font-weight:900;color:#fff;padding:6px 13px;border-radius:999px;
+    background:var(--c,#666);letter-spacing:-.01em;box-shadow:0 2px 6px rgba(0,0,0,.28);
+  }
+  .stamp{
+    position:absolute;right:9px;bottom:9px;z-index:2;display:none;
+    transform:rotate(-7deg);border:3px solid #22a447;color:#1f7a3a;background:rgba(255,255,255,.94);
+    font-size:15px;font-weight:900;padding:3px 9px;border-radius:10px;letter-spacing:-.01em;
+  }
+  .card.watched .stamp{display:block}
+  .body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .sec{font-size:18px;font-weight:900;line-height:1.25;letter-spacing:-.02em}
+  .part{font-size:15px;font-weight:700;color:#6d6353;line-height:1.3}
+  .acts{display:flex;gap:8px;margin-top:auto;padding-top:9px}
+  .acts button{
+    border:0;border-radius:14px;font-size:17px;font-weight:900;min-height:52px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .acts .play{flex:1.3;background:#22201d;color:#fff}
+  .acts .done{flex:1;background:#f3ece0;color:#5c5346;border:2px solid #e7dccb}
+  .card.watched .acts .done{background:#e7f7ea;color:#1f7a3a;border-color:#bfe6c8}
+  .acts button:active{transform:scale(.98)}
+
+  footer{max-width:1400px;margin:26px auto 0;padding:0 18px;
+    font-size:12.5px;line-height:1.7;color:#9a9081;font-weight:600}
+  footer b{color:#7a7163}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(20,16,10,.82);
+    display:flex;align-items:center;justify-content:center;padding:10px;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .sheet{width:100%;max-width:1000px;max-height:100%;display:flex;flex-direction:column;
+    background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .mhead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fffaf0;
+    border-bottom:1px solid #f0e3cc}
+  .mtitle{font-size:16px;font-weight:900;line-height:1.3;letter-spacing:-.02em;flex:1;min-width:0}
+  .mtitle small{display:block;font-size:13px;font-weight:800;color:#9a9081;margin-top:2px}
+  .mclose{border:0;background:#efe4cf;color:#3a332a;width:46px;height:46px;border-radius:12px;
+    font-size:20px;font-weight:900;cursor:pointer;flex:0 0 auto}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .mfoot{display:flex;gap:8px;padding:10px 12px 6px;background:#fff}
+  .mfoot button{border:0;border-radius:12px;font-size:15px;font-weight:900;min-height:52px;
+    cursor:pointer;flex:1}
+  .mnav{background:#f3ece0;color:#4a443b;border:2px solid #e7dccb !important;flex:.85 !important}
+  .mdone{background:#22201d;color:#fff;flex:1.5 !important}
+  .mnote{font-size:14px;font-weight:800;color:#a4530f;padding:6px 14px 0;background:#fff}
+  .yt{display:block;text-align:center;font-size:12.5px;font-weight:800;color:#8b8377;
+    padding:6px 12px 12px;text-decoration:none;background:#fff}
+  body.lock{overflow:hidden}
+
+  @media (max-height:620px){
+    .sheet{max-width:min(94vw, calc((100vh - 190px) * 16 / 9))}
+    .mhead{padding:6px 10px}
+    .mtitle{font-size:14px}
+    .mclose{width:40px;height:40px;font-size:17px}
+    .mfoot{padding:6px 10px 4px}
+    .mfoot button{min-height:44px;font-size:14px}
+    .yt{padding:4px 10px 8px;font-size:11.5px}
+  }
+  @media(max-width:480px){
+    h1 span{display:none}
+  }
+  @media (max-width:430px){
+    h1{font-size:17px}
+    .nextup{font-size:14px;padding:9px 12px;min-height:44px}
+    .semtab{font-size:17px;min-height:50px}
+    .uhead h2{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <h1>📘 그림으로 개념 잡는 초등수학<span>1-2 교재 영상 · 페이지를 누르면 여기서 바로 재생!</span></h1>
+    <button id="nextUp" class="nextup">이어서 보기 ▶</button>
+  </div>
+  <nav class="semtabs" id="semtabs" role="tablist" aria-label="학기 선택">
+    <button class="semtab" data-sem="1-2" role="tab">1-2학기 <small>0/0</small></button>
+  </nav>
+  <div class="progwrap">
+    <div class="pbar"><i id="pfill"></i></div>
+    <span id="ptext">봤어요 0 / 0</span>
+  </div>
+</header>
+
+<section id="quick">
+  <div class="qcard">
+    <div class="qtop">
+      <h2>📄 쪽수 빠른 점프</h2>
+      <form class="qform" id="pform" autocomplete="off">
+        <input id="pnum" type="number" inputmode="numeric" min="1" max="185" placeholder="쪽수" aria-label="쪽수 입력">
+        <button type="submit" id="pgo">이 쪽 영상 찾기</button>
+      </form>
+    </div>
+    <div class="qmsg" id="qmsg" hidden></div>
+    <div class="chips" id="pgchips"></div>
+    <nav class="unav" id="unav" aria-label="단원 이동"></nav>
+  </div>
+</section>
+
+<main>
+  <div id="sections"></div>
+</main>
+
+<footer>
+  <b>키출판사 〈그림으로 개념 잡는 초등수학 1-2〉</b> 무료 강의(매스버스 · 129강)를 교재 쪽수대로 모았어요. 카드를 누르면 유튜브로 나가지 않고 이 화면에서 바로 재생돼요.<br>
+  <b>✅ 봤어요 도장</b>은 지금 쓰는 기기에만 저장돼요(아이패드·폰은 따로).
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="그림으로 개념 잡는 초등수학 영상 재생">
+    <div class="mhead">
+      <div class="mtitle" id="mtitle"></div>
+      <button class="mclose" id="mclose" aria-label="닫기">✕</button>
+    </div>
+    <div class="frame">
+      <iframe id="player" src="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="그림으로 개념 잡는 초등수학 영상"></iframe>
+    </div>
+    <div class="mfoot">
+      <button class="mnav" id="mprev">◀ 이전</button>
+      <button class="mdone" id="mdone">✅ 봤어요 · 다음 ▶</button>
+      <button class="mnav" id="mnext">다음 ▶</button>
+    </div>
+    <div class="mnote" id="mnote" hidden>😅 이 영상은 보드 안에서 바로 재생이 안 돼요. 아래 「유튜브에서 열기」로 볼 수 있어요.</div>
+    <a class="yt" id="myt" href="#" target="_blank" rel="noopener">화면이 안 나오면 · 유튜브에서 열기 ↗</a>
+  </div>
+</div>
+
+<script>
+const DATA = {"1-2": {"code": "1-2", "title": "그림으로 개념 잡는 초등수학 1-2 (2024년)", "units": [{"id": "ori", "name": "오리엔테이션", "num": null, "short": "시작하기", "color": "#6b7c93", "items": [{"key": "1-2:3592", "msb": 3592, "vid": "cbZav-falQM", "sec": "강의 미리", "part": "", "page": "표지", "p0": null, "p1": null, "full": "강의 미리 [표지]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3592&mc2_code=241&c1_code=62&selm="}]}, {"id": "u1", "name": "1. 100까지의 수", "num": 1, "short": "100까지의 수", "color": "#e8402f", "items": [{"key": "1-2:3593", "msb": 3593, "vid": "SvslspFQClc", "sec": "1-1. 60, 70, 80, 90", "part": "개념 만나기", "page": "12~13", "p0": 12, "p1": 13, "full": "1-1. 60, 70, 80, 90 [개념 만나기 p12~13]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3593&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3594", "msb": 3594, "vid": "49N6knd-koQ", "sec": "1-1. 60, 70, 80, 90", "part": "개념 쏙쏙, 개념 익히기", "page": "14~15", "p0": 14, "p1": 15, "full": "1-1. 60, 70, 80, 90 [개념 쏙쏙, 개념 익히기 p14~15]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3594&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3595", "msb": 3595, "vid": "SpLe8fXPTNw", "sec": "1-1. 60, 70, 80, 90", "part": "개념 다지기", "page": "16", "p0": 16, "p1": 16, "full": "1-1. 60, 70, 80, 90 [개념 다지기 p16]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3595&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3596", "msb": 3596, "vid": "40xLTwBMzV8", "sec": "1-1. 60, 70, 80, 90", "part": "개념 펼치기", "page": "17", "p0": 17, "p1": 17, "full": "1-1. 60, 70, 80, 90 [개념 펼치기 p17]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3596&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3597", "msb": 3597, "vid": "nduKrCXIs5M", "sec": "1-2. 99까지의 수", "part": "개념 쏙쏙, 개념 익히기", "page": "18", "p0": 18, "p1": 18, "full": "1-2. 99까지의 수 [개념 쏙쏙, 개념 익히기 p18]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3597&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3598", "msb": 3598, "vid": "rNjkV6JdH4Y", "sec": "1-2. 99까지의 수", "part": "개념 다지기 1", "page": "19", "p0": 19, "p1": 19, "full": "1-2. 99까지의 수 [개념 다지기 1 p19]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3598&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3599", "msb": 3599, "vid": "mViYwnnlolc", "sec": "1-2. 99까지의 수", "part": "개념 다지기 2", "page": "20", "p0": 20, "p1": 20, "full": "1-2. 99까지의 수 [개념 다지기 2 p20]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3599&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3600", "msb": 3600, "vid": "pnCvro3lBvU", "sec": "1-2. 99까지의 수", "part": "개념 펼치기 1", "page": "21", "p0": 21, "p1": 21, "full": "1-2. 99까지의 수 [개념 펼치기 1 p21]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3600&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3601", "msb": 3601, "vid": "T0YbM6PKHQE", "sec": "1-2. 99까지의 수", "part": "개념 펼치기 2", "page": "22", "p0": 22, "p1": 22, "full": "1-2. 99까지의 수 [개념 펼치기 2 p22]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3601&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3602", "msb": 3602, "vid": "apZpbcc8fFw", "sec": "1-2. 99까지의 수", "part": "개념 펼치기 3", "page": "23", "p0": 23, "p1": 23, "full": "1-2. 99까지의 수 [개념 펼치기 3 p23]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3602&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3603", "msb": 3603, "vid": "v0fLtYPJFwI", "sec": "1-3. 수의 순서", "part": "개념 만나기", "page": "24~25", "p0": 24, "p1": 25, "full": "1-3. 수의 순서 [개념 만나기 p24~25]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3603&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3604", "msb": 3604, "vid": "xKYMQ3S_JbY", "sec": "1-3. 수의 순서", "part": "개념 쏙쏙, 개념 익히기", "page": "26", "p0": 26, "p1": 26, "full": "1-3. 수의 순서 [개념 쏙쏙, 개념 익히기 p26]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3604&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3605", "msb": 3605, "vid": "RV76Tc6aoqM", "sec": "1-3. 수의 순서", "part": "개념 다지기", "page": "27", "p0": 27, "p1": 27, "full": "1-3. 수의 순서 [개념 다지기 p27]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3605&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3606", "msb": 3606, "vid": "sGrms82ljso", "sec": "1-3. 수의 순서", "part": "개념 펼치기 1", "page": "28", "p0": 28, "p1": 28, "full": "1-3. 수의 순서 [개념 펼치기 1 p28]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3606&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3607", "msb": 3607, "vid": "UWs32wfKQO8", "sec": "1-3. 수의 순서", "part": "개념 펼치기 2", "page": "29", "p0": 29, "p1": 29, "full": "1-3. 수의 순서 [개념 펼치기 2 p29]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3607&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3608", "msb": 3608, "vid": "K9bUDqNLMYo", "sec": "1-4. 수의 크기 비교", "part": "개념 만나기", "page": "30~31", "p0": 30, "p1": 31, "full": "1-4. 수의 크기 비교 [개념 만나기 p30~31]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3608&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3609", "msb": 3609, "vid": "NH3K32zhVI0", "sec": "1-4. 수의 크기 비교", "part": "개념 쏙쏙, 개념 익히기", "page": "32", "p0": 32, "p1": 32, "full": "1-4. 수의 크기 비교 [개념 쏙쏙, 개념 익히기 p32]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3609&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3610", "msb": 3610, "vid": "8ljZ-omzv7c", "sec": "1-4. 수의 크기 비교", "part": "개념 다지기", "page": "33", "p0": 33, "p1": 33, "full": "1-4. 수의 크기 비교 [개념 다지기 p33]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3610&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3611", "msb": 3611, "vid": "ROk7URVPF1c", "sec": "1-4. 수의 크기 비교", "part": "개념 펼치기 1", "page": "34", "p0": 34, "p1": 34, "full": "1-4. 수의 크기 비교 [개념 펼치기 1 p34]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3611&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3612", "msb": 3612, "vid": "Akl7cbUJfAE", "sec": "1-4. 수의 크기 비교", "part": "개념 펼치기 2", "page": "35", "p0": 35, "p1": 35, "full": "1-4. 수의 크기 비교 [개념 펼치기 2 p35]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3612&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3613", "msb": 3613, "vid": "QK8ktvoemPg", "sec": "1-5. 짝수와 홀수", "part": "개념 쏙쏙, 개념 익히기", "page": "36~37", "p0": 36, "p1": 37, "full": "1-5. 짝수와 홀수 [개념 쏙쏙, 개념 익히기 p36~37]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3613&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3614", "msb": 3614, "vid": "a5nkySqqTkg", "sec": "1-5. 짝수와 홀수", "part": "개념 다지기", "page": "38", "p0": 38, "p1": 38, "full": "1-5. 짝수와 홀수 [개념 다지기 p38]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3614&mc2_code=240&c1_code=62&selm="}, {"key": "1-2:3615", "msb": 3615, "vid": "1JXXr-sw2kg", "sec": "1-5. 짝수와 홀수", "part": "개념 펼치기", "page": "39", "p0": 39, "p1": 39, "full": "1-5. 짝수와 홀수 [개념 펼치기 p39]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3615&mc2_code=240&c1_code=62&selm="}]}, {"id": "u2", "name": "2. 덧셈과 뺄셈 (1)", "num": 2, "short": "덧셈과 뺄셈 (1)", "color": "#f5821f", "items": [{"key": "1-2:3616", "msb": 3616, "vid": "uQwPHA2gaSQ", "sec": "2-1. 세 수의 덧셈 (1)", "part": "개념 쏙쏙, 개념 익히기", "page": "46", "p0": 46, "p1": 46, "full": "2-1. 세 수의 덧셈 (1) [개념 쏙쏙, 개념 익히기 p46]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3616&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3617", "msb": 3617, "vid": "CRO2COI4bLw", "sec": "2-1. 세 수의 덧셈 (1)", "part": "개념 다지기", "page": "47", "p0": 47, "p1": 47, "full": "2-1. 세 수의 덧셈 (1) [개념 다지기 p47]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3617&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3618", "msb": 3618, "vid": "cB7jT3n3sys", "sec": "2-2. 세 수의 덧셈 (2)", "part": "개념 쏙쏙, 개념 익히기", "page": "48", "p0": 48, "p1": 48, "full": "2-2. 세 수의 덧셈 (2) [개념 쏙쏙, 개념 익히기 p48]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3618&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3619", "msb": 3619, "vid": "MB4p-LPUE0g", "sec": "2-2. 세 수의 덧셈 (2)", "part": "개념 다지기 1", "page": "49", "p0": 49, "p1": 49, "full": "2-2. 세 수의 덧셈 (2) [개념 다지기 1 p49]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3619&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3620", "msb": 3620, "vid": "iRJjSWzZKbA", "sec": "2-2. 세 수의 덧셈 (2)", "part": "개념 다지기 2", "page": "50", "p0": 50, "p1": 50, "full": "2-2. 세 수의 덧셈 (2) [개념 다지기 2 p50]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3620&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3621", "msb": 3621, "vid": "LD7XRXkLVG4", "sec": "2-2. 세 수의 덧셈 (2)", "part": "개념 펼치기", "page": "51", "p0": 51, "p1": 51, "full": "2-2. 세 수의 덧셈 (2) [개념 펼치기 p51]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3621&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3622", "msb": 3622, "vid": "O0WRC9T_c_c", "sec": "2-3. 세 수의 뺄셈", "part": "개념 쏙쏙, 개념 익히기", "page": "52", "p0": 52, "p1": 52, "full": "2-3. 세 수의 뺄셈 [개념 쏙쏙, 개념 익히기 p52]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3622&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3623", "msb": 3623, "vid": "SkOygkOwVek", "sec": "2-3. 세 수의 뺄셈", "part": "개념 다지기 1", "page": "53", "p0": 53, "p1": 53, "full": "2-3. 세 수의 뺄셈 [개념 다지기 1 p53]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3623&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3624", "msb": 3624, "vid": "9_iof8LGCX4", "sec": "2-3. 세 수의 뺄셈", "part": "개념 다지기 2", "page": "54", "p0": 54, "p1": 54, "full": "2-3. 세 수의 뺄셈 [개념 다지기 2 p54]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3624&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3625", "msb": 3625, "vid": "lUVWWCcEpcI", "sec": "2-3. 세 수의 뺄셈", "part": "개념 펼치기", "page": "55", "p0": 55, "p1": 55, "full": "2-3. 세 수의 뺄셈 [개념 펼치기 p55]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3625&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3626", "msb": 3626, "vid": "QdWzx6kXF9s", "sec": "2-4. 10이 되는 덧셈", "part": "개념 쏙쏙, 개념 익히기", "page": "56~57", "p0": 56, "p1": 57, "full": "2-4. 10이 되는 덧셈 [개념 쏙쏙, 개념 익히기 p56~57]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3626&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3627", "msb": 3627, "vid": "lRSSvwcH10Q", "sec": "2-4. 10이 되는 덧셈", "part": "개념 다지기", "page": "58", "p0": 58, "p1": 58, "full": "2-4. 10이 되는 덧셈 [개념 다지기 p58]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3627&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3628", "msb": 3628, "vid": "KXFT3KHbkYc", "sec": "2-4. 10이 되는 덧셈", "part": "개념 펼치기", "page": "59", "p0": 59, "p1": 59, "full": "2-4. 10이 되는 덧셈 [개념 펼치기 p59]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3628&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3629", "msb": 3629, "vid": "vfdmU62cvJk", "sec": "2-5. 10에서 빼기", "part": "개념 쏙쏙, 개념 익히기", "page": "60", "p0": 60, "p1": 60, "full": "2-5. 10에서 빼기 [개념 쏙쏙, 개념 익히기 p60]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3629&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3630", "msb": 3630, "vid": "lLLYyXz0YYs", "sec": "2-5. 10에서 빼기", "part": "개념 다지기", "page": "61", "p0": 61, "p1": 61, "full": "2-5. 10에서 빼기 [개념 다지기 p61]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3630&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3631", "msb": 3631, "vid": "9y_StTAi_F8", "sec": "2-5. 10에서 빼기", "part": "개념 펼치기 1", "page": "62", "p0": 62, "p1": 62, "full": "2-5. 10에서 빼기 [개념 펼치기 1 p62]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3631&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3632", "msb": 3632, "vid": "HsVNC97I14k", "sec": "2-5. 10에서 빼기", "part": "개념 펼치기 2", "page": "63", "p0": 63, "p1": 63, "full": "2-5. 10에서 빼기 [개념 펼치기 2 p63]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3632&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3633", "msb": 3633, "vid": "mgV3PiODznE", "sec": "2-6. 10을 만들어 더하기", "part": "개념 쏙쏙", "page": "64~65", "p0": 64, "p1": 65, "full": "2-6. 10을 만들어 더하기 [개념 쏙쏙 p64~65]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3633&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3634", "msb": 3634, "vid": "B0qjtd65GHw", "sec": "2-6. 10을 만들어 더하기", "part": "개념 익히기", "page": "64~65", "p0": 64, "p1": 65, "full": "2-6. 10을 만들어 더하기 [개념 익히기 p64~65]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3634&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3635", "msb": 3635, "vid": "vZNQ9pTKy9w", "sec": "2-6. 10을 만들어 더하기", "part": "개념 다지기", "page": "66", "p0": 66, "p1": 66, "full": "2-6. 10을 만들어 더하기 [개념 다지기 p66]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3635&mc2_code=242&c1_code=62&selm="}, {"key": "1-2:3636", "msb": 3636, "vid": "lIJPnXfTmPw", "sec": "2-6. 10을 만들어 더하기", "part": "개념 펼치기", "page": "67", "p0": 67, "p1": 67, "full": "2-6. 10을 만들어 더하기 [개념 펼치기 p67]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3636&mc2_code=242&c1_code=62&selm="}]}, {"id": "u3", "name": "3. 모양과 시각", "num": 3, "short": "모양과 시각", "color": "#f0b400", "items": [{"key": "1-2:3637", "msb": 3637, "vid": "yHIJcNIbNcQ", "sec": "3-1. 여러 가지 모양 찾기", "part": "개념 쏙쏙, 개념 익히기", "page": "74~75", "p0": 74, "p1": 75, "full": "3-1. 여러 가지 모양 찾기 [개념 쏙쏙, 개념 익히기 p74~75]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3637&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3638", "msb": 3638, "vid": "ggK3l1eidEM", "sec": "3-2. 여러 가지 모양 알기", "part": "개념 쏙쏙, 개념 익히기", "page": "76", "p0": 76, "p1": 76, "full": "3-2. 여러 가지 모양 알기 [개념 쏙쏙, 개념 익히기 p76]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3638&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3639", "msb": 3639, "vid": "q30-9IRhVRU", "sec": "3-2. 여러 가지 모양 알기", "part": "개념 다지기 1", "page": "77", "p0": 77, "p1": 77, "full": "3-2. 여러 가지 모양 알기 [개념 다지기 1 p77]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3639&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3640", "msb": 3640, "vid": "FFXtK1hbgiM", "sec": "3-2. 여러 가지 모양 알기", "part": "개념 다지기 2", "page": "78", "p0": 78, "p1": 78, "full": "3-2. 여러 가지 모양 알기 [개념 다지기 2 p78]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3640&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3641", "msb": 3641, "vid": "VYSOESOanoQ", "sec": "3-2. 여러 가지 모양 알기", "part": "개념 펼치기", "page": "79", "p0": 79, "p1": 79, "full": "3-2. 여러 가지 모양 알기 [개념 펼치기 p79]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3641&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3642", "msb": 3642, "vid": "bSHCaqtfxFY", "sec": "3-3. 여러 가지 모양 꾸미기", "part": "개념 쏙쏙, 개념 익히기", "page": "80", "p0": 80, "p1": 80, "full": "3-3. 여러 가지 모양 꾸미기 [개념 쏙쏙, 개념 익히기 p80]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3642&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3643", "msb": 3643, "vid": "pxl2LwHGkbk", "sec": "3-3. 여러 가지 모양 꾸미기", "part": "개념 다지기", "page": "81", "p0": 81, "p1": 81, "full": "3-3. 여러 가지 모양 꾸미기 [개념 다지기 p81]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3643&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3644", "msb": 3644, "vid": "9BPcjM7rT8g", "sec": "3-4. □시", "part": "개념 만나기", "page": "82~83", "p0": 82, "p1": 83, "full": "3-4. □시 [개념 만나기 p82~83]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3644&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3645", "msb": 3645, "vid": "dYQqkAopPpg", "sec": "3-4. □시", "part": "개념 쏙쏙, 개념 익히기", "page": "84", "p0": 84, "p1": 84, "full": "3-4. □시 [개념 쏙쏙, 개념 익히기 p84]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3645&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3646", "msb": 3646, "vid": "0sRk3mnmH6Y", "sec": "3-4. □시", "part": "개념 다지기", "page": "85", "p0": 85, "p1": 85, "full": "3-4. □시 [개념 다지기 p85]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3646&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3647", "msb": 3647, "vid": "KUtCWHRXVsA", "sec": "3-5. □시 30분", "part": "개념 쏙쏙, 개념 익히기", "page": "86", "p0": 86, "p1": 86, "full": "3-5. □시 30분 [개념 쏙쏙, 개념 익히기 p86]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3647&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3648", "msb": 3648, "vid": "ZQGSXMS0Pwo", "sec": "3-5. □시 30분", "part": "개념 다지기", "page": "87", "p0": 87, "p1": 87, "full": "3-5. □시 30분 [개념 다지기 p87]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3648&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3649", "msb": 3649, "vid": "JjIY0UE0yEg", "sec": "3-6. 시각", "part": "개념 쏙쏙, 개념 익히기", "page": "88", "p0": 88, "p1": 88, "full": "3-6. 시각 [개념 쏙쏙, 개념 익히기 p88]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3649&mc2_code=243&c1_code=62&selm="}, {"key": "1-2:3650", "msb": 3650, "vid": "gVetgAzVBPY", "sec": "3-6. 시각", "part": "개념 다지기", "page": "89", "p0": 89, "p1": 89, "full": "3-6. 시각 [개념 다지기 p89]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3650&mc2_code=243&c1_code=62&selm="}]}, {"id": "u4", "name": "4. 덧셈과 뺄셈 (2)", "num": 4, "short": "덧셈과 뺄셈 (2)", "color": "#2fae46", "items": [{"key": "1-2:3651", "msb": 3651, "vid": "OnL3ybu4JmE", "sec": "4-1. 덧셈 (1)", "part": "개념 쏙쏙", "page": "96", "p0": 96, "p1": 96, "full": "4-1. 덧셈 (1) [개념 쏙쏙 p96]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3651&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3723", "msb": 3723, "vid": "HkTticAMgZc", "sec": "4-1. 덧셈 (1)", "part": "개념 익히기", "page": "97", "p0": 97, "p1": 97, "full": "4-1. 덧셈 (1) [개념 익히기 p97]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3723&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3652", "msb": 3652, "vid": "FcWahsiUapY", "sec": "4-2. 덧셈 (2)", "part": "개념 쏙쏙, 개념 익히기", "page": "98", "p0": 98, "p1": 98, "full": "4-2. 덧셈 (2) [개념 쏙쏙, 개념 익히기 p98]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3652&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3653", "msb": 3653, "vid": "2i7Ewjz5HxI", "sec": "4-2. 덧셈 (2)", "part": "개념 다지기 1", "page": "99", "p0": 99, "p1": 99, "full": "4-2. 덧셈 (2) [개념 다지기 1 p99]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3653&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3654", "msb": 3654, "vid": "8SC9ov1IuOk", "sec": "4-2. 덧셈 (2)", "part": "개념 다지기 2", "page": "100", "p0": 100, "p1": 100, "full": "4-2. 덧셈 (2) [개념 다지기 2 p100]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3654&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3655", "msb": 3655, "vid": "e5FbV1o6FOs", "sec": "4-2. 덧셈 (2)", "part": "개념 펼치기", "page": "101", "p0": 101, "p1": 101, "full": "4-2. 덧셈 (2) [개념 펼치기 p101]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3655&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3656", "msb": 3656, "vid": "1qcL3NnR6iM", "sec": "4-3. 덧셈 (3)", "part": "개념 쏙쏙, 개념 익히기", "page": "102", "p0": 102, "p1": 102, "full": "4-3. 덧셈 (3) [개념 쏙쏙, 개념 익히기 p102]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3656&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3657", "msb": 3657, "vid": "ILETgYk0wI8", "sec": "4-3. 덧셈 (3)", "part": "개념 다지기", "page": "103", "p0": 103, "p1": 103, "full": "4-3. 덧셈 (3) [개념 다지기 p103]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3657&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3658", "msb": 3658, "vid": "pAR5DvKGYPE", "sec": "4-3. 덧셈 (3)", "part": "개념 펼치기 1", "page": "104", "p0": 104, "p1": 104, "full": "4-3. 덧셈 (3) [개념 펼치기 1 p104]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3658&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3659", "msb": 3659, "vid": "PjN1QC2kB4k", "sec": "4-3. 덧셈 (3)", "part": "개념 펼치기 2", "page": "105", "p0": 105, "p1": 105, "full": "4-3. 덧셈 (3) [개념 펼치기 2 p105]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3659&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3724", "msb": 3724, "vid": "rgDOXeJtvLM", "sec": "4-4. 여러 가지 덧셈", "part": "개념 쏙쏙, 개념 익히기", "page": "106~107", "p0": 106, "p1": 107, "full": "4-4. 여러 가지 덧셈 [개념 쏙쏙, 개념 익히기 p106~107]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3724&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3725", "msb": 3725, "vid": "yc7dNHMK6PY", "sec": "4-4. 여러 가지 덧셈", "part": "개념 다지기", "page": "108", "p0": 108, "p1": 108, "full": "4-4. 여러 가지 덧셈 [개념 다지기 p108]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3725&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3726", "msb": 3726, "vid": "srLEwVp_-io", "sec": "4-4. 여러 가지 덧셈", "part": "개념 펼치기", "page": "109", "p0": 109, "p1": 109, "full": "4-4. 여러 가지 덧셈 [개념 펼치기 p109]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3726&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3663", "msb": 3663, "vid": "_UXbb4uJxCI", "sec": "4-5. 뺄셈 (1)", "part": "개념 쏙쏙", "page": "110~111", "p0": 110, "p1": 111, "full": "4-5. 뺄셈 (1) [개념 쏙쏙 p110~111]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3663&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3664", "msb": 3664, "vid": "s3Mjrsu1GGw", "sec": "4-5. 뺄셈 (1)", "part": "개념 익히기", "page": "110~111", "p0": 110, "p1": 111, "full": "4-5. 뺄셈 (1) [개념 익히기 p110~111]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3664&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3665", "msb": 3665, "vid": "7H9Odtgsuj0", "sec": "4-5. 뺄셈 (1)", "part": "개념 다지기", "page": "112", "p0": 112, "p1": 112, "full": "4-5. 뺄셈 (1) [개념 다지기 p112]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3665&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3666", "msb": 3666, "vid": "XfZEJRozCpc", "sec": "4-5. 뺄셈 (1)", "part": "개념 펼치기", "page": "113", "p0": 113, "p1": 113, "full": "4-5. 뺄셈 (1) [개념 펼치기 p113]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3666&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3667", "msb": 3667, "vid": "2gk8x3APHm4", "sec": "4-6. 뺄셈 (2)", "part": "개념 쏙쏙, 개념 익히기", "page": "114", "p0": 114, "p1": 114, "full": "4-6. 뺄셈 (2) [개념 쏙쏙, 개념 익히기 p114]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3667&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3668", "msb": 3668, "vid": "2fludM2qHtg", "sec": "4-6. 뺄셈 (2)", "part": "개념 다지기", "page": "115", "p0": 115, "p1": 115, "full": "4-6. 뺄셈 (2) [개념 다지기 p115]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3668&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3669", "msb": 3669, "vid": "cr3_5Ck3hHw", "sec": "4-7. 뺄셈 (3)", "part": "개념 쏙쏙, 개념 익히기", "page": "116", "p0": 116, "p1": 116, "full": "4-7. 뺄셈 (3) [개념 쏙쏙, 개념 익히기 p116]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3669&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3670", "msb": 3670, "vid": "wCdW-OXDI3Q", "sec": "4-7. 뺄셈 (3)", "part": "개념 다지기 1", "page": "117", "p0": 117, "p1": 117, "full": "4-7. 뺄셈 (3) [개념 다지기 1 p117]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3670&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3671", "msb": 3671, "vid": "V8OIFN8Pf_8", "sec": "4-7. 뺄셈 (3)", "part": "개념 다지기 2", "page": "118", "p0": 118, "p1": 118, "full": "4-7. 뺄셈 (3) [개념 다지기 2 p118]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3671&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3672", "msb": 3672, "vid": "BW-oOkKI7dk", "sec": "4-7. 뺄셈 (3)", "part": "개념 펼치기 1", "page": "119", "p0": 119, "p1": 119, "full": "4-7. 뺄셈 (3) [개념 펼치기 1 p119]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3672&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3673", "msb": 3673, "vid": "7xEI_3eVbA0", "sec": "4-7. 뺄셈 (3)", "part": "개념 펼치기 2", "page": "120~121", "p0": 120, "p1": 121, "full": "4-7. 뺄셈 (3) [개념 펼치기 2 p120~121]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3673&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3674", "msb": 3674, "vid": "FWt46f4Cwqg", "sec": "4-8. 여러 가지 뺄셈", "part": "개념 쏙쏙, 개념 익히기", "page": "122~123", "p0": 122, "p1": 123, "full": "4-8. 여러 가지 뺄셈 [개념 쏙쏙, 개념 익히기 p122~123]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3674&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3675", "msb": 3675, "vid": "giU2VezGTdU", "sec": "4-8. 여러 가지 뺄셈", "part": "개념 다지기", "page": "124", "p0": 124, "p1": 124, "full": "4-8. 여러 가지 뺄셈 [개념 다지기 p124]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3675&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3676", "msb": 3676, "vid": "vHtkQJF9xtc", "sec": "4-8. 여러 가지 뺄셈", "part": "개념 펼치기 1", "page": "125", "p0": 125, "p1": 125, "full": "4-8. 여러 가지 뺄셈 [개념 펼치기 1 p125]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3676&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3677", "msb": 3677, "vid": "4TxUYDQoB_I", "sec": "4-8. 여러 가지 뺄셈", "part": "개념 펼치기 2", "page": "126", "p0": 126, "p1": 126, "full": "4-8. 여러 가지 뺄셈 [개념 펼치기 2 p126]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3677&mc2_code=244&c1_code=62&selm="}, {"key": "1-2:3678", "msb": 3678, "vid": "CXEn5pvC7DE", "sec": "4-8. 여러 가지 뺄셈", "part": "개념 펼치기 3", "page": "127", "p0": 127, "p1": 127, "full": "4-8. 여러 가지 뺄셈 [개념 펼치기 3 p127]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3678&mc2_code=244&c1_code=62&selm="}]}, {"id": "u5", "name": "5. 규칙 찾기", "num": 5, "short": "규칙 찾기", "color": "#2f7de1", "items": [{"key": "1-2:3679", "msb": 3679, "vid": "OSHWNn47Zck", "sec": "5-1. 규칙 찾기", "part": "개념 쏙쏙, 개념 익히기", "page": "134", "p0": 134, "p1": 134, "full": "5-1. 규칙 찾기 [개념 쏙쏙, 개념 익히기 p134]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3679&mc2_code=245&c1_code=62&selm="}, {"key": "1-2:3680", "msb": 3680, "vid": "te2dz6XVtZA", "sec": "5-1. 규칙 찾기", "part": "개념 다지기", "page": "135", "p0": 135, "p1": 135, "full": "5-1. 규칙 찾기 [개념 다지기 p135]", "emb": 1, "shorts": 0, "murl": "https://mathbus.co.kr/lecture_view/lecture_view.html?msb_idx=3680&mc2_code=245&c1_code=62&selm="}, {"key": "1-2:3681", "msb": 3681, "vid": "WE7nMEJ9n3M", "sec": "5-2. 규칙 만들기", "part": "개념 쏙쏙, 개념 익히기", "page": "136", "p0": 136, "p1": 136, "full": "5-2. 규칙 만들기 [개념 쏙쏙, 개념 익히기 p136]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3682", "msb": 3682, "vid": "gdtp7l2jQzw", "sec": "5-2. 규칙 만들기", "part": "개념 다지기 1", "page": "137", "p0": 137, "p1": 137, "full": "5-2. 규칙 만들기 [개념 다지기 1 p137]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3683", "msb": 3683, "vid": "av4oVMKionc", "sec": "5-2. 규칙 만들기", "part": "개념 다지기 2", "page": "138", "p0": 138, "p1": 138, "full": "5-2. 규칙 만들기 [개념 다지기 2 p138]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3684", "msb": 3684, "vid": "oytdvS2fJpo", "sec": "5-2. 규칙 만들기", "part": "개념 펼치기", "page": "139", "p0": 139, "p1": 139, "full": "5-2. 규칙 만들기 [개념 펼치기 p139]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3685", "msb": 3685, "vid": "8j_N_ktDl70", "sec": "5-3. 수 배열에서 규칙 찾기", "part": "개념 쏙쏙, 개념 익히기", "page": "140", "p0": 140, "p1": 140, "full": "5-3. 수 배열에서 규칙 찾기 [개념 쏙쏙, 개념 익히기 p140]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3686", "msb": 3686, "vid": "QnahKi1gcI0", "sec": "5-3. 수 배열에서 규칙 찾기", "part": "개념 다지기", "page": "141", "p0": 141, "p1": 141, "full": "5-3. 수 배열에서 규칙 찾기 [개념 다지기 p141]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3687", "msb": 3687, "vid": "4qEQDB3tYj0", "sec": "5-4. 수 배열표에서 규칙 찾기", "part": "개념 쏙쏙, 개념 익히기", "page": "142", "p0": 142, "p1": 142, "full": "5-4. 수 배열표에서 규칙 찾기 [개념 쏙쏙, 개념 익히기 p142]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3688", "msb": 3688, "vid": "eaa1X_IDSQQ", "sec": "5-4. 수 배열표에서 규칙 찾기", "part": "개념 다지기", "page": "143", "p0": 143, "p1": 143, "full": "5-4. 수 배열표에서 규칙 찾기 [개념 다지기 p143]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3689", "msb": 3689, "vid": "vujGwvfdNfA", "sec": "5-4. 수 배열표에서 규칙 찾기", "part": "개념 펼치기 1", "page": "144", "p0": 144, "p1": 144, "full": "5-4. 수 배열표에서 규칙 찾기 [개념 펼치기 1 p144]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3690", "msb": 3690, "vid": "WQj4iIZ3kzw", "sec": "5-4. 수 배열표에서 규칙 찾기", "part": "개념 펼치기 2", "page": "145", "p0": 145, "p1": 145, "full": "5-4. 수 배열표에서 규칙 찾기 [개념 펼치기 2 p145]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3691", "msb": 3691, "vid": "z-DSL-0t-8Q", "sec": "5-5. 규칙을 간단하게 나타내기", "part": "개념 쏙쏙, 개념 익히기", "page": "146", "p0": 146, "p1": 146, "full": "5-5. 규칙을 간단하게 나타내기 [개념 쏙쏙, 개념 익히기 p146]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3692", "msb": 3692, "vid": "YyPhBwoKJjw", "sec": "5-5. 규칙을 간단하게 나타내기", "part": "개념 다지기", "page": "147", "p0": 147, "p1": 147, "full": "5-5. 규칙을 간단하게 나타내기 [개념 다지기 p147]", "emb": 1, "shorts": 0, "murl": ""}]}, {"id": "u6", "name": "6. 덧셈과 뺄셈 (3)", "num": 6, "short": "덧셈과 뺄셈 (3)", "color": "#8a5fd6", "items": [{"key": "1-2:3693", "msb": 3693, "vid": "Yy_8q-eNnhw", "sec": "6-1. (몇십몇) + (몇) (1)", "part": "개념 쏙쏙", "page": "154", "p0": 154, "p1": 154, "full": "6-1. (몇십몇) + (몇) (1) [개념 쏙쏙 p154]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3694", "msb": 3694, "vid": "R_5-2EPVqpo", "sec": "6-1. (몇십몇) + (몇) (1)", "part": "개념 익히기", "page": "155", "p0": 155, "p1": 155, "full": "6-1. (몇십몇) + (몇) (1) [개념 익히기 p155]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3695", "msb": 3695, "vid": "2KSS13TbjtI", "sec": "6-2. (몇십몇) + (몇) (2)", "part": "개념 만나기", "page": "156~157", "p0": 156, "p1": 157, "full": "6-2. (몇십몇) + (몇) (2) [개념 만나기 p156~157]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3696", "msb": 3696, "vid": "rVQjS3vDHzk", "sec": "6-2. (몇십몇) + (몇) (2)", "part": "개념 쏙쏙, 개념 익히기", "page": "158", "p0": 158, "p1": 158, "full": "6-2. (몇십몇) + (몇) (2) [개념 쏙쏙, 개념 익히기 p158]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3697", "msb": 3697, "vid": "T1G2ndUzVtY", "sec": "6-2. (몇십몇) + (몇) (2)", "part": "개념 다지기", "page": "159", "p0": 159, "p1": 159, "full": "6-2. (몇십몇) + (몇) (2) [개념 다지기 p159]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3698", "msb": 3698, "vid": "_zoWdWo7RVw", "sec": "6-3. (몇십) + (몇십)", "part": "개념 쏙쏙, 개념 익히기", "page": "160~161", "p0": 160, "p1": 161, "full": "6-3. (몇십) + (몇십) [개념 쏙쏙, 개념 익히기 p160~161]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3699", "msb": 3699, "vid": "KEmhDZVFcAc", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 쏙쏙, 개념 익히기", "page": "162", "p0": 162, "p1": 162, "full": "6-4. (몇십몇) + (몇십몇) [개념 쏙쏙, 개념 익히기 p162]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3700", "msb": 3700, "vid": "sYghvgmi8R4", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 다지기 1", "page": "163", "p0": 163, "p1": 163, "full": "6-4. (몇십몇) + (몇십몇) [개념 다지기 1 p163]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3701", "msb": 3701, "vid": "ZHqhBgnprcY", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 다지기 2", "page": "164", "p0": 164, "p1": 164, "full": "6-4. (몇십몇) + (몇십몇) [개념 다지기 2 p164]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3702", "msb": 3702, "vid": "ag0DjBCNe_s", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 펼치기 1", "page": "165", "p0": 165, "p1": 165, "full": "6-4. (몇십몇) + (몇십몇) [개념 펼치기 1 p165]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3703", "msb": 3703, "vid": "jiXILK8dB3I", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 펼치기 2", "page": "166", "p0": 166, "p1": 166, "full": "6-4. (몇십몇) + (몇십몇) [개념 펼치기 2 p166]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3704", "msb": 3704, "vid": "bzFGOdje60s", "sec": "6-4. (몇십몇) + (몇십몇)", "part": "개념 펼치기 3", "page": "167", "p0": 167, "p1": 167, "full": "6-4. (몇십몇) + (몇십몇) [개념 펼치기 3 p167]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3707", "msb": 3707, "vid": "PdF7n4iR3ss", "sec": "6-5. (몇십몇) - (몇) (1)", "part": "개념 쏙쏙, 개념 익히기", "page": "168", "p0": 168, "p1": 168, "full": "6-5. (몇십몇) - (몇) (1) [개념 쏙쏙, 개념 익히기 p168]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3708", "msb": 3708, "vid": "56gw-Ixucf0", "sec": "6-5. (몇십몇) - (몇) (1)", "part": "개념 다지기", "page": "169", "p0": 169, "p1": 169, "full": "6-5. (몇십몇) - (몇) (1) [개념 다지기 p169]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3709", "msb": 3709, "vid": "xH9OoGxY0z4", "sec": "6-6. (몇십몇) - (몇) (2)", "part": "개념 쏙쏙, 개념 익히기", "page": "170", "p0": 170, "p1": 170, "full": "6-6. (몇십몇) - (몇) (2) [개념 쏙쏙, 개념 익히기 p170]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3710", "msb": 3710, "vid": "WfJ3xNeLSgc", "sec": "6-6. (몇십몇) - (몇) (2)", "part": "개념 다지기", "page": "171", "p0": 171, "p1": 171, "full": "6-6. (몇십몇) - (몇) (2) [개념 다지기 p171]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3711", "msb": 3711, "vid": "J4c_Laaq5jw", "sec": "6-7. (몇십) - (몇십)", "part": "개념 쏙쏙, 개념 익히기", "page": "172~173", "p0": 172, "p1": 173, "full": "6-7. (몇십) - (몇십) [개념 쏙쏙, 개념 익히기 p172~173]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3712", "msb": 3712, "vid": "0gWJ7JSeNLY", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 쏙쏙, 개념 익히기", "page": "174", "p0": 174, "p1": 174, "full": "6-8. (몇십몇) - (몇십몇) [개념 쏙쏙, 개념 익히기 p174]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3713", "msb": 3713, "vid": "hFyv7EQ63Vs", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 다지기 1", "page": "175", "p0": 175, "p1": 175, "full": "6-8. (몇십몇) - (몇십몇) [개념 다지기 1 p175]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3714", "msb": 3714, "vid": "GX8Ur8w3LIY", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 다지기 2", "page": "176", "p0": 176, "p1": 176, "full": "6-8. (몇십몇) - (몇십몇) [개념 다지기 2 p176]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3715", "msb": 3715, "vid": "yu6t0uWCeVc", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 펼치기 1", "page": "177", "p0": 177, "p1": 177, "full": "6-8. (몇십몇) - (몇십몇) [개념 펼치기 1 p177]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3716", "msb": 3716, "vid": "C7B-rmN_zyw", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 펼치기 2", "page": "178", "p0": 178, "p1": 178, "full": "6-8. (몇십몇) - (몇십몇) [개념 펼치기 2 p178]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3717", "msb": 3717, "vid": "ToduCZ2drco", "sec": "6-8. (몇십몇) - (몇십몇)", "part": "개념 펼치기 3", "page": "179", "p0": 179, "p1": 179, "full": "6-8. (몇십몇) - (몇십몇) [개념 펼치기 3 p179]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3718", "msb": 3718, "vid": "EGPjsZ0El9Y", "sec": "6-9. 덧셈과 뺄셈", "part": "개념 만나기", "page": "180~181", "p0": 180, "p1": 181, "full": "6-9. 덧셈과 뺄셈 [개념 만나기 p180~181]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3719", "msb": 3719, "vid": "dJqtS7YEV54", "sec": "6-9. 덧셈과 뺄셈", "part": "개념 쏙쏙", "page": "182~183", "p0": 182, "p1": 183, "full": "6-9. 덧셈과 뺄셈 [개념 쏙쏙 p182~183]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3720", "msb": 3720, "vid": "eEelwFZnSxE", "sec": "6-9. 덧셈과 뺄셈", "part": "개념 익히기", "page": "182~183", "p0": 182, "p1": 183, "full": "6-9. 덧셈과 뺄셈 [개념 익히기 p182~183]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3721", "msb": 3721, "vid": "pvX6Fo_SrhA", "sec": "6-9. 덧셈과 뺄셈", "part": "개념 다지기", "page": "184", "p0": 184, "p1": 184, "full": "6-9. 덧셈과 뺄셈 [개념 다지기 p184]", "emb": 1, "shorts": 0, "murl": ""}, {"key": "1-2:3722", "msb": 3722, "vid": "8SOmlSqcvDw", "sec": "6-9. 덧셈과 뺄셈", "part": "개념 펼치기", "page": "185", "p0": 185, "p1": 185, "full": "6-9. 덧셈과 뺄셈 [개념 펼치기 p185]", "emb": 1, "shorts": 0, "murl": ""}]}], "total": 130}};
+
+const WKEY = 'mc12_watched_v1', SKEY = 'mc12_sem_v1';
+const $ = s => document.querySelector(s);
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(WKEY) || '[]')); } catch(e){ watched = new Set(); }
+let sem = '1-2';
+let flat = [], flatIdx = {}, curIdx = -1;
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function saveW(){ try { localStorage.setItem(WKEY, JSON.stringify([...watched])); } catch(e){} }
+function saveS(){ try { localStorage.setItem(SKEY, sem); } catch(e){} }
+
+function buildFlat(){
+  flat = []; flatIdx = {};
+  for (const u of DATA[sem].units){
+    for (const it of u.items){
+      flatIdx[it.key] = flat.length;
+      flat.push({
+        key: it.key, vid: it.vid, sec: it.sec, part: it.part, page: it.page,
+        p0: it.p0, p1: it.p1, emb: it.emb, sem: sem,
+        unitId: u.id, unitName: u.name, unitShort: u.short, unitNum: u.num, unitColor: u.color
+      });
+    }
+  }
+}
+
+function cardHTML(it, u){
+  const w = watched.has(it.key);
+  const pg = it.page ? `<span class="pg">${it.page === '표지' ? '표지' : 'p.' + esc(it.page)}</span>` : '';
+  return `<article class="card ${w ? 'watched' : ''}" data-key="${esc(it.key)}" style="--c:${u.color}">
+    <button class="thumb" data-act="play" aria-label="${esc(it.sec)} ${esc(it.part)} 바로 보기">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${it.vid}/hqdefault.jpg" alt="">
+      ${pg}
+      <span class="stamp">봤어요 ✓</span>
+    </button>
+    <div class="body">
+      <div class="sec">${esc(it.sec)}</div>
+      ${it.part ? `<div class="part">${esc(it.part)}</div>` : ''}
+      <div class="acts">
+        <button class="play" data-act="play">▶ 보기</button>
+        <button class="done" data-act="done">${w ? '✅ 봤어요' : '✓ 봤어요'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderSections(){
+  const b = DATA[sem];
+  let h = '';
+  for (const u of b.units){
+    const arr = u.items;
+    const w = arr.filter(it => watched.has(it.key)).length;
+    const label = u.num ? (u.num + '단원') : '시작';
+    h += `<section class="unit" data-unit="${u.id}" style="--c:${u.color}">
+      <div class="uhead">
+        <span class="unum">${label}</span>
+        <h2>${esc(u.num ? u.short : u.name)}</h2>
+        <span class="ucount" data-ucount="${u.id}">${w} / ${arr.length}</span>
+      </div>
+      <div class="ubar"><i data-ubar="${u.id}" style="width:${arr.length ? (w / arr.length * 100) : 0}%"></i></div>
+      <div class="cards">${arr.map(it => cardHTML(it, u)).join('')}</div>
+    </section>`;
+  }
+  $('#sections').innerHTML = h;
+}
+
+function renderChips(){
+  const cov = new Set();
+  for (const it of flat){ if (it.p0 !== null) for (let p = it.p0; p <= it.p1; p++) cov.add(p); }
+  const pages = [...cov].sort((a, b) => a - b);
+  $('#pgchips').innerHTML = pages.map(p => `<button class="chip" data-pg="${p}">p.${p}</button>`).join('');
+  $('#unav').innerHTML = DATA[sem].units.map(u =>
+    `<button class="uchip" data-unit="${u.id}" style="--c:${u.color}"><span class="udot"></span>${u.num ? (u.num + '단원 ' + esc(u.short)) : esc(u.short)}</button>`
+  ).join('');
+  syncChips();
+}
+
+function syncChips(){
+  document.querySelectorAll('#pgchips .chip').forEach(c => {
+    const pg = parseInt(c.dataset.pg, 10);
+    const its = flat.filter(x => x.p0 !== null && x.p0 <= pg && pg <= x.p1);
+    c.classList.toggle('done', its.length > 0 && its.every(x => watched.has(x.key)));
+  });
+}
+
+function semCounts(s){
+  let total = 0, w = 0;
+  for (const u of DATA[s].units) for (const it of u.items){ total++; if (watched.has(it.key)) w++; }
+  return [w, total];
+}
+
+function syncUI(){
+  for (const s of ['1-2']){
+    const [w, t] = semCounts(s);
+    const el = document.querySelector(`.semtab[data-sem="${s}"] small`);
+    if (el) el.textContent = w + '/' + t;
+  }
+  document.querySelectorAll('.semtab').forEach(b => b.classList.toggle('on', b.dataset.sem === sem));
+  const [w, t] = semCounts(sem);
+  $('#pfill').style.width = (t ? (w / t * 100) : 0) + '%';
+  $('#ptext').textContent = `봤어요 ${w} / ${t}`;
+  for (const u of DATA[sem].units){
+    const arr = u.items; const uw = arr.filter(it => watched.has(it.key)).length;
+    const c = document.querySelector(`[data-ucount="${u.id}"]`); if (c) c.textContent = `${uw} / ${arr.length}`;
+    const bar = document.querySelector(`[data-ubar="${u.id}"]`); if (bar) bar.style.width = (arr.length ? (uw / arr.length * 100) : 0) + '%';
+  }
+  document.querySelectorAll('#sections .card').forEach(c => {
+    const on = watched.has(c.dataset.key);
+    c.classList.toggle('watched', on);
+    const d = c.querySelector('.done'); if (d) d.textContent = on ? '✅ 봤어요' : '✓ 봤어요';
+  });
+  syncChips();
+}
+
+function renderAll(){
+  buildFlat();
+  renderSections();
+  renderChips();
+  syncUI();
+}
+
+function toggleWatched(key){
+  if (watched.has(key)) watched.delete(key); else watched.add(key);
+  saveW();
+  syncUI();
+}
+
+/* ---------- modal ---------- */
+const modal = $('#modal'), player = $('#player'), mtitle = $('#mtitle'), myt = $('#myt'), mnote = $('#mnote');
+
+function openAt(idx){
+  if (idx < 0 || idx >= flat.length) return;
+  curIdx = idx;
+  const it = flat[idx];
+  const head = it.sec + (it.part ? ' · ' + it.part : '');
+  const pgTxt = it.page ? (it.page === '표지' ? '표지' : 'p.' + it.page) : '';
+  const unitTxt = it.unitNum ? (it.unitNum + '단원 ' + it.unitShort) : it.unitName;
+  mtitle.innerHTML = `${esc(head)}<small>${it.sem}학기 · ${esc(unitTxt)} · ${esc(pgTxt)}${it.emb ? '' : ' · 보드 밖에서 열기'}</small>`;
+  myt.href = `https://www.youtube.com/watch?v=${it.vid}`;
+  if (it.emb){
+    mnote.hidden = true;
+    player.src = `https://www.youtube.com/embed/${it.vid}?rel=0&playsinline=1&autoplay=1`;
+  } else {
+    mnote.hidden = false;
+    player.src = '';
+  }
+  $('#mprev').style.opacity = idx > 0 ? 1 : .4;
+  $('#mnext').style.opacity = idx < flat.length - 1 ? 1 : .4;
+  modal.hidden = false;
+  document.body.classList.add('lock');
+}
+function closeModal(){
+  player.src = '';
+  modal.hidden = true;
+  document.body.classList.remove('lock');
+  curIdx = -1;
+}
+
+/* ---------- events ---------- */
+$('#sections').addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-act]'); if (!btn) return;
+  const card = btn.closest('.card'); if (!card) return;
+  const key = card.dataset.key;
+  if (btn.dataset.act === 'done'){ toggleWatched(key); return; }
+  const i = flatIdx[key];
+  if (typeof i === 'number') openAt(i);
+});
+
+$('#pgchips').addEventListener('click', ev => {
+  const c = ev.target.closest('.chip'); if (!c) return;
+  const pg = parseInt(c.dataset.pg, 10);
+  const i = flat.findIndex(it => it.p0 !== null && it.p0 <= pg && pg <= it.p1);
+  if (i >= 0) openAt(i);
+});
+
+$('#unav').addEventListener('click', ev => {
+  const c = ev.target.closest('.uchip'); if (!c) return;
+  const sec = document.querySelector(`.unit[data-unit="${c.dataset.unit}"]`);
+  if (sec){
+    const top = sec.getBoundingClientRect().top + window.scrollY - (document.querySelector('header').offsetHeight + 12);
+    window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+  }
+});
+
+$('#pform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const msg = $('#qmsg');
+  const n = parseInt($('#pnum').value, 10);
+  if (!n){ msg.hidden = false; msg.textContent = '쪽수를 숫자로 넣어 주세요 (예: 42)'; return; }
+  const i = flat.findIndex(it => it.p0 !== null && it.p0 <= n && n <= it.p1);
+  if (i >= 0){ msg.hidden = true; openAt(i); $('#pnum').blur(); }
+  else { msg.hidden = false; msg.textContent = `${sem}학기에는 ${n}쪽 영상이 없어요 😅 아래 쪽수 칩에서 골라 봐요!`; }
+});
+
+$('#semtabs').addEventListener('click', ev => {
+  const b = ev.target.closest('.semtab'); if (!b) return;
+  if (b.dataset.sem === sem) return;
+  sem = b.dataset.sem; saveS();
+  $('#pnum').value = ''; $('#qmsg').hidden = true;
+  renderAll();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+$('#nextUp').addEventListener('click', () => {
+  let i = flat.findIndex(it => it.p0 !== null && !watched.has(it.key));
+  if (i < 0) i = flat.findIndex(it => !watched.has(it.key));
+  if (i < 0) i = 0;
+  openAt(i);
+});
+
+$('#mclose').addEventListener('click', closeModal);
+modal.addEventListener('click', ev => { if (ev.target === modal) closeModal(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !modal.hidden) closeModal(); });
+$('#mprev').addEventListener('click', () => { if (curIdx > 0) openAt(curIdx - 1); });
+$('#mnext').addEventListener('click', () => { if (curIdx < flat.length - 1) openAt(curIdx + 1); });
+$('#mdone').addEventListener('click', () => {
+  if (curIdx < 0) return;
+  const key = flat[curIdx].key;
+  if (!watched.has(key)){ watched.add(key); saveW(); }
+  syncUI();
+  if (curIdx < flat.length - 1) openAt(curIdx + 1); else closeModal();
+});
+
+renderAll();
+</script>
+</body>
+</html>
