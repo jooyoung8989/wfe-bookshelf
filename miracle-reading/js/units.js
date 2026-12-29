@@ -193,3 +193,14 @@ window.MR_UNITS = [
     }
   }
 ];
+
+/* 이미지/PDF 캐시 무효화 — 병렬 보정본(v2) 반영 */
+(function () {
+  var V = "?v=2";
+  (window.MR_UNITS || []).forEach(function (u) {
+    if (u.cover) u.cover += V;
+    (u.words || []).forEach(function (w) { if (w.card) w.card += V; if (w.pic) w.pic += V; });
+    (u.scenes || []).forEach(function (s) { if (s.img) s.img += V; });
+    if (u.worksheet && u.worksheet.pdf) u.worksheet.pdf += V;
+  });
+})();
