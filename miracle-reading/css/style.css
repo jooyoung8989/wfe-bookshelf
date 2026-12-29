@@ -24,6 +24,7 @@
 }
 
 :root {
+  color-scheme: light only;
   --bg: #fff7e6;
   --card: #fffdf8;
   --ink: #3b2a1e;

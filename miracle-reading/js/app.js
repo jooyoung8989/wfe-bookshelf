@@ -1371,6 +1371,41 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeVideo(); });
   }
 
+  /* ---------------- screen wake lock (공부하는 동안 화면 꺼짐 방지) ---------------- */
+  var wakeLock = null;
+  var wakePending = false;
+  function requestWakeLock() {
+    if (!navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+    if (document.visibilityState !== "visible") return;
+    if (wakeLock || wakePending) return;
+    wakePending = true;
+    try {
+      navigator.wakeLock.request("screen").then(function (lock) {
+        wakePending = false;
+        wakeLock = lock;
+        lock.addEventListener("release", function () {
+          if (wakeLock === lock) wakeLock = null;
+        });
+      }).catch(function () { wakePending = false; wakeLock = null; });
+    } catch (e) { wakePending = false; wakeLock = null; }
+  }
+  function onVisibilityChange() {
+    if (document.visibilityState === "visible") {
+      if (wakeLock && wakeLock.released) wakeLock = null;
+      requestWakeLock();
+    } else if (wakeLock) {
+      try { wakeLock.release(); } catch (e) {}
+      wakeLock = null;
+    }
+  }
+  if (navigator.wakeLock && typeof navigator.wakeLock.request === "function") {
+    requestWakeLock();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    document.addEventListener("click", requestWakeLock, { passive: true });
+    document.addEventListener("touchstart", requestWakeLock, { passive: true });
+    document.addEventListener("pointerdown", requestWakeLock, { passive: true });
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     if (!UNITS.length) { $("#main").innerHTML = "<p>유닛 데이터가 없습니다.</p>"; return; }
