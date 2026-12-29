@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffb703">
+<title>📘 기적의 영어리딩</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-unit="u4">
+
+<header class="topbar no-print">
+  <div class="brand">
+    <span class="brand-ico" aria-hidden="true">📘</span>
+    <div class="brand-txt">
+      <h1>기적의 영어리딩</h1>
+      <p id="brandSub">with 파닉스 기적의 영어리딩 1-A</p>
+    </div>
+  </div>
+  <div class="unit-bar" id="unitBar" role="tablist" aria-label="유닛 선택"></div>
+</header>
+
+<nav class="tabs no-print" id="tabs" aria-label="학습 탭"></nav>
+
+<main id="main"></main>
+
+<footer class="site-foot no-print">dynamicjy · 무단배포 금지</footer>
+
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+<div id="videoModal" class="modal no-print" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="단어챈트 영상">
+    <div class="modal-head">
+      <span id="videoTitle">🎬 단어챈트 영상</span>
+      <button class="btn btn-ghost btn-sm" id="videoClose" type="button">✕ 닫기</button>
+    </div>
+    <div class="modal-body" id="videoBody"></div>
+  </div>
+</div>
+
+<script src="js/units.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
