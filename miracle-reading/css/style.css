@@ -602,8 +602,11 @@ main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 40px; }
   .unit-bar { width: 100%; margin-left: 0; }
   .unit-chip { flex: 1 1 100%; }
   .unit-note { flex: 1 1 100%; text-align: center; }
+  .panel-head h2 { font-size: 24px; }
+}
+
+@media (max-width: 900px) {
   .tabs { overflow-x: visible; padding: 6px 8px; }
   .tabs-inner { flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .tab-btn { padding: 10px 12px; font-size: 17px; min-height: 46px; }
-  .panel-head h2 { font-size: 24px; }
+  .tab-btn { padding: 10px 13px; font-size: 17px; min-height: 46px; }
 }
