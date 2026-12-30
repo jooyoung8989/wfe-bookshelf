@@ -2347,6 +2347,7 @@ requestWake();
 // 디버그/테스트용 읽기 전용 스냅샷
 window.RM = {
   version: 1,
+  gen: function(diff, n){ var out = [], prev = null; for (var i = 0; i < (n || 100); i++){ var q = genQ(diff, prev); out.push(q); prev = q; } return out; },
   snap: function(){
     return {
       qIndex: S.qIndex, q: S.q ? { a: S.q.a, op: S.q.op, b: S.q.b, ans: S.q.ans, kind: S.q.kind } : null,
